@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>压电效应基础理论</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+    font-size: 14px; line-height: 1.8; color: #1a1a1a;
+    background: #fff; padding: 30px 44px; max-width: 920px; margin: 0 auto;
+  }
+  h1 { font-size: 24px; text-align: center; margin-bottom: 6px; }
+  .subtitle { text-align: center; color: #555; margin-bottom: 28px; font-size: 13px; }
+  h2 { font-size: 18px; background: #6c3483; color: white; padding: 8px 16px;
+       margin: 30px 0 14px; border-radius: 3px; }
+  h3 { font-size: 15px; color: #6c3483; border-left: 4px solid #6c3483;
+       padding-left: 10px; margin: 20px 0 10px; }
+  h4 { font-size: 14px; color: #333; margin: 14px 0 6px; }
+  p { margin-bottom: 10px; text-align: justify; }
+  .notice {
+    background: #f4ecf7; border: 1px solid #bb8fce; border-radius: 4px;
+    padding: 11px 16px; margin: 14px 0; font-size: 13.5px;
+  }
+  .notice strong { color: #6c3483; }
+  .keypoint {
+    background: #fef9e7; border-left: 4px solid #f0c040; border-radius: 0 4px 4px 0;
+    padding: 11px 16px; margin: 14px 0; font-size: 13.5px;
+  }
+  .keypoint strong { color: #b7770d; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+  th { background: #6c3483; color: white; padding: 8px 11px; text-align: left; }
+  td { padding: 7px 11px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  tr:nth-child(even) td { background: #f9f5fb; }
+  .formula {
+    background: #f4f4f4; border-left: 3px solid #6c3483;
+    padding: 12px 18px; margin: 12px 0; font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 16px; border-radius: 0 3px 3px 0; text-align: center;
+  }
+  .formula .desc { font-size: 12px; color: #666; font-family: "Microsoft YaHei"; margin-top: 6px; }
+  svg { display: block; margin: 18px auto; }
+  .fig-title { text-align: center; font-size: 12.5px; color: #555; margin-top: -8px; margin-bottom: 18px; font-style: italic; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin-bottom: 6px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 26px 0; }
+  .twocol { display: flex; gap: 20px; }
+  .twocol > div { flex: 1; }
+  .card {
+    border: 1px solid #d7bde2; border-radius: 6px; padding: 14px 18px; margin: 10px 0;
+  }
+  .card.direct { background: #eafaf1; border-color: #82e0aa; }
+  .card.converse { background: #ebf5fb; border-color: #85c1e9; }
+  .card h4 { margin-top: 0; }
+  sub, sup { font-size: 0.75em; }
+  .toc { background: #faf5fc; border: 1px solid #d7bde2; border-radius: 6px; padding: 16px 24px; margin: 18px 0; }
+  .toc h3 { border: none; padding: 0; margin: 0 0 10px; }
+  .toc ol { margin: 0; }
+  .toc a { color: #6c3483; text-decoration: none; }
+  @media print {
+    body { padding: 14px 22px; font-size: 12px; }
+    svg, table, .formula, .card { break-inside: avoid; }
+    .page-break { page-break-before: always; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>压电效应基础理论</h1>
+<p class="subtitle">正压电效应与逆压电效应　|　原理 · 公式 · 材料 · 应用　|　学习资料 v1.0　|　2026-06</p>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li>压电效应概述</li>
+    <li>晶体微观机理：为什么会有压电效应</li>
+    <li>正压电效应（机械 → 电）</li>
+    <li>逆压电效应（电 → 机械）</li>
+    <li>压电方程（耦合方程组）</li>
+    <li>关键物理量与常数</li>
+    <li>各向异性与张量下标（3、33、31、15 的含义）</li>
+    <li>压电材料分类</li>
+    <li>极化、居里温度与退极化</li>
+    <li>工程应用</li>
+    <li>常见误区与要点小结</li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2>1. 压电效应概述</h2>
+<p>
+压电效应（Piezoelectric Effect）是<strong>某些电介质材料中"机械能"与"电能"相互转换</strong>的现象。
+"Piezo"源自希腊语 "πιέζειν"，意为"挤压"。这一效应由居里兄弟（Pierre &amp; Jacques Curie）于 1880 年在石英晶体上首次发现。
+</p>
+<p>压电效应分为方向相反的两种：</p>
+
+<div class="twocol">
+  <div class="card direct">
+    <h4>① 正压电效应（Direct Effect）</h4>
+    <p style="margin-bottom:6px;"><strong>机械力 → 电荷</strong></p>
+    <p style="margin:0;font-size:13px;">
+    对材料施加机械应力使其变形时，材料内部产生极化，表面出现与应力成正比的电荷。<br>
+    <strong>用途：传感器</strong>（力、压力、加速度、振动检测）</p>
+  </div>
+  <div class="card converse">
+    <h4>② 逆压电效应（Converse Effect）</h4>
+    <p style="margin-bottom:6px;"><strong>电场 → 机械变形</strong></p>
+    <p style="margin:0;font-size:13px;">
+    对材料施加电场（电压）时，材料产生与电场成正比的机械变形（伸长或缩短）。<br>
+    <strong>用途：驱动器/作动器</strong>（精密定位、超声换能、振动激励）</p>
+  </div>
+</div>
+
+<div class="keypoint">
+  <strong>关键记忆：</strong>"正"=输入机械、输出电（发电）；"逆"=输入电、输出机械（变形）。
+  二者是同一物理本质的两个方向，由同一组压电常数描述。这是同一枚硬币的两面。
+</div>
+
+<!-- 概念示意图 -->
+<svg width="720" height="240" viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="240" fill="#fafafa" stroke="#ccc" rx="6"/>
+
+  <!-- LEFT: Direct effect -->
+  <text x="180" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e8449">正压电效应</text>
+  <text x="180" y="44" text-anchor="middle" font-size="11" fill="#555">机械力 → 电荷</text>
+
+  <!-- crystal block -->
+  <rect x="135" y="95" width="90" height="70" fill="#d5f5e3" stroke="#1e8449" stroke-width="2" rx="3"/>
+  <text x="180" y="135" text-anchor="middle" font-size="11" fill="#1e8449" font-weight="bold">压电晶体</text>
+  <!-- top + charges -->
+  <text x="150" y="90" font-size="13" fill="#e74c3c">+</text>
+  <text x="170" y="90" font-size="13" fill="#e74c3c">+</text>
+  <text x="190" y="90" font-size="13" fill="#e74c3c">+</text>
+  <text x="210" y="90" font-size="13" fill="#e74c3c">+</text>
+  <!-- bottom - charges -->
+  <text x="150" y="185" font-size="13" fill="#2471a3">&minus;</text>
+  <text x="170" y="185" font-size="13" fill="#2471a3">&minus;</text>
+  <text x="190" y="185" font-size="13" fill="#2471a3">&minus;</text>
+  <text x="210" y="185" font-size="13" fill="#2471a3">&minus;</text>
+  <!-- force arrows -->
+  <line x1="180" y1="58" x2="180" y2="88" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="180" y1="205" x2="180" y2="175" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="195" y="74" font-size="11" fill="#333">F</text>
+  <text x="195" y="200" font-size="11" fill="#333">F</text>
+  <!-- voltmeter -->
+  <line x1="135" y1="100" x2="100" y2="100" stroke="#333" stroke-width="1.5"/>
+  <line x1="100" y1="100" x2="100" y2="160" stroke="#333" stroke-width="1.5"/>
+  <line x1="135" y1="160" x2="100" y2="160" stroke="#333" stroke-width="1.5"/>
+  <circle cx="100" cy="130" r="14" fill="white" stroke="#333" stroke-width="1.5"/>
+  <text x="100" y="135" text-anchor="middle" font-size="11" fill="#333">V</text>
+
+  <!-- divider -->
+  <line x1="360" y1="40" x2="360" y2="200" stroke="#ccc" stroke-width="1" stroke-dasharray="5,4"/>
+
+  <!-- RIGHT: Converse effect -->
+  <text x="540" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#2471a3">逆压电效应</text>
+  <text x="540" y="44" text-anchor="middle" font-size="11" fill="#555">电场 → 机械变形</text>
+
+  <!-- battery / source -->
+  <line x1="455" y1="100" x2="430" y2="100" stroke="#333" stroke-width="1.5"/>
+  <line x1="455" y1="160" x2="430" y2="160" stroke="#333" stroke-width="1.5"/>
+  <line x1="430" y1="100" x2="430" y2="120" stroke="#333" stroke-width="1.5"/>
+  <line x1="430" y1="140" x2="430" y2="160" stroke="#333" stroke-width="1.5"/>
+  <!-- battery symbol -->
+  <line x1="422" y1="120" x2="438" y2="120" stroke="#333" stroke-width="2.5"/>
+  <line x1="426" y1="128" x2="434" y2="128" stroke="#333" stroke-width="1.5"/>
+  <line x1="422" y1="136" x2="438" y2="136" stroke="#333" stroke-width="2.5"/>
+  <text x="448" y="116" font-size="11" fill="#e74c3c">+</text>
+  <text x="448" y="150" font-size="11" fill="#2471a3">&minus;</text>
+
+  <!-- crystal (original dashed + deformed solid) -->
+  <rect x="495" y="100" width="90" height="60" fill="none" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3" rx="3"/>
+  <rect x="495" y="92" width="90" height="76" fill="#d6eaf8" stroke="#2471a3" stroke-width="2" rx="3"/>
+  <text x="540" y="134" text-anchor="middle" font-size="11" fill="#2471a3" font-weight="bold">压电晶体</text>
+  <!-- deformation arrows -->
+  <line x1="640" y1="92" x2="640" y2="78" stroke="#e74c3c" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="640" y1="168" x2="640" y2="182" stroke="#e74c3c" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="655" y="130" font-size="11" fill="#e74c3c">伸长</text>
+  <text x="655" y="146" font-size="11" fill="#e74c3c">&Delta;L</text>
+</svg>
+<p class="fig-title">图 1：正压电效应（左，发电）与逆压电效应（右，变形）的概念对比</p>
+
+<!-- ============ 2 ============ -->
+<h2>2. 晶体微观机理：为什么会有压电效应</h2>
+<p>
+压电效应的根源在于晶体的<strong>不对称结构</strong>。理解这一点是理解整个压电理论的钥匙。
+</p>
+
+<h3>2.1 必要条件：非中心对称晶体</h3>
+<p>
+晶体由正、负离子按一定规律排列组成。每个区域可以看作正电荷中心和负电荷中心的叠加。
+</p>
+<ul>
+  <li><strong>中心对称晶体</strong>（如食盐 NaCl）：受力变形时，正、负电荷中心始终重合，不产生宏观极化 → <strong>无压电效应</strong>。</li>
+  <li><strong>非中心对称晶体</strong>（如石英 SiO₂）：未受力时正负电荷中心恰好重合（电中性）；
+  一旦受力变形，正、负电荷中心发生<strong>相对位移而分离</strong>，形成电偶极矩 → 表面出现极化电荷 → <strong>产生压电效应</strong>。</li>
+</ul>
+
+<div class="keypoint">
+  <strong>核心原理：</strong>晶体学上，32 种点群中有 21 种是非中心对称的，其中 20 种具有压电性。
+  压电效应的本质是——<strong>机械变形导致晶胞内正负电荷中心分离，产生电偶极矩。</strong>
+</div>
+
+<!-- 微观机理示意 -->
+<svg width="720" height="270" viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="720" height="270" fill="#fafafa" stroke="#ccc" rx="6"/>
+  <text x="360" y="26" text-anchor="middle" font-size="13" font-weight="bold" fill="#6c3483">石英晶胞模型：电荷中心从重合到分离</text>
+
+  <!-- LEFT: unstressed -->
+  <text x="175" y="55" text-anchor="middle" font-size="12" fill="#1e8449" font-weight="bold">未受力（电中性）</text>
+  <!-- hexagon arrangement -->
+  <!-- Si (+) and O (-) -->
+  <circle cx="175" cy="90" r="11" fill="#e74c3c"/><text x="175" y="94" text-anchor="middle" font-size="9" fill="white">+</text>
+  <circle cx="230" cy="130" r="11" fill="#2471a3"/><text x="230" y="134" text-anchor="middle" font-size="9" fill="white">&minus;</text>
+  <circle cx="230" cy="190" r="11" fill="#e74c3c"/><text x="230" y="194" text-anchor="middle" font-size="9" fill="white">+</text>
+  <circle cx="175" cy="225" r="11" fill="#2471a3"/><text x="175" y="229" text-anchor="middle" font-size="9" fill="white">&minus;</text>
+  <circle cx="120" cy="190" r="11" fill="#e74c3c"/><text x="120" y="194" text-anchor="middle" font-size="9" fill="white">+</text>
+  <circle cx="120" cy="130" r="11" fill="#2471a3"/><text x="120" y="134" text-anchor="middle" font-size="9" fill="white">&minus;</text>
+  <!-- center mark -->
+  <circle cx="175" cy="157" r="4" fill="#333"/>
+  <text x="175" y="252" text-anchor="middle" font-size="10" fill="#555">正负电荷中心重合于 O 点</text>
+
+  <!-- arrow -->
+  <line x1="320" y1="155" x2="400" y2="155" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="360" y="145" text-anchor="middle" font-size="11" fill="#e74c3c" font-weight="bold">施加压力</text>
+
+  <!-- RIGHT: stressed -->
+  <text x="540" y="55" text-anchor="middle" font-size="12" fill="#2471a3" font-weight="bold">受压变形（产生极化）</text>
+  <!-- compressed hexagon (squished vertically) -->
+  <circle cx="540" cy="100" r="11" fill="#e74c3c"/><text x="540" y="104" text-anchor="middle" font-size="9" fill="white">+</text>
+  <circle cx="592" cy="132" r="11" fill="#2471a3"/><text x="592" y="136" text-anchor="middle" font-size="9" fill="white">&minus;</text>
+  <circle cx="592" cy="182" r="11" fill="#e74c3c"/><text x="592" y="186" text-anchor="middle" font-size="9" fill="white">+</text>
+  <circle cx="540" cy="210" r="11" fill="#2471a3"/><text x="540" y="214" text-anchor="middle" font-size="9" fill="white">&minus;</text>
+  <circle cx="488" cy="182" r="11" fill="#e74c3c"/><text x="488" y="186" text-anchor="middle" font-size="9" fill="white">+</text>
+  <circle cx="488" cy="132" r="11" fill="#2471a3"/><text x="488" y="136" text-anchor="middle" font-size="9" fill="white">&minus;</text>
+  <!-- two separated centers -->
+  <circle cx="540" cy="148" r="4" fill="#e74c3c"/>
+  <circle cx="540" cy="166" r="4" fill="#2471a3"/>
+  <line x1="540" y1="148" x2="540" y2="166" stroke="#888" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <text x="540" y="252" text-anchor="middle" font-size="10" fill="#555">电荷中心分离 → 电偶极矩 p</text>
+  <!-- compression arrows -->
+  <line x1="540" y1="68" x2="540" y2="85" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="540" y1="242" x2="540" y2="225" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+</svg>
+<p class="fig-title">图 2：石英晶胞受力前后正负电荷中心的相对位移（压电效应的微观本质）</p>
+
+<div class="page-break"></div>
+
+<!-- ============ 3 ============ -->
+<h2>3. 正压电效应（机械 → 电）</h2>
+
+<h3>3.1 定义</h3>
+<p>
+当压电材料受到<strong>外力（应力）</strong>作用而变形时，其内部产生极化，在材料两个相对表面上出现<strong>符号相反、数量相等的电荷</strong>；
+应力去除后电荷消失。电荷量与所施加的力成正比。
+</p>
+
+<div class="formula">
+  Q = d &middot; F
+  <div class="desc">Q：表面电荷量（C）　d：压电应变常数（C/N）　F：作用力（N）</div>
+</div>
+
+<p>若考虑表面电荷密度（极化强度）与应力的关系，更普遍的表达为：</p>
+<div class="formula">
+  D = d &middot; T
+  <div class="desc">D：电位移 / 极化强度（C/m²）　d：压电常数（C/N）　T：应力（N/m² = Pa）</div>
+</div>
+
+<h3>3.2 特点</h3>
+<ul>
+  <li><strong>电荷量微小：</strong>通常为 pC（皮库仑）量级，需用电荷放大器采集。</li>
+  <li><strong>高内阻：</strong>压电材料是绝缘电介质，内阻可达 GΩ 量级，电荷会缓慢泄放，<strong>不适合测量恒定（静态）力</strong>，适合动态测量。</li>
+  <li><strong>线性度好、频响宽：</strong>在远低于谐振频率范围内，电荷与力高度线性，频率响应可从亚赫兹到兆赫兹。</li>
+  <li><strong>方向性：</strong>电荷的产生方向与受力方向、晶体极化方向有关（见第 7 节张量下标）。</li>
+</ul>
+
+<h3>3.3 典型应用</h3>
+<p>力传感器、压力传感器、加速度计、麦克风（声压→电）、振动监测、超声接收换能器、点火器（压电打火）。</p>
+
+<!-- ============ 4 ============ -->
+<h2>4. 逆压电效应（电 → 机械）</h2>
+
+<h3>4.1 定义</h3>
+<p>
+当对压电材料施加<strong>电场（电压）</strong>时，材料会产生<strong>机械变形</strong>（伸长或缩短），变形量与所加电场强度成正比。
+这是正压电效应的逆过程，因此称为"逆压电效应"，也称"电致伸缩"（狭义上电致伸缩另有所指，此处指线性逆压电）。
+</p>
+
+<div class="formula">
+  S = d &middot; E
+  <div class="desc">S：应变（无量纲，&Delta;L/L）　d：压电常数（m/V，与 C/N 同量纲）　E：电场强度（V/m）</div>
+</div>
+
+<p>对于厚度方向（最常用），变形量可写为：</p>
+<div class="formula">
+  &Delta;L = d<sub>33</sub> &middot; U
+  <div class="desc">&Delta;L：厚度方向伸长量（m）　d<sub>33</sub>：纵向压电常数（m/V）　U：施加电压（V）</div>
+</div>
+
+<div class="keypoint">
+  <strong>重要规律：</strong>厚度方向变形 &Delta;L = d<sub>33</sub>&middot;U <strong>只与电压有关，与材料厚度无关</strong>！
+  这是因为 S = d&middot;E = d&middot;(U/t)，而 &Delta;L = S&middot;t = d&middot;U。因此要获得大位移，需采用<strong>多层叠堆（stack）</strong>把多个 d<sub>33</sub>&middot;U 累加。
+</div>
+
+<h3>4.2 特点</h3>
+<ul>
+  <li><strong>位移极小但分辨率极高：</strong>单层变形纳米级，但可实现亚纳米定位精度。</li>
+  <li><strong>响应速度快：</strong>微秒级响应，可用于高频驱动（超声、精密扫描）。</li>
+  <li><strong>容性负载：</strong>电学上等效为电容，高频驱动需要较大电流。</li>
+  <li><strong>电压极性影响变形方向：</strong>正电压伸长则负电压缩短（沿极化方向）。</li>
+</ul>
+
+<h3>4.3 典型应用</h3>
+<p>精密定位平台（纳米级）、压电马达、喷墨打印头、超声波发生器（清洗、医疗、雾化）、自动对焦镜头、主动减振、压电蜂鸣器/扬声器。</p>
+
+<!-- ============ 5 ============ -->
+<h2>5. 压电方程（机电耦合方程组）</h2>
+<p>
+正、逆压电效应实际上同时存在、相互耦合，完整描述需要把<strong>力学量</strong>（应力 T、应变 S）和<strong>电学量</strong>（电场 E、电位移 D）联立起来。
+根据选取的自变量不同，有四种等价形式，最常用的是 <strong>d 型（应变-电荷型）</strong>：
+</p>
+
+<div class="formula" style="text-align:left; padding-left:40px;">
+  S = s<sup>E</sup> &middot; T + d &middot; E　　<span style="font-size:12px;color:#666;font-family:'Microsoft YaHei';">（逆压电：力学应变 = 弹性项 + 电致项）</span><br><br>
+  D = d &middot; T + &epsilon;<sup>T</sup> &middot; E　　<span style="font-size:12px;color:#666;font-family:'Microsoft YaHei';">（正压电：电位移 = 压电项 + 介电项）</span>
+</div>
+
+<table>
+  <tr><th>符号</th><th>名称</th><th>单位</th><th>含义</th></tr>
+  <tr><td>S</td><td>应变</td><td>—（无量纲）</td><td>相对变形量 &Delta;L/L</td></tr>
+  <tr><td>T</td><td>应力</td><td>Pa（N/m²）</td><td>单位面积上的力</td></tr>
+  <tr><td>E</td><td>电场强度</td><td>V/m</td><td>外加电场</td></tr>
+  <tr><td>D</td><td>电位移</td><td>C/m²</td><td>极化强度（表面电荷密度）</td></tr>
+  <tr><td>s<sup>E</sup></td><td>弹性柔顺系数</td><td>m²/N</td><td>恒定电场下的弹性（刚度的倒数）</td></tr>
+  <tr><td>d</td><td>压电应变常数</td><td>C/N 或 m/V</td><td>核心耦合系数（两种单位等价）</td></tr>
+  <tr><td>&epsilon;<sup>T</sup></td><td>介电常数</td><td>F/m</td><td>恒定应力下的介电常数</td></tr>
+</table>
+
+<div class="keypoint">
+  <strong>方程的含义：</strong>第一式描述"逆压电"——给电场 E 会引起应变 S；第二式描述"正压电"——给应力 T 会引起电位移 D。
+  二者共用同一个压电常数 d，这从数学上证明了正、逆压电效应是<strong>同一耦合关系的两个方向</strong>。
+  上标 E 表示"电场恒定（短路）条件下测量"，上标 T 表示"应力恒定（自由）条件下测量"。
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============ 6 ============ -->
+<h2>6. 关键物理量与压电常数</h2>
+
+<table>
+  <tr><th>常数</th><th>符号</th><th>定义/物理意义</th><th>单位</th></tr>
+  <tr><td>压电应变常数</td><td>d</td>
+    <td>正压电：单位应力产生的电荷密度（D/T）；<br>逆压电：单位电场产生的应变（S/E）。最常用，描述位移/电荷能力。</td>
+    <td>C/N = m/V</td></tr>
+  <tr><td>压电电压常数</td><td>g</td>
+    <td>单位应力产生的开路电场强度（E/T）。描述传感时的"电压灵敏度"，g = d/&epsilon;。</td>
+    <td>V&middot;m/N</td></tr>
+  <tr><td>压电应力常数</td><td>e</td>
+    <td>单位应变产生的电荷密度（D/S）。常用于有限元仿真。</td>
+    <td>C/m²</td></tr>
+  <tr><td>压电刚度常数</td><td>h</td>
+    <td>单位应变产生的电场（E/S）。</td>
+    <td>V/m</td></tr>
+  <tr><td>机电耦合系数</td><td>k</td>
+    <td>机械能与电能相互转换的<strong>效率</strong>，k² = 转换能量 / 输入能量。0&lt;k&lt;1，越大越好。</td>
+    <td>—（无量纲）</td></tr>
+  <tr><td>机械品质因数</td><td>Q<sub>m</sub></td>
+    <td>谐振时储能与损耗之比，描述机械损耗。驱动器希望高，宽带传感希望低。</td>
+    <td>—</td></tr>
+  <tr><td>介电常数</td><td>&epsilon;</td>
+    <td>决定材料电容大小，影响电荷量与驱动电流。</td>
+    <td>F/m</td></tr>
+  <tr><td>居里温度</td><td>T<sub>c</sub></td>
+    <td>超过此温度材料失去压电性（退极化）。</td>
+    <td>°C</td></tr>
+</table>
+
+<div class="keypoint">
+  <strong>d 与 g 的选用：</strong>做<strong>驱动器</strong>看重 d（同样电压产生更大位移）；
+  做<strong>传感器</strong>看重 g（同样力产生更大电压）。二者关系为 <strong>g = d / &epsilon;</strong>，
+  所以高介电常数材料 d 大但 g 不一定大。
+</div>
+
+<!-- ============ 7 ============ -->
+<h2>7. 各向异性与张量下标（3、33、31、15 的含义）</h2>
+<p>
+压电材料是<strong>各向异性</strong>的——施力方向和取电方向不同，效果不同。所以压电常数都带两个下标，写作 d<sub>ij</sub>。
+</p>
+
+<h3>7.1 坐标约定</h3>
+<p>
+规定<strong>极化方向为 3 轴（Z 轴）</strong>。三个正交轴编号 1、2、3（对应 X、Y、Z），剪切绕轴编号 4、5、6。
+</p>
+
+<!-- 坐标轴示意 -->
+<svg width="560" height="230" viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="560" height="230" fill="#fafafa" stroke="#ccc" rx="6"/>
+  <text x="280" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#6c3483">压电材料坐标系（3 轴 = 极化方向）</text>
+
+  <!-- 3D-ish axes at center-left -->
+  <g transform="translate(160,140)">
+    <!-- 3 axis (up) -->
+    <line x1="0" y1="0" x2="0" y2="-90" stroke="#e74c3c" stroke-width="2.5" marker-end="url(#ar)"/>
+    <text x="8" y="-85" font-size="13" fill="#e74c3c" font-weight="bold">3 (Z)</text>
+    <text x="8" y="-70" font-size="10" fill="#e74c3c">极化方向 P</text>
+    <!-- 1 axis (right) -->
+    <line x1="0" y1="0" x2="90" y2="0" stroke="#2471a3" stroke-width="2.5" marker-end="url(#ar)"/>
+    <text x="78" y="20" font-size="13" fill="#2471a3" font-weight="bold">1 (X)</text>
+    <!-- 2 axis (back-left) -->
+    <line x1="0" y1="0" x2="-58" y2="40" stroke="#1e8449" stroke-width="2.5" marker-end="url(#ar)"/>
+    <text x="-78" y="50" font-size="13" fill="#1e8449" font-weight="bold">2 (Y)</text>
+    <!-- origin -->
+    <circle cx="0" cy="0" r="3" fill="#333"/>
+  </g>
+
+  <!-- legend table -->
+  <g transform="translate(330,60)">
+    <text x="0" y="0" font-size="12" fill="#333" font-weight="bold">下标含义：</text>
+    <text x="0" y="24" font-size="12" fill="#333">第一个数字 = <tspan fill="#e74c3c">电极/电场方向</tspan></text>
+    <text x="0" y="46" font-size="12" fill="#333">第二个数字 = <tspan fill="#2471a3">力/变形方向</tspan></text>
+    <text x="0" y="78" font-size="11" fill="#555">1,2,3 → 沿轴的拉压</text>
+    <text x="0" y="98" font-size="11" fill="#555">4,5,6 → 绕轴的剪切</text>
+    <text x="0" y="130" font-size="11" fill="#888">例：d₃₁ = 电极在 3 面，</text>
+    <text x="0" y="148" font-size="11" fill="#888">　　力沿 1 方向</text>
+  </g>
+</svg>
+<p class="fig-title">图 3：压电材料坐标约定（极化方向定义为 3 轴）</p>
+
+<h3>7.2 常见压电常数的含义</h3>
+<table>
+  <tr><th>常数</th><th>电极方向</th><th>力/变形方向</th><th>工作模式</th><th>典型应用</th></tr>
+  <tr><td><strong>d<sub>33</sub></strong></td><td>3（极化方向）</td><td>3（同极化方向）</td><td>纵向（厚度）伸缩</td><td>叠堆驱动器、力传感器</td></tr>
+  <tr><td><strong>d<sub>31</sub></strong></td><td>3（极化方向）</td><td>1（垂直极化）</td><td>横向伸缩</td><td>双晶片弯曲、悬臂梁</td></tr>
+  <tr><td><strong>d<sub>15</sub></strong></td><td>1</td><td>绕 2 轴剪切</td><td>剪切模式</td><td>剪切加速度计</td></tr>
+  <tr><td><strong>d<sub>h</sub></strong></td><td>—</td><td>静水压</td><td>体积变化</td><td>水听器（hydrophone）</td></tr>
+</table>
+
+<div class="keypoint">
+  <strong>记忆法：</strong>d<sub>33</sub> 的两个 "3" 表示<strong>取电方向和受力方向相同</strong>（都沿极化轴），所以叫"纵向效应"，数值最大；
+  d<sub>31</sub> 表示<strong>取电沿极化轴、但受力垂直于极化轴</strong>，叫"横向效应"，常用于弯曲式器件，通常 d<sub>31</sub> 约为 d<sub>33</sub> 的一半且符号为负。
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============ 8 ============ -->
+<h2>8. 压电材料分类</h2>
+
+<table>
+  <tr><th>类别</th><th>代表材料</th><th>特点</th><th>典型用途</th></tr>
+  <tr><td><strong>压电单晶</strong></td>
+    <td>石英（SiO₂）、铌酸锂（LiNbO₃）、PMN-PT</td>
+    <td>稳定性极好、损耗低、d 较小（石英）；PMN-PT 的 d 极高</td>
+    <td>石英：频率标准、精密传感；PMN-PT：高端换能器</td></tr>
+  <tr><td><strong>压电陶瓷</strong>（多晶）</td>
+    <td>PZT（锆钛酸铅）、钛酸钡（BaTiO₃）</td>
+    <td>d 大、价廉、可定制形状；需人工极化；有铅环保问题</td>
+    <td>最常用：驱动器、传感器、超声换能器</td></tr>
+  <tr><td><strong>压电聚合物</strong></td>
+    <td>PVDF（聚偏氟乙烯）</td>
+    <td>柔软、可大面积、d 小但 g 大、阻抗匹配水/生物组织</td>
+    <td>柔性传感器、水听器、可穿戴</td></tr>
+  <tr><td><strong>压电复合材料</strong></td>
+    <td>PZT/聚合物 1-3 复合</td>
+    <td>结合陶瓷高 d 与聚合物柔性、阻抗匹配好</td>
+    <td>医用超声成像探头</td></tr>
+  <tr><td><strong>无铅压电</strong></td>
+    <td>KNN、BNT 系</td>
+    <td>环保、性能逐渐接近 PZT</td>
+    <td>替代 PZT 的发展方向</td></tr>
+</table>
+
+<h3>8.1 常见材料参数对比</h3>
+<table>
+  <tr><th>材料</th><th>d<sub>33</sub> (pC/N)</th><th>k</th><th>T<sub>c</sub> (°C)</th><th>特点</th></tr>
+  <tr><td>石英 SiO₂</td><td>2.3</td><td>0.10</td><td>573</td><td>极稳定，d 极小</td></tr>
+  <tr><td>钛酸钡 BaTiO₃</td><td>190</td><td>0.49</td><td>120</td><td>早期陶瓷，T<sub>c</sub> 低</td></tr>
+  <tr><td>PZT-4（硬）</td><td>289</td><td>0.70</td><td>328</td><td>大功率驱动，损耗低</td></tr>
+  <tr><td>PZT-5H（软）</td><td>593</td><td>0.75</td><td>195</td><td>高灵敏，传感/驱动通用</td></tr>
+  <tr><td>PVDF</td><td>&minus;33</td><td>0.15</td><td>~80</td><td>柔性，g 大</td></tr>
+  <tr><td>PMN-PT 单晶</td><td>1500~2800</td><td>0.90+</td><td>~130</td><td>性能最高，较贵</td></tr>
+</table>
+
+<!-- ============ 9 ============ -->
+<h2>9. 极化、居里温度与退极化</h2>
+
+<h3>9.1 为什么压电陶瓷需要"极化"</h3>
+<p>
+压电陶瓷（如 PZT）是<strong>多晶体</strong>，由无数随机取向的微小晶粒（电畴）组成。
+出厂未处理时各电畴方向杂乱，宏观上相互抵消，<strong>对外不显压电性</strong>。
+必须经过<strong>极化处理</strong>（poling）才能使用：
+</p>
+<ol>
+  <li>将陶瓷加热到接近居里温度；</li>
+  <li>施加强直流电场（数 kV/mm）；</li>
+  <li>电畴沿电场方向重新排列取向；</li>
+  <li>保持电场冷却，使取向"冻结"固定下来。</li>
+</ol>
+<p>极化后，陶瓷沿极化方向具有了宏观压电性，该方向即定义为 3 轴。</p>
+
+<!-- 极化示意 -->
+<svg width="720" height="190" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="720" height="190" fill="#fafafa" stroke="#ccc" rx="6"/>
+
+  <!-- before -->
+  <text x="120" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">① 极化前（杂乱）</text>
+  <rect x="55" y="45" width="130" height="110" fill="#f4ecf7" stroke="#6c3483" stroke-width="1.5" rx="3"/>
+  <!-- random arrows -->
+  <line x1="75" y1="70" x2="95" y2="60" stroke="#6c3483" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="110" y1="65" x2="105" y2="88" stroke="#6c3483" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="140" y1="75" x2="160" y2="80" stroke="#6c3483" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="80" y1="120" x2="70" y2="100" stroke="#6c3483" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="120" y1="115" x2="140" y2="125" stroke="#6c3483" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="155" y1="120" x2="148" y2="100" stroke="#6c3483" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="95" y1="140" x2="115" y2="138" stroke="#6c3483" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <!-- arrow -->
+  <line x1="205" y1="100" x2="255" y2="100" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="230" y="90" text-anchor="middle" font-size="10" fill="#e74c3c">加电场</text>
+
+  <!-- during -->
+  <text x="360" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">② 极化中（强电场 + 加热）</text>
+  <rect x="295" y="45" width="130" height="110" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5" rx="3"/>
+  <!-- field lines + aligning arrows -->
+  <line x1="315" y1="60" x2="315" y2="140" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="345" y1="62" x2="345" y2="140" stroke="#6c3483" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="375" y1="58" x2="372" y2="140" stroke="#6c3483" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="405" y1="62" x2="405" y2="140" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="280" y="55" font-size="11" fill="#e74c3c">+</text>
+  <text x="280" y="150" font-size="11" fill="#2471a3">&minus;</text>
+
+  <!-- arrow -->
+  <line x1="445" y1="100" x2="495" y2="100" stroke="#333" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="470" y="90" text-anchor="middle" font-size="10" fill="#2471a3">冷却撤场</text>
+
+  <!-- after -->
+  <text x="600" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">③ 极化后（定向）</text>
+  <rect x="535" y="45" width="130" height="110" fill="#d6eaf8" stroke="#2471a3" stroke-width="1.5" rx="3"/>
+  <line x1="555" y1="60" x2="555" y2="140" stroke="#2471a3" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="585" y1="60" x2="585" y2="140" stroke="#2471a3" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="615" y1="60" x2="615" y2="140" stroke="#2471a3" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="645" y1="60" x2="645" y2="140" stroke="#2471a3" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="600" y="175" text-anchor="middle" font-size="10" fill="#2471a3">电畴定向，具备压电性</text>
+</svg>
+<p class="fig-title">图 4：压电陶瓷的极化处理过程（电畴从杂乱到定向）</p>
+
+<h3>9.2 退极化（失效）</h3>
+<p>极化后的压电陶瓷在以下情况会<strong>退极化</strong>（失去压电性）：</p>
+<ul>
+  <li><strong>过热：</strong>温度超过居里温度 T<sub>c</sub>（或接近时长期使用），电畴重新无序。<strong>使用温度应低于 T<sub>c</sub> 的一半</strong>较安全。</li>
+  <li><strong>强反向电场：</strong>施加与极化方向相反的强电场。</li>
+  <li><strong>过大机械应力：</strong>超过材料承受极限的应力会扰乱电畴。</li>
+  <li><strong>老化：</strong>长期使用性能缓慢自然衰减（对数规律）。</li>
+</ul>
+
+<!-- ============ 10 ============ -->
+<h2>10. 工程应用总览</h2>
+<table>
+  <tr><th>效应</th><th>应用领域</th><th>具体器件 / 例子</th></tr>
+  <tr><td rowspan="4" style="background:#eafaf1;"><strong>正压电<br>（传感）</strong></td>
+    <td>力学测量</td><td>力传感器、压力传感器、称重</td></tr>
+  <tr><td>运动测量</td><td>加速度计、振动传感器、陀螺</td></tr>
+  <tr><td>声学</td><td>麦克风、水听器、超声接收</td></tr>
+  <tr><td>能量采集</td><td>振动发电、压电地砖、可穿戴自供电</td></tr>
+  <tr><td rowspan="4" style="background:#ebf5fb;"><strong>逆压电<br>（驱动）</strong></td>
+    <td>精密定位</td><td>纳米定位台、AFM/STM 扫描器、自动对焦</td></tr>
+  <tr><td>超声发生</td><td>超声清洗、超声雾化、医疗超声、超声焊接</td></tr>
+  <tr><td>流体控制</td><td>喷墨打印头、压电微泵、压电阀</td></tr>
+  <tr><td>声/振</td><td>蜂鸣器、压电扬声器、主动减振</td></tr>
+  <tr><td style="background:#f4ecf7;"><strong>双向<br>（收发一体）</strong></td>
+    <td>超声换能 / 检测</td><td>超声测距、无损检测（NDT）、超声成像、声呐</td></tr>
+</table>
+
+<!-- ============ 11 ============ -->
+<h2>11. 常见误区与要点小结</h2>
+
+<div class="keypoint">
+  <strong>易混淆：正 vs 逆</strong><br>
+  · <strong>正压电</strong> = 压它出电（机械→电），做<strong>传感器</strong>。<br>
+  · <strong>逆压电</strong> = 通电它变形（电→机械），做<strong>驱动器</strong>。<br>
+  · 注意"正/逆"指的是能量转换方向，不是电压正负！
+</div>
+
+<h3>核心要点回顾</h3>
+<ol>
+  <li>压电效应的微观本质：<strong>非中心对称晶体受力时正负电荷中心分离产生极化</strong>。</li>
+  <li>正、逆压电效应共用同一压电常数 d，是同一耦合关系的两个方向。</li>
+  <li>厚度方向变形 &Delta;L = d<sub>33</sub>&middot;U <strong>只取决于电压，与厚度无关</strong>；大位移靠叠堆。</li>
+  <li>正压电只能测<strong>动态</strong>力（电荷会泄放），不能测静态恒力。</li>
+  <li>做驱动看 d，做传感看 g，二者关系 g = d/&epsilon;。</li>
+  <li>下标 d<sub>ij</sub>：第一位是电方向，第二位是力方向；d<sub>33</sub> 纵向最大，d<sub>31</sub> 横向用于弯曲。</li>
+  <li>压电陶瓷必须经<strong>极化</strong>才有压电性；过热（超 T<sub>c</sub>）、强反向场、过应力会<strong>退极化</strong>。</li>
+  <li>压电材料电学上等效为<strong>电容</strong>：高频驱动需大电流，传感时高内阻需电荷放大器。</li>
+</ol>
+
+<h3>常用公式速查</h3>
+<table>
+  <tr><th>场景</th><th>公式</th><th>说明</th></tr>
+  <tr><td>正压电产生电荷</td><td>Q = d &middot; F</td><td>力 → 电荷</td></tr>
+  <tr><td>逆压电产生应变</td><td>S = d &middot; E</td><td>电场 → 应变</td></tr>
+  <tr><td>厚度变形量</td><td>&Delta;L = d<sub>33</sub> &middot; U</td><td>与厚度无关</td></tr>
+  <tr><td>开路电压（传感）</td><td>U = g &middot; T &middot; t</td><td>g = d/&epsilon;</td></tr>
+  <tr><td>压电耦合方程</td><td>S = s<sup>E</sup>T + dE　D = dT + &epsilon;<sup>T</sup>E</td><td>完整机电耦合</td></tr>
+  <tr><td>能量转换效率</td><td>k² = 转换能/输入能</td><td>机电耦合系数</td></tr>
+</table>
+
+<hr>
+<p style="text-align:center; color:#888; font-size:12px; margin-top:20px;">
+  压电效应基础理论学习资料 · 仅供学习参考<br>
+  使用浏览器"打印"功能（Ctrl+P）→ 目标选择"另存为 PDF"，即可生成 PDF 文件。
+</p>
+
+</body>
+</html>

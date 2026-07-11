@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: "Microsoft YaHei","SimSun",sans-serif; font-size:12pt; line-height:1.7; color:#222; }
+h1 { font-size:20pt; border-bottom:3px solid #2c5aa0; padding-bottom:8px; color:#1a3d6e; }
+h2 { font-size:15pt; color:#2c5aa0; margin-top:22px; border-left:5px solid #2c5aa0; padding-left:10px; }
+h3 { font-size:13pt; color:#333; margin-top:16px; }
+table { border-collapse:collapse; width:100%; margin:12px 0; font-size:10.5pt; }
+th,td { border:1px solid #aaa; padding:6px 10px; text-align:left; }
+th { background:#2c5aa0; color:#fff; }
+tr:nth-child(even) { background:#f2f6fc; }
+code { background:#eef; padding:1px 4px; border-radius:3px; }
+strong { color:#1a3d6e; }
+</style></head><body><h1>振动 / 测试的各种激励方法</h1>
+<p>振动测试中的激励方法是模态分析、结构动力学测试的核心环节。下面按<strong>激励设备/能量类型</strong>和<strong>激励信号类型</strong>两个维度系统梳理。</p>
+<h2>一、按激励方式(设备/物理形式)分类</h2>
+<h3>1. 锤击法(Impact / Hammer Testing)</h3>
+<p>用<strong>力锤</strong>(带力传感器)敲击结构,瞬态宽频激励。
+- <strong>优点</strong>:设备简单、便携、无需固定、快速,适合现场和大型结构
+- <strong>缺点</strong>:能量低、频率上限受锤头材质限制、信噪比低、易出现连击(double hit)
+- 锤头选择决定频带:钢头 → 高频,尼龙/橡胶头 → 低频</p>
+<h3>2. 激振器法(Shaker / Exciter)</h3>
+<ul>
+<li><strong>电磁激振器(Electrodynamic)</strong>:最常用,频带宽(可达数 kHz)、波形可控</li>
+<li><strong>液压激振器(Hydraulic)</strong>:大力值、低频、大位移,适合大型结构/地震模拟</li>
+<li><strong>机械式(偏心质量旋转)</strong>:产生与转速平方成正比的简谐力,常用于现场结构</li>
+<li>连接方式用<strong>顶杆(stinger)</strong>,只传轴向力,避免附加约束</li>
+</ul>
+<h3>3. 振动台(Shaker Table)</h3>
+<p>整体激励,常用于环境模拟、可靠性试验:
+- 电动振动台、液压振动台、三综合台(温度 + 湿度 + 振动)</p>
+<h3>4. 其他激励源</h3>
+<ul>
+<li><strong>声激励</strong>:扬声器、混响室声场(非接触,适合薄壁/轻质件)</li>
+<li><strong>环境激励 / 工作模态(OMA)</strong>:利用风、车流、海浪等环境随机载荷,无需人工激励,适合在役大型结构(桥梁、建筑、风机)</li>
+<li><strong>阶跃释放法(Step Relaxation)</strong>:静态加载后突然释放,产生瞬态响应</li>
+<li><strong>非接触激励</strong>:激光、电磁、压电作动器(PZT)</li>
+</ul>
+<h2>二、按激励信号类型分类(主要针对激振器)</h2>
+<table>
+<thead>
+<tr>
+<th>信号类型</th>
+<th>特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>正弦扫频 (Sine Sweep)</strong></td>
+<td>单频逐点扫过,信噪比高,能量集中</td>
+<td>高精度、需要大能量、非线性识别</td>
+</tr>
+<tr>
+<td><strong>步进正弦 (Stepped Sine)</strong></td>
+<td>逐频稳态测量,最准</td>
+<td>共振点精测、阻尼测量</td>
+</tr>
+<tr>
+<td><strong>随机 (Random/White/Pink noise)</strong></td>
+<td>同时激励全频带,快</td>
+<td>线性结构快速模态测试</td>
+</tr>
+<tr>
+<td><strong>猝发随机 (Burst Random)</strong></td>
+<td>间歇随机,减小泄漏</td>
+<td>抑制频谱泄漏</td>
+</tr>
+<tr>
+<td><strong>周期随机 (Periodic Random)</strong></td>
+<td>多次平均消除泄漏</td>
+<td>高质量 FRF</td>
+</tr>
+<tr>
+<td><strong>伪随机 (Pseudo Random)</strong></td>
+<td>周期性确定信号</td>
+<td>无泄漏、线性系统</td>
+</tr>
+<tr>
+<td><strong>快速正弦扫频 (Chirp/Fast Sweep)</strong></td>
+<td>一个采样周期内扫频</td>
+<td>兼顾随机的快与正弦的能量</td>
+</tr>
+<tr>
+<td><strong>多正弦 (Multisine)</strong></td>
+<td>多个正弦叠加,可控谐波</td>
+<td>非线性检测、相位优化</td>
+</tr>
+<tr>
+<td><strong>瞬态/脉冲 (Impulse)</strong></td>
+<td>锤击对应信号</td>
+<td>锤击法</td>
+</tr>
+</tbody>
+</table>
+<h2>三、选择建议</h2>
+<ul>
+<li><strong>快速现场/大结构</strong> → 锤击法或环境激励(OMA)</li>
+<li><strong>实验室高精度模态</strong> → 电磁激振器 + 随机/猝发随机</li>
+<li><strong>测阻尼、共振、非线性</strong> → 步进正弦 / 正弦扫频</li>
+<li><strong>抑制泄漏</strong> → 猝发随机、周期随机、伪随机</li>
+<li><strong>多输入多输出 (MIMO)</strong> → 多激振器 + 不相关随机信号</li>
+</ul></body></html>

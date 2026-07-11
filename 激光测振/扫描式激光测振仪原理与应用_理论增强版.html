@@ -1,0 +1,1772 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 16mm 13mm; }
+body { font-family: "Microsoft YaHei","SimSun",sans-serif; font-size:10.2pt; line-height:1.66; color:#222; }
+h1 { font-size:19pt; border-bottom:3px solid #1f4e79; padding-bottom:8px; color:#123c69; text-align:center; page-break-after:avoid; }
+h2 { font-size:14pt; color:#fff; background:#1f4e79; padding:7px 12px; margin-top:25px; border-radius:4px; page-break-after:avoid; }
+h3 { font-size:12.3pt; color:#1f4e79; margin-top:17px; border-left:5px solid #1f4e79; padding-left:10px; page-break-after:avoid; }
+h4 { font-size:11.2pt; color:#333; margin-top:12px; page-break-after:avoid; }
+table { border-collapse:collapse; width:100%; margin:10px 0; font-size:8.2pt; page-break-inside:avoid; }
+th,td { border:1px solid #999; padding:4px 6px; text-align:left; vertical-align:top; }
+th { background:#1f4e79; color:#fff; }
+tr:nth-child(even) { background:#f4f8fc; }
+pre { background:#f7f7f7; border:1px solid #ddd; border-left:4px solid #1f4e79; padding:8px; font-size:8.3pt; overflow-x:auto; page-break-inside:avoid; white-space:pre-wrap; }
+code { background:#eef2ff; padding:1px 4px; border-radius:3px; font-family:Consolas,monospace; }
+pre code { background:none; padding:0; }
+strong { color:#123c69; }
+blockquote { background:#f2f6fc; border-left:4px solid #1f4e79; margin:12px 0; padding:8px 14px; color:#444; }
+hr { border:none; border-top:1px solid #ccc; margin:18px 0; }
+em { color:#666; }
+img { max-width:92%; display:block; margin:12px auto; page-break-inside:avoid; }
+ul,ol { margin-top:5px; }
+li { margin:1.5px 0; }
+</style></head><body><h1 id="_1">扫描式激光测振仪原理与应用（理论增强版）</h1>
+<p><strong>——面向振动测试、实验模态分析、声振/NVH、超声、微纳结构与无损检测的非接触测量教材</strong></p>
+<p><strong>理论增强版：补充光学干涉模型、多普勒矢量理论、外差解调、模态叠加、空间采样、三维标定与测量不确定度分析</strong></p>
+<hr />
+<h2 id="_2">前言</h2>
+<p>扫描式激光测振仪（Scanning Laser Doppler Vibrometer, SLDV 或 SLV）是现代实验振动测试中极为重要的非接触测量设备。它以激光多普勒效应为基础，通过测量被测表面反射光的频率变化，获得结构表面沿激光束方向的振动速度；再借助扫描头、测点网格、参考信号和数据处理算法，将单点速度测量扩展为全场振动测量。</p>
+<p>对于轻薄结构、微小结构、高频结构、高温结构、难以粘贴传感器的结构，扫描式激光测振仪具有传统接触式传感器难以替代的优势。它可以在不改变结构动力学特性的前提下，获得大量空间测点的速度响应、频率响应函数、工作变形形态（ODS）和模态振型。</p>
+<p>本教材扩展版服务于以下教学和工程目标：</p>
+<ol>
+<li>理解激光多普勒测振的物理原理；</li>
+<li>掌握单点 LDV、扫描式 LDV 和三维 LDV 的系统构成；</li>
+<li>能够设计扫描测振实验；</li>
+<li>能够正确处理速度、位移、加速度、FRF、相干函数和 ODS 数据；</li>
+<li>能够识别余弦误差、散斑噪声、反射光不足、扫描不同步等常见问题；</li>
+<li>能够将扫描式激光测振应用于模态分析、NVH、超声换能、MEMS 和无损检测。</li>
+</ol>
+<p>需要特别强调的是：扫描式激光测振仪虽然是光学仪器，但本教材不是纯光学教材，而是面向<strong>振动测试工程</strong>的应用型教材。光学原理的讲解以支撑工程测量为目标，重点放在“怎么测、怎么布点、怎么处理数据、怎么判断结果是否可信、怎么应用于实际结构”。</p>
+<hr />
+<h1 id="1">第 1 章 非接触振动测量概论</h1>
+<h2 id="11">1.1 振动测量在工程中的作用</h2>
+<p>机械、土木、航空、车辆、电子、声学和精密仪器系统在运行过程中都会产生振动。振动测试的目的通常包括：</p>
+<ul>
+<li>识别固有频率和模态振型；</li>
+<li>判断结构是否存在共振风险；</li>
+<li>验证有限元模型；</li>
+<li>寻找噪声和振动源；</li>
+<li>评估产品可靠性；</li>
+<li>分析故障和裂纹；</li>
+<li>设计主动或被动减振方案；</li>
+<li>测量超声换能器、压电作动器、MEMS 器件的动态性能。</li>
+</ul>
+<p>振动响应可以用位移、速度、加速度、应变、声压或电信号表示。不同测量手段适合不同频带、不同结构尺度和不同环境条件。</p>
+<h2 id="12">1.2 接触式测量的局限</h2>
+<p>传统振动测量多使用加速度计、位移传感器、速度传感器和应变片。它们成熟可靠，但在以下场合会遇到明显限制：</p>
+<h3 id="121">1.2.1 附加质量问题</h3>
+<p>加速度计必须粘贴、螺接或磁吸在结构表面。对于大型钢结构，几克质量可以忽略；但对于薄板、PCB、电池片、复合材料薄壁、MEMS 或微型扬声器振膜，加速度计的附加质量可能显著改变结构的固有频率和模态振型。</p>
+<h3 id="122">1.2.2 测点数量问题</h3>
+<p>若要获得完整振型，需要大量空间测点。接触式传感器要么需要大量通道，要么需要移动传感器逐点测量，效率低且容易引入安装差异。</p>
+<h3 id="123">1.2.3 高频测量问题</h3>
+<p>在高频或超声频段，传感器质量、粘接层刚度、安装方式都会显著影响测量结果。普通加速度计的频响也可能不足。</p>
+<h3 id="124">1.2.4 特殊环境问题</h3>
+<p>高温、高压、强电磁干扰、危险区域、旋转结构、透明或微小结构等场合，接触式传感器往往难以安装或无法长期工作。</p>
+<h2 id="13">1.3 非接触测量的优势</h2>
+<p>非接触测量包括电涡流位移、电容位移、光学位移、激光干涉、激光多普勒测振、机器视觉等。扫描式激光测振仪的突出优势包括：</p>
+<ul>
+<li>不改变被测结构动力学特性；</li>
+<li>测点密度高；</li>
+<li>适合高频测量；</li>
+<li>可远距离测量；</li>
+<li>可显示全场振动动画；</li>
+<li>可与模态分析软件无缝结合；</li>
+<li>对微小振动和微小结构特别有效。</li>
+</ul>
+<h2 id="14">1.4 接触式与非接触式测量对比</h2>
+<table>
+<thead>
+<tr>
+<th>测量方式</th>
+<th>输出量</th>
+<th style="text-align: right;">典型频带</th>
+<th>优点</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加速度计</td>
+<td>加速度</td>
+<td style="text-align: right;">Hz 到数十 kHz</td>
+<td>成熟、便宜、鲁棒</td>
+<td>附加质量、安装影响</td>
+</tr>
+<tr>
+<td>应变片</td>
+<td>应变</td>
+<td style="text-align: right;">低频到中高频</td>
+<td>可测局部应力相关量</td>
+<td>粘贴复杂、只能局部</td>
+</tr>
+<tr>
+<td>电涡流位移计</td>
+<td>位移</td>
+<td style="text-align: right;">低频到中频</td>
+<td>适合金属转轴位移</td>
+<td>需近距离、测点少</td>
+</tr>
+<tr>
+<td>电容位移计</td>
+<td>位移</td>
+<td style="text-align: right;">低频到中高频</td>
+<td>分辨率高</td>
+<td>间隙小、环境敏感</td>
+</tr>
+<tr>
+<td>单点 LDV</td>
+<td>速度</td>
+<td style="text-align: right;">低频到 MHz</td>
+<td>非接触、高带宽</td>
+<td>一次一点</td>
+</tr>
+<tr>
+<td>扫描 LDV</td>
+<td>速度场</td>
+<td style="text-align: right;">低频到 MHz</td>
+<td>全场、非接触</td>
+<td>逐点扫描、价格高</td>
+</tr>
+<tr>
+<td>三维 LDV</td>
+<td>三向速度</td>
+<td style="text-align: right;">低频到 MHz</td>
+<td>三维矢量测量</td>
+<td>标定复杂、成本高</td>
+</tr>
+</tbody>
+</table>
+<h2 id="15">1.5 扫描式激光测振仪的定位</h2>
+<p>扫描式激光测振仪不是简单替代加速度计，而是提供了一种新的测量能力：<strong>非接触、密集空间测点、全场可视化振动测量</strong>。它尤其适用于：</p>
+<ul>
+<li>需要观察振型空间分布的结构；</li>
+<li>传感器附加质量不可接受的结构；</li>
+<li>高频或超声结构；</li>
+<li>微纳结构；</li>
+<li>声振耦合和噪声源定位；</li>
+<li>有限元模型验证。</li>
+</ul>
+<hr />
+<h1 id="2">第 2 章 振动测量与模态分析基础</h1>
+<h2 id="21">2.1 位移、速度、加速度</h2>
+<p>简谐振动可写为：</p>
+<pre><code class="language-text">x(t)=X sin(ωt)
+</code></pre>
+<p>速度与加速度分别为：</p>
+<pre><code class="language-text">v(t)=dx/dt=ωX cos(ωt)
+a(t)=d²x/dt²=-ω²X sin(ωt)
+</code></pre>
+<p>因此，频率越高，在相同位移幅值下速度和加速度越大。激光测振仪输出速度，这在中高频振动中非常自然，因为速度既不像位移那样低频漂移严重，也不像加速度那样对高频噪声过于敏感。</p>
+<h2 id="22">2.2 频域关系</h2>
+<p>频域中：</p>
+<pre><code class="language-text">V(ω)=jωX(ω)
+A(ω)=jωV(ω)=-ω²X(ω)
+</code></pre>
+<p>由速度求位移：</p>
+<pre><code class="language-text">X(ω)=V(ω)/(jω)
+</code></pre>
+<p>由速度求加速度：</p>
+<pre><code class="language-text">A(ω)=jωV(ω)
+</code></pre>
+<p>工程注意：</p>
+<ul>
+<li>积分会放大低频噪声；</li>
+<li>微分会放大高频噪声；</li>
+<li>因此速度信号转换前应进行合理滤波和频带限制。</li>
+</ul>
+<h2 id="23">2.3 频率响应函数</h2>
+<p>若结构输入力为 <code>F(ω)</code>，输出响应为 <code>X(ω)</code>，则：</p>
+<pre><code class="language-text">H(ω)=X(ω)/F(ω)
+</code></pre>
+<p>如果输出为速度，则：</p>
+<pre><code class="language-text">Y(ω)=V(ω)/F(ω)
+</code></pre>
+<p><code>Y(ω)</code> 称为机械导纳或速度频响函数。扫描式激光测振仪测得每个测点速度 <code>V_i(ω)</code>，配合固定参考力 <code>F(ω)</code> 可得到：</p>
+<pre><code class="language-text">Y_i(ω)=V_i(ω)/F(ω)
+</code></pre>
+<p>所有测点的 <code>Y_i(ω)</code> 构成一个空间响应向量，可用于显示工作变形或识别模态振型。</p>
+<h2 id="24-frf">2.4 FRF 的物理意义</h2>
+<p>FRF 不是简单的响应谱，而是输入与输出之间的传递关系。它能部分消除激励幅值变化的影响，使不同测点、不同实验之间更可比。</p>
+<p>对于线性系统，FRF 主要包含结构自身动力学特性：</p>
+<ul>
+<li>固有频率；</li>
+<li>阻尼；</li>
+<li>振型；</li>
+<li>模态参与程度；</li>
+<li>输入/输出位置影响。</li>
+</ul>
+<h2 id="25">2.5 相干函数</h2>
+<p>相干函数定义为：</p>
+<pre><code class="language-text">γ²(ω)=|G_xy(ω)|²/[G_xx(ω)G_yy(ω)]
+</code></pre>
+<p>它衡量输入与输出之间的线性相关程度。相干度低可能来自：</p>
+<ul>
+<li>输入信号能量不足；</li>
+<li>输出噪声过大；</li>
+<li>结构非线性；</li>
+<li>多个不相关输入同时存在；</li>
+<li>激振锤双击；</li>
+<li>测点反射光不足；</li>
+<li>参考信号错误；</li>
+<li>扫描期间工况变化。</li>
+</ul>
+<p><img alt="图4 FRF与相干函数示意" src="slv_fig/fig4_frf_coherence.png" /></p>
+<h2 id="26-ods">2.6 ODS 与模态振型</h2>
+<p>工作变形形态（ODS）是结构在某一实际工作频率下的响应形状。模态振型是结构固有模态对应的空间形状。</p>
+<p>一个 ODS 可能由多个模态叠加而成：</p>
+<pre><code class="language-text">x(ω)=Σ φ_r q_r(ω)
+</code></pre>
+<p>其中 <code>φ_r</code> 是第 <code>r</code> 阶模态振型，<code>q_r(ω)</code> 是该模态在频率 <code>ω</code> 下的响应参与量。因此，在非共振频率处显示出来的形态一般不是单一模态。</p>
+<p><img alt="图5 ODS 与模态振型不是同一概念" src="slv_fig/fig5_ods_mode.png" /></p>
+<hr />
+<h1 id="3">第 3 章 激光、干涉与多普勒效应</h1>
+<h2 id="31">3.1 激光的测量优势</h2>
+<p>激光具有单色性、相干性、方向性和高亮度。这些特性使它适合高精度非接触测量。</p>
+<ul>
+<li>单色性使光频稳定；</li>
+<li>相干性使干涉测量成为可能；</li>
+<li>方向性使光束可远距离传播并聚焦到小光斑；</li>
+<li>高亮度提高信噪比。</li>
+</ul>
+<h2 id="32">3.2 光的相位与光程</h2>
+<p>光波可表示为：</p>
+<pre><code class="language-text">E(t)=E0 cos(2πft+φ)
+</code></pre>
+<p>其中 <code>φ</code> 为相位。当光传播路径变化时，相位变化。若光程变化为 <code>ΔL</code>，相位变化为：</p>
+<pre><code class="language-text">Δφ=2πΔL/λ
+</code></pre>
+<p>反射式测量中，目标移动位移 <code>x</code> 时，光程变化为 <code>2x</code>，因此：</p>
+<pre><code class="language-text">Δφ=4πx/λ
+</code></pre>
+<p>这说明激光干涉对位移非常敏感。对于 <code>λ=633 nm</code> 的红色 He-Ne 激光，半个波长量级的位移就会带来明显相位变化。</p>
+<h2 id="33">3.3 干涉光强</h2>
+<p>两束相干光叠加后的光强为：</p>
+<pre><code class="language-text">I=I1+I2+2√(I1I2)cos(Δφ)
+</code></pre>
+<p>当 <code>Δφ</code> 随时间变化时，光电探测器接收到的光强也随时间变化。激光测振仪通过分析这种变化获得速度信息。</p>
+<h2 id="34">3.4 多普勒效应</h2>
+<p>对于反射式激光测振，若目标沿激光方向速度为 <code>v</code>，反射光频移为：</p>
+<pre><code class="language-text">Δf=2v/λ
+</code></pre>
+<p>速度为：</p>
+<pre><code class="language-text">v=λΔf/2
+</code></pre>
+<p>例如，若激光波长为 <code>633 nm</code>，目标速度为 <code>1 mm/s</code>，则频移约为：</p>
+<pre><code class="language-text">Δf = 2×0.001 / 633×10^-9 ≈ 3159 Hz
+</code></pre>
+<p>可见即使很小的速度，也会产生可检测的频移。</p>
+<h2 id="35">3.5 外差干涉与方向判别</h2>
+<p>若只测量频移绝对值，难以判断目标是靠近还是远离测振仪。外差干涉通过给参考光引入固定频移 <code>f_B</code>，使探测信号变为：</p>
+<pre><code class="language-text">f_signal=f_B±Δf
+</code></pre>
+<p>符号的正负对应运动方向。这使 LDV 可以输出带符号的速度。</p>
+<p><img alt="图7 外差激光测振中的拍频信号与方向判别" src="slv_fig/fig7_heterodyne.png" /></p>
+<h2 id="36">3.6 相位解调与频率解调</h2>
+<p>激光测振仪内部解调器可以从拍频信号中恢复速度。常见思路包括：</p>
+<ul>
+<li>频率跟踪；</li>
+<li>相位解调；</li>
+<li>正交解调；</li>
+<li>数字锁相环；</li>
+<li>零交叉计数；</li>
+<li>IQ 解调。</li>
+</ul>
+<p>现代仪器通常将光电信号数字化后进行数字信号处理，以获得较宽动态范围和较高稳定性。</p>
+<hr />
+<h1 id="4">第 4 章 单点激光多普勒测振仪</h1>
+<p><img alt="图1 激光多普勒测振仪基本链路" src="slv_fig/fig1_ldv_principle.png" /></p>
+<h2 id="41">4.1 系统组成</h2>
+<p>单点 LDV 通常包括：</p>
+<ol>
+<li>激光器；</li>
+<li>分光器；</li>
+<li>参考光路；</li>
+<li>测量光路；</li>
+<li>声光调制器；</li>
+<li>干涉单元；</li>
+<li>光电探测器；</li>
+<li>速度解码器；</li>
+<li>信号输出接口。</li>
+</ol>
+<h2 id="42">4.2 工作链路</h2>
+<pre><code class="language-text">激光器
+  ↓
+分光器
+  ├── 参考光：经过调制形成频移 fB
+  └── 测量光：照射被测表面，反射后携带 Δf
+          ↓
+两束光重新合束干涉
+          ↓
+光电探测器得到拍频信号
+          ↓
+解调器输出速度 v(t)
+</code></pre>
+<h2 id="43-ldv">4.3 LDV 输出信号类型</h2>
+<p>LDV 可能提供：</p>
+<ul>
+<li>模拟速度电压输出；</li>
+<li>数字速度输出；</li>
+<li>位移输出（内部积分）；</li>
+<li>加速度输出（内部微分）；</li>
+<li>反射光强信号；</li>
+<li>过载或掉光状态信号。</li>
+</ul>
+<p>在实验模态分析中，最常用的是速度输出。</p>
+<h2 id="44">4.4 速度量程、灵敏度和噪声</h2>
+<p>LDV 的速度量程应根据目标振动幅值和频率选择。若量程过小，会过载；量程过大，则分辨率和信噪比可能下降。</p>
+<p>影响噪声的因素包括：</p>
+<ul>
+<li>反射光强；</li>
+<li>表面散斑；</li>
+<li>光路稳定性；</li>
+<li>环境振动；</li>
+<li>空气扰动；</li>
+<li>电子噪声；</li>
+<li>解调器带宽。</li>
+</ul>
+<h2 id="45-ldv">4.5 单点 LDV 的典型使用场景</h2>
+<ul>
+<li>测量某一点速度；</li>
+<li>校准振动台；</li>
+<li>测量压电作动器输出；</li>
+<li>测量超声换能器端面振速；</li>
+<li>与加速度计进行对比；</li>
+<li>作为扫描测振系统的基础测量单元。</li>
+</ul>
+<hr />
+<h1 id="5">第 5 章 扫描式激光测振仪结构与原理</h1>
+<p><img alt="图2 扫描式测振逐点扫描示意" src="slv_fig/fig2_scan_grid.png" /></p>
+<h2 id="51-ldv">5.1 扫描式 LDV 的核心思想</h2>
+<p>扫描式 LDV 将单点 LDV 与扫描机构结合，通过控制振镜改变激光方向，使光斑依次落在结构表面的不同位置。每个位置测得一个速度响应，最终拼接成全场响应。</p>
+<p>其本质可以概括为：</p>
+<pre><code class="language-text">单点高精度速度测量
+      +
+空间扫描定位
+      +
+固定参考相位
+      +
+数据重建算法
+      =
+全场振动测量
+</code></pre>
+<h2 id="52">5.2 主要硬件组成</h2>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>激光测振头</td>
+<td>发射和接收激光，测量速度</td>
+</tr>
+<tr>
+<td>X/Y 振镜</td>
+<td>控制光束方向，实现扫描</td>
+</tr>
+<tr>
+<td>摄像系统</td>
+<td>显示被测对象，辅助定义测点</td>
+</tr>
+<tr>
+<td>自动聚焦系统</td>
+<td>保证光斑聚焦</td>
+</tr>
+<tr>
+<td>反射光监测</td>
+<td>判断测点信号质量</td>
+</tr>
+<tr>
+<td>数据采集模块</td>
+<td>同步采集速度、力、参考信号</td>
+</tr>
+<tr>
+<td>控制软件</td>
+<td>定义网格、执行扫描、处理数据</td>
+</tr>
+<tr>
+<td>模态分析软件</td>
+<td>识别模态参数、显示振型动画</td>
+</tr>
+</tbody>
+</table>
+<h2 id="53">5.3 扫描方式</h2>
+<p>常见扫描方式包括：</p>
+<ol>
+<li><strong>规则网格扫描</strong>：适合平板、矩形结构；</li>
+<li><strong>线扫描</strong>：适合梁、杆、轴类结构；</li>
+<li><strong>极坐标扫描</strong>：适合圆盘、振膜、转子；</li>
+<li><strong>导入 CAD/有限元网格</strong>：适合复杂结构；</li>
+<li><strong>手动选点</strong>：适合少量关键测点。</li>
+</ol>
+<h2 id="54">5.4 逐点扫描与相位一致性</h2>
+<p>多数扫描式 LDV 并非真正同时测量所有点，而是逐点测量。若没有统一参考，不同测点之间的相位无法正确比较。</p>
+<p>例如，若第 1 点在 10:00 测量，第 100 点在 10:30 测量，则二者的相位关系只有在以下条件下才有意义：</p>
+<ul>
+<li>激励稳定；</li>
+<li>结构不变；</li>
+<li>参考信号一致；</li>
+<li>相位计算相对于同一参考。</li>
+</ul>
+<h2 id="55">5.5 参考信号选择</h2>
+<table>
+<thead>
+<tr>
+<th>测试类型</th>
+<th>推荐参考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shaker 模态测试</td>
+<td>力传感器信号</td>
+</tr>
+<tr>
+<td>激振锤测试</td>
+<td>力锤信号</td>
+</tr>
+<tr>
+<td>压电片激励</td>
+<td>驱动电压或固定响应点</td>
+</tr>
+<tr>
+<td>扬声器声激励</td>
+<td>驱动电压或麦克风参考</td>
+</tr>
+<tr>
+<td>运行状态 ODS</td>
+<td>转速脉冲或固定响应点</td>
+</tr>
+<tr>
+<td>环境激励</td>
+<td>工作模态识别算法中的参考通道</td>
+</tr>
+</tbody>
+</table>
+<h2 id="56">5.6 测点网格设计</h2>
+<p>测点间距应满足空间采样要求。若目标振型空间波长为 <code>λ_s</code>，测点间距应远小于该波长，工程上可取：</p>
+<pre><code class="language-text">Δx ≤ λ_s/4 到 λ_s/6
+</code></pre>
+<p>否则可能出现空间混叠，导致高阶振型识别错误。</p>
+<h2 id="57">5.7 表面反射条件</h2>
+<p>不同表面对 LDV 的影响很大。</p>
+<p><img alt="图11 不同表面反射特性对LDV信号质量的影响" src="slv_fig/fig11_reflection.png" /></p>
+<table>
+<thead>
+<tr>
+<th>表面类型</th>
+<th>特点</th>
+<th>处理建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>漫反射粗糙面</td>
+<td>光返回较稳定但强度可能低</td>
+<td>适当提高光强或贴反光点</td>
+</tr>
+<tr>
+<td>黑色吸光面</td>
+<td>信号弱</td>
+<td>贴反光胶带、喷浅色粉</td>
+</tr>
+<tr>
+<td>镜面</td>
+<td>反射强但方向性强</td>
+<td>调整角度或轻微喷粉</td>
+</tr>
+<tr>
+<td>透明材料</td>
+<td>多重反射或透射</td>
+<td>涂薄反射层</td>
+</tr>
+<tr>
+<td>曲面</td>
+<td>光斑易偏离接收方向</td>
+<td>分区域测量或用 3D 系统</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="6">第 6 章 三维扫描激光测振技术</h1>
+<p><img alt="图6 三维扫描测振" src="slv_fig/fig6_3d_ldv.png" /></p>
+<h2 id="61">6.1 一维测量的局限</h2>
+<p>一维 LDV 测量的是激光方向上的速度投影。对于平板面外振动，这通常足够；但对于复杂结构，速度具有三维分量：</p>
+<pre><code class="language-text">v=[vx, vy, vz]^T
+</code></pre>
+<p>若只测一个方向，可能无法区分面内运动和面外运动，也无法准确与有限元三维振型比较。</p>
+<h2 id="62">6.2 三维速度反演</h2>
+<p>三维 LDV 使用三个不同方向的激光束测量同一点：</p>
+<pre><code class="language-text">v1=n1·v
+v2=n2·v
+v3=n3·v
+</code></pre>
+<p>写成矩阵：</p>
+<pre><code class="language-text">v_meas=Nv
+</code></pre>
+<p>若 <code>N</code> 可逆：</p>
+<pre><code class="language-text">v=N^-1 v_meas
+</code></pre>
+<h2 id="63">6.3 标定的重要性</h2>
+<p>三维测振必须知道：</p>
+<ul>
+<li>三个激光束方向；</li>
+<li>测头相对位置；</li>
+<li>被测结构坐标系；</li>
+<li>测点三维坐标；</li>
+<li>光束交汇点；</li>
+<li>相机和扫描坐标之间的映射关系。</li>
+</ul>
+<p>标定误差会直接导致三向速度分量耦合。例如，面外振动可能被错误解释为面内振动。</p>
+<h2 id="64">6.4 适用场合</h2>
+<p>三维扫描 LDV 适合：</p>
+<ul>
+<li>汽车车身、发动机壳体；</li>
+<li>曲面薄壳；</li>
+<li>涡轮叶片；</li>
+<li>复杂支架；</li>
+<li>壳体声辐射分析；</li>
+<li>与三维有限元模型对比。</li>
+</ul>
+<hr />
+<h1 id="7">第 7 章 扫描测振实验流程</h1>
+<p><img alt="图8 扫描式激光测振工程测试流程" src="slv_fig/fig8_workflow.png" /></p>
+<h2 id="71">7.1 明确测试目标</h2>
+<p>测试前首先判断目标是：</p>
+<ol>
+<li>只看工作变形 ODS；</li>
+<li>识别模态参数；</li>
+<li>验证有限元模型；</li>
+<li>测量超声端面振速；</li>
+<li>找噪声源；</li>
+<li>测量波传播；</li>
+<li>诊断故障。</li>
+</ol>
+<p>不同目标决定不同激励方式、参考信号、测点密度和数据处理方法。</p>
+<h2 id="72">7.2 选择激励方式</h2>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>推荐激励</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高质量模态 FRF</td>
+<td>Shaker + 力传感器</td>
+</tr>
+<tr>
+<td>快速模态普查</td>
+<td>激振锤</td>
+</tr>
+<tr>
+<td>薄板局部模态</td>
+<td>压电片或小型 Shaker</td>
+</tr>
+<tr>
+<td>声振响应</td>
+<td>扬声器声激励</td>
+</tr>
+<tr>
+<td>超声振型</td>
+<td>压电/超声换能器</td>
+</tr>
+<tr>
+<td>运行 ODS</td>
+<td>实际工作载荷</td>
+</tr>
+</tbody>
+</table>
+<h2 id="73">7.3 设置采样参数</h2>
+<h3 id="_3">采样率</h3>
+<p>采样率应满足奈奎斯特要求：</p>
+<pre><code class="language-text">fs &gt; 2 fmax
+</code></pre>
+<p>工程上通常取：</p>
+<pre><code class="language-text">fs ≥ 5 fmax 到 10 fmax
+</code></pre>
+<h3 id="_4">频率分辨率</h3>
+<p>频率分辨率为：</p>
+<pre><code class="language-text">Δf=1/T
+</code></pre>
+<p>其中 <code>T</code> 为记录时间。若要分辨窄阻尼峰，需要较小 <code>Δf</code>，即更长记录时间。</p>
+<h3 id="_5">平均次数</h3>
+<p>平均可降低随机噪声，但会增加测试时间。对于扫描测量，应在数据质量和扫描时间之间折中。</p>
+<h2 id="74">7.4 窗函数与泄漏</h2>
+<p>若采样记录不包含整数周期，频谱会发生泄漏。窗函数可降低泄漏，但也会影响幅值和频率分辨率。</p>
+<p><img alt="图9 窗函数与频谱泄漏示意" src="slv_fig/fig9_window_leakage.png" /></p>
+<p>常见窗函数：</p>
+<table>
+<thead>
+<tr>
+<th>窗函数</th>
+<th>特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>矩形窗</td>
+<td>分辨率高，泄漏大</td>
+<td>周期同步信号</td>
+</tr>
+<tr>
+<td>Hann 窗</td>
+<td>泄漏较小</td>
+<td>通用频谱分析</td>
+</tr>
+<tr>
+<td>Flat-top 窗</td>
+<td>幅值准确</td>
+<td>幅值标定</td>
+</tr>
+<tr>
+<td>指数窗</td>
+<td>强制衰减</td>
+<td>锤击响应未衰减完</td>
+</tr>
+<tr>
+<td>力窗</td>
+<td>保留冲击段</td>
+<td>激振锤力信号</td>
+</tr>
+</tbody>
+</table>
+<h2 id="75">7.5 数据质检</h2>
+<p>每个测点应检查：</p>
+<ul>
+<li>反射光强；</li>
+<li>速度信号是否过载；</li>
+<li>参考信号是否正常；</li>
+<li>FRF 是否平滑；</li>
+<li>相干函数是否足够高；</li>
+<li>相位是否连续；</li>
+<li>是否存在异常尖峰或掉点。</li>
+</ul>
+<hr />
+<h1 id="8">第 8 章 数据处理：从速度到振型</h1>
+<h2 id="81">8.1 速度信号预处理</h2>
+<p>常见预处理步骤：</p>
+<ol>
+<li>去直流；</li>
+<li>去趋势；</li>
+<li>带通滤波；</li>
+<li>窗函数处理；</li>
+<li>平均；</li>
+<li>异常点剔除；</li>
+<li>坐标映射。</li>
+</ol>
+<h2 id="82">8.2 频域积分和微分</h2>
+<p>由速度求位移：</p>
+<pre><code class="language-text">X(ω)=V(ω)/(jω)
+</code></pre>
+<p>由速度求加速度：</p>
+<pre><code class="language-text">A(ω)=jωV(ω)
+</code></pre>
+<p>注意 <code>ω=0</code> 处不可直接除法。实际处理时通常设置最低分析频率，避免直流和低频漂移。</p>
+<h2 id="83-frf">8.3 FRF 估计器</h2>
+<p>常见 H1 估计器：</p>
+<pre><code class="language-text">H1=G_yx/G_xx
+</code></pre>
+<p>适合输出噪声占主导。H2 估计器为：</p>
+<pre><code class="language-text">H2=G_yy/G_xy
+</code></pre>
+<p>适合输入噪声占主导。实际模态测试中，H1 最常用。</p>
+<h2 id="84">8.4 模态参数提取</h2>
+<p>模态参数包括：</p>
+<ul>
+<li>固有频率；</li>
+<li>阻尼比；</li>
+<li>模态振型；</li>
+<li>模态质量；</li>
+<li>模态刚度；</li>
+<li>模态阻尼。</li>
+</ul>
+<p>简单方法：</p>
+<ul>
+<li>峰值拾取；</li>
+<li>半功率带宽法；</li>
+<li>Nyquist 圆拟合。</li>
+</ul>
+<p>高级方法：</p>
+<ul>
+<li>PolyMAX；</li>
+<li>LSCE；</li>
+<li>ERA；</li>
+<li>SSI；</li>
+<li>频域子空间方法。</li>
+</ul>
+<h2 id="85-ods">8.5 ODS 动画生成</h2>
+<p>给定某频率 <code>ω0</code>，每个测点的复速度为：</p>
+<pre><code class="language-text">V_i(ω0)=A_i e^{jφ_i}
+</code></pre>
+<p>动画形态为：</p>
+<pre><code class="language-text">u_i(t)=Re{V_i(ω0)e^{jω0t}}
+</code></pre>
+<p>这显示的是该频率下结构响应形态，不一定是模态振型。</p>
+<h2 id="86">8.6 薄板振型示例</h2>
+<p>二维薄板振型可用云图显示。若边界近似简支，振型可粗略表示为：</p>
+<pre><code class="language-text">w_mn(x,y)=sin(mπx/a) sin(nπy/b)
+</code></pre>
+<p><img alt="图10 薄板二维振型云图示意" src="slv_fig/fig10_plate_modes.png" /></p>
+<hr />
+<h1 id="9">第 9 章 误差来源与不确定度分析</h1>
+<h2 id="91">9.1 余弦误差</h2>
+<p>LDV 测得速度分量：</p>
+<pre><code class="language-text">v_measured=v_true cosθ
+</code></pre>
+<p>当 <code>θ=30°</code> 时，测量值约为真实值的 86.6%；当 <code>θ=60°</code> 时，只剩 50%。</p>
+<p><img alt="图3 余弦误差" src="slv_fig/fig3_cosine_error.png" /></p>
+<p>减小方法：</p>
+<ul>
+<li>尽量正对主要运动方向；</li>
+<li>使用三维测振；</li>
+<li>建立几何模型进行修正；</li>
+<li>避免大角度斜视测量。</li>
+</ul>
+<h2 id="92">9.2 散斑噪声</h2>
+<p>粗糙表面上许多微小反射点形成随机干涉，称为散斑。散斑噪声会导致：</p>
+<ul>
+<li>信号幅值波动；</li>
+<li>相位噪声；</li>
+<li>某些测点突然掉光；</li>
+<li>扫描重复性下降。</li>
+</ul>
+<p>减小方法：</p>
+<ul>
+<li>适当处理表面；</li>
+<li>使用反光贴；</li>
+<li>改变光斑位置；</li>
+<li>提高平均次数；</li>
+<li>保持光路稳定。</li>
+</ul>
+<h2 id="93">9.3 表面处理误差</h2>
+<p>贴反光胶带会改善信号，但也可能带来局部质量和刚度变化。对轻薄结构或高频结构应谨慎。喷粉也可能改变表面质量和阻尼。工程上需在“信号质量”和“结构扰动”之间折中。</p>
+<h2 id="94">9.4 扫描同步误差</h2>
+<p>逐点扫描时，若激励或结构状态变化，不同测点数据不再属于同一动力学状态。这会造成振型扭曲。应控制：</p>
+<ul>
+<li>激励稳定性；</li>
+<li>环境温度；</li>
+<li>夹具松动；</li>
+<li>扫描时间；</li>
+<li>参考信号质量。</li>
+</ul>
+<h2 id="95">9.5 激光安全</h2>
+<p>激光设备必须遵守安全规范。重点包括：</p>
+<ul>
+<li>不直视激光束；</li>
+<li>避免镜面反射入眼；</li>
+<li>使用防护眼镜；</li>
+<li>设置警示标志；</li>
+<li>限制无关人员进入；</li>
+<li>按 IEC 60825 等激光安全规范管理。</li>
+</ul>
+<hr />
+<h1 id="10">第 10 章 实验模态分析应用</h1>
+<h2 id="101-shaker-sldv">10.1 Shaker + SLDV 模态测试</h2>
+<p>这是高质量扫描模态测试的经典组合。</p>
+<p>流程：</p>
+<ol>
+<li>被测结构用软支撑或实际边界安装；</li>
+<li>Shaker 通过顶杆施加力；</li>
+<li>顶杆与结构之间串入力传感器；</li>
+<li>SLDV 扫描多个测点速度；</li>
+<li>对每个测点计算速度/力 FRF；</li>
+<li>识别模态参数；</li>
+<li>显示振型动画。</li>
+</ol>
+<p>优点：</p>
+<ul>
+<li>激励稳定；</li>
+<li>相位参考可靠；</li>
+<li>FRF 质量高；</li>
+<li>适合模态参数识别。</li>
+</ul>
+<p>注意：</p>
+<ul>
+<li>顶杆不能给结构引入横向约束；</li>
+<li>激励点不能位于目标模态节点；</li>
+<li>力传感器应靠近输入点；</li>
+<li>Shaker 和夹具模态不能污染测试频带。</li>
+</ul>
+<h2 id="102-sldv">10.2 激振锤 + SLDV</h2>
+<p>激振锤简单快速，但用于扫描时要注意每次敲击的一致性。更适合少量测点或快速普查。若要扫描大量测点，应保证：</p>
+<ul>
+<li>每次力谱覆盖目标频带；</li>
+<li>剔除双击；</li>
+<li>使用固定参考力信号；</li>
+<li>增加平均次数；</li>
+<li>检查相干函数。</li>
+</ul>
+<h2 id="103">10.3 与有限元模型对比</h2>
+<p>SLDV 提供密集振型数据，非常适合有限元模型验证。对比内容包括：</p>
+<ul>
+<li>固有频率误差；</li>
+<li>振型 MAC 值；</li>
+<li>节点线位置；</li>
+<li>局部模态；</li>
+<li>边界条件影响。</li>
+</ul>
+<p>MAC（Modal Assurance Criterion）定义为：</p>
+<pre><code class="language-text">MAC(φ,ψ)=|φ^Hψ|² / [(φ^Hφ)(ψ^Hψ)]
+</code></pre>
+<p>MAC 接近 1 表示两个振型相似。</p>
+<hr />
+<h1 id="11-nvh">第 11 章 声振/NVH 应用</h1>
+<h2 id="111">11.1 声振问题中的结构速度</h2>
+<p>声辐射与结构表面法向速度密切相关。对于薄板，某些区域振速大且相位一致时，往往声辐射强。SLDV 可帮助定位振动热点。</p>
+<h2 id="112-nvh">11.2 汽车 NVH 应用</h2>
+<p>典型对象：</p>
+<ul>
+<li>车门板；</li>
+<li>顶棚；</li>
+<li>地板；</li>
+<li>仪表板；</li>
+<li>电机壳体；</li>
+<li>电池包盖板；</li>
+<li>压缩机壳体。</li>
+</ul>
+<p>测试目标：</p>
+<ul>
+<li>找到噪声峰对应的结构振动区域；</li>
+<li>分析局部模态；</li>
+<li>优化加强筋、阻尼材料或连接方式；</li>
+<li>验证设计修改效果。</li>
+</ul>
+<h2 id="113">11.3 扬声器振膜测试</h2>
+<p>低频下，扬声器振膜近似整体活塞运动；高频下会出现分割振动。SLDV 可显示振膜在不同频率下的空间运动，有助于：</p>
+<ul>
+<li>优化振膜材料；</li>
+<li>分析盆架和悬边影响；</li>
+<li>判断分割振动起始频率；</li>
+<li>评估声学失真来源。</li>
+</ul>
+<hr />
+<h1 id="12_1">第 12 章 超声、压电与高频振动测量</h1>
+<h2 id="121_1">12.1 超声测量的特殊性</h2>
+<p>超声频率通常高于 20 kHz。在该频段，传统传感器面临质量、带宽和安装问题，而 LDV 可以非接触测量表面振速。</p>
+<h2 id="122_1">12.2 变幅杆与工具头测量</h2>
+<p>可测内容：</p>
+<ul>
+<li>谐振频率；</li>
+<li>端面振幅分布；</li>
+<li>节点和腹点；</li>
+<li>横向寄生振动；</li>
+<li>工具头模态纯度；</li>
+<li>Q 值和带宽；</li>
+<li>负载对谐振的影响。</li>
+</ul>
+<h2 id="123_1">12.3 压电作动器测量</h2>
+<p>对压电叠堆或压电片，可测：</p>
+<ul>
+<li>位移-电压迟滞；</li>
+<li>频响函数；</li>
+<li>机械谐振；</li>
+<li>输出端速度；</li>
+<li>粘贴结构上的波传播；</li>
+<li>控制系统闭环效果。</li>
+</ul>
+<h2 id="124-lamb">12.4 Lamb 波与无损检测</h2>
+<p>压电片激励薄板 Lamb 波，SLDV 可扫描表面速度场，实现波传播可视化。缺陷会引起：</p>
+<ul>
+<li>反射；</li>
+<li>散射；</li>
+<li>模态转换；</li>
+<li>局部能量集中；</li>
+<li>传播速度变化。</li>
+</ul>
+<p>这对结构健康监测和无损检测教学非常直观。</p>
+<hr />
+<h1 id="13-mems">第 13 章 MEMS 与微纳结构测振</h1>
+<h2 id="131-mems-ldv">13.1 MEMS 为什么需要 LDV</h2>
+<p>MEMS 器件质量极小、尺寸微小、频率高，接触式传感器几乎不可行。显微 LDV 可以通过显微物镜聚焦到微小区域，实现非接触测量。</p>
+<h2 id="132">13.2 典型对象</h2>
+<ul>
+<li>微悬臂梁；</li>
+<li>MEMS 微镜；</li>
+<li>微陀螺；</li>
+<li>微谐振器；</li>
+<li>微型扬声器；</li>
+<li>压电薄膜；</li>
+<li>微流控芯片。</li>
+</ul>
+<h2 id="133">13.3 测量参数</h2>
+<ul>
+<li>谐振频率；</li>
+<li>Q 值；</li>
+<li>模态振型；</li>
+<li>非线性响应；</li>
+<li>真空/空气阻尼影响；</li>
+<li>封装应力影响。</li>
+</ul>
+<hr />
+<h1 id="14_1">第 14 章 旋转机械与特殊场景</h1>
+<h2 id="141">14.1 旋转结构测量难点</h2>
+<p>旋转结构测量中，激光点可能扫过不同表面，反射光强随时间变化。信号中同时包含刚体运动、振动和阶次成分。</p>
+<h2 id="142">14.2 阶次分析</h2>
+<p>若转速为 <code>Ω</code>，阶次频率为：</p>
+<pre><code class="language-text">f_n=nΩ
+</code></pre>
+<p>LDV 可与转速计同步，进行阶次跟踪和 Campbell 图分析。</p>
+<h2 id="143">14.3 高温和危险环境</h2>
+<p>LDV 可远距离测量高温或危险结构，但需考虑：</p>
+<ul>
+<li>热空气折射；</li>
+<li>表面氧化；</li>
+<li>背景辐射；</li>
+<li>光路窗口污染；</li>
+<li>安全距离。</li>
+</ul>
+<hr />
+<h1 id="15_1">第 15 章 典型案例设计</h1>
+<h2 id="151">15.1 案例一：悬臂梁模态扫描</h2>
+<h3 id="_6">目标</h3>
+<p>测量悬臂梁前几阶弯曲模态，理解节点、反节点和测点密度。</p>
+<h3 id="_7">建议设备</h3>
+<ul>
+<li>悬臂梁；</li>
+<li>小型 Shaker 或压电片；</li>
+<li>力传感器或驱动电压参考；</li>
+<li>扫描式 LDV；</li>
+<li>数据采集系统。</li>
+</ul>
+<h3 id="_8">步骤</h3>
+<ol>
+<li>固定梁根部；</li>
+<li>在梁上布置线性测点；</li>
+<li>施加随机或扫频激励；</li>
+<li>扫描速度响应；</li>
+<li>计算 FRF；</li>
+<li>识别一阶、二阶、三阶模态；</li>
+<li>与理论梁模态比较。</li>
+</ol>
+<h2 id="152">15.2 案例二：薄板二维模态</h2>
+<h3 id="_9">目标</h3>
+<p>获得薄板二维振型云图，并与有限元结果对比。</p>
+<h3 id="_10">要点</h3>
+<ul>
+<li>建立二维网格；</li>
+<li>选择合适支撑边界；</li>
+<li>使用 Shaker 或声激励；</li>
+<li>检查局部模态；</li>
+<li>计算 MAC。</li>
+</ul>
+<h2 id="153">15.3 案例三：扬声器振膜分割振动</h2>
+<h3 id="_11">目标</h3>
+<p>观察振膜由整体活塞运动过渡到高频分割振动。</p>
+<h3 id="_12">要点</h3>
+<ul>
+<li>使用正弦扫频；</li>
+<li>极坐标测点网格；</li>
+<li>观察不同频率下 ODS；</li>
+<li>结合声压频响分析失真来源。</li>
+</ul>
+<h2 id="154">15.4 案例四：超声变幅杆</h2>
+<h3 id="_13">目标</h3>
+<p>测量 20 kHz 变幅杆的端面振速和节点位置。</p>
+<h3 id="_14">要点</h3>
+<ul>
+<li>使用高频 LDV 量程；</li>
+<li>注意表面反射；</li>
+<li>扫描侧面和端面；</li>
+<li>分析纵向主模态和横向寄生模态。</li>
+</ul>
+<h2 id="155-pcb">15.5 案例五：PCB 电路板振动</h2>
+<h3 id="_15">目标</h3>
+<p>测量 PCB 在随机振动或正弦扫频下的局部响应。</p>
+<h3 id="_16">要点</h3>
+<ul>
+<li>避免贴加速度计改变局部模态；</li>
+<li>扫描芯片、焊点和板边区域；</li>
+<li>识别高应力区域；</li>
+<li>为电子可靠性设计提供依据。</li>
+</ul>
+<hr />
+<h1 id="16">第 16 章 综合实验指导书</h1>
+<h2 id="161-ldv">16.1 实验一：LDV 基本操作</h2>
+<h3 id="_17">实验目的</h3>
+<ol>
+<li>掌握对焦和反射光调整；</li>
+<li>理解速度输出；</li>
+<li>比较速度、位移、加速度转换；</li>
+<li>认识反射表面对信号质量的影响。</li>
+</ol>
+<h3 id="_18">实验步骤</h3>
+<ol>
+<li>将小型振动台设置为正弦振动；</li>
+<li>对准测点并调焦；</li>
+<li>记录速度信号；</li>
+<li>改变反射表面，比较噪声；</li>
+<li>将速度积分为位移；</li>
+<li>与振动台设定值比较。</li>
+</ol>
+<h2 id="162">16.2 实验二：扫描悬臂梁</h2>
+<h3 id="_19">实验目的</h3>
+<ol>
+<li>学习线扫描；</li>
+<li>计算 FRF；</li>
+<li>显示振型动画；</li>
+<li>判断相干函数。</li>
+</ol>
+<h3 id="_20">数据记录</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">测点</th>
+<th style="text-align: right;">固有频率</th>
+<th style="text-align: right;">FRF 峰值</th>
+<th style="text-align: right;">相干度</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="163">16.3 实验三：二维薄板扫描</h2>
+<h3 id="_21">实验目的</h3>
+<ol>
+<li>学习二维测点网格；</li>
+<li>观察二维模态；</li>
+<li>理解空间分辨率；</li>
+<li>比较 ODS 和模态。</li>
+</ol>
+<h2 id="164">16.4 实验四：超声工具头测量</h2>
+<h3 id="_22">实验目的</h3>
+<ol>
+<li>测量高频振动；</li>
+<li>找到节点和腹点；</li>
+<li>理解谐振和 Q 值；</li>
+<li>观察工具头寄生模态。</li>
+</ol>
+<hr />
+<h1 id="a">附录 A 常用公式汇总</h1>
+<table>
+<thead>
+<tr>
+<th>公式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Δf=2v/λ</code></td>
+<td>反射式激光多普勒频移</td>
+</tr>
+<tr>
+<td><code>v=λΔf/2</code></td>
+<td>由频移求速度</td>
+</tr>
+<tr>
+<td><code>Δφ=4πx/λ</code></td>
+<td>反射式位移引起相位变化</td>
+</tr>
+<tr>
+<td><code>v_measured=v_true cosθ</code></td>
+<td>余弦误差</td>
+</tr>
+<tr>
+<td><code>V=jωX</code></td>
+<td>位移到速度</td>
+</tr>
+<tr>
+<td><code>A=jωV</code></td>
+<td>速度到加速度</td>
+</tr>
+<tr>
+<td><code>H=X/F</code></td>
+<td>位移 FRF</td>
+</tr>
+<tr>
+<td><code>Y=V/F</code></td>
+<td>速度导纳</td>
+</tr>
+<tr>
+<td><code>γ²=|Gxy|²/(GxxGyy)</code></td>
+<td>相干函数</td>
+</tr>
+<tr>
+<td><code>Δf_resolution=1/T</code></td>
+<td>频率分辨率</td>
+</tr>
+<tr>
+<td><code>MAC=|φᴴψ|²/[(φᴴφ)(ψᴴψ)]</code></td>
+<td>模态置信准则</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="b-python">附录 B Python 数据处理代码</h1>
+<h2 id="b1-frf">B.1 FRF 与相干函数</h2>
+<pre><code class="language-python">import numpy as np
+from scipy import signal
+
+# force: 输入力信号，vel: LDV速度信号，fs: 采样频率
+
+def compute_mobility(force, vel, fs, nperseg=4096):
+    f, Gff = signal.welch(force, fs=fs, window=&quot;hann&quot;, nperseg=nperseg)
+    _, Gvv = signal.welch(vel, fs=fs, window=&quot;hann&quot;, nperseg=nperseg)
+    _, Gvf = signal.csd(vel, force, fs=fs, window=&quot;hann&quot;, nperseg=nperseg)
+
+    mobility = Gvf / Gff
+    coherence = np.abs(Gvf)**2 / (Gff * Gvv)
+    return f, mobility, coherence
+</code></pre>
+<h2 id="b2">B.2 速度转位移和加速度</h2>
+<pre><code class="language-python">import numpy as np
+
+def vel_to_disp_acc(vel, fs, fmin=1.0, fmax=None):
+    n = len(vel)
+    freq = np.fft.rfftfreq(n, d=1/fs)
+    omega = 2*np.pi*freq
+    V = np.fft.rfft(vel)
+
+    if fmax is None:
+        fmax = fs/2
+
+    band = (freq &gt;= fmin) &amp; (freq &lt;= fmax)
+
+    X = np.zeros_like(V, dtype=complex)
+    A = np.zeros_like(V, dtype=complex)
+
+    X[band] = V[band] / (1j * omega[band])
+    A[band] = 1j * omega[band] * V[band]
+
+    disp = np.fft.irfft(X, n=n)
+    acc = np.fft.irfft(A, n=n)
+    return disp, acc
+</code></pre>
+<h2 id="b3-mac">B.3 MAC 计算</h2>
+<pre><code class="language-python">import numpy as np
+
+def mac(phi, psi):
+    phi = np.asarray(phi).reshape(-1, 1)
+    psi = np.asarray(psi).reshape(-1, 1)
+    num = np.abs(phi.conj().T @ psi)**2
+    den = (phi.conj().T @ phi) * (psi.conj().T @ psi)
+    return float(num / den)
+</code></pre>
+<hr />
+<h1 id="c-matlab">附录 C MATLAB 数据处理代码</h1>
+<pre><code class="language-matlab">fs = 10240;
+nfft = 4096;
+win = hann(nfft);
+overlap = nfft/2;
+
+% force: 输入力
+% vel: LDV速度
+
+[Gff,f] = pwelch(force, win, overlap, nfft, fs);
+[Gvv,~] = pwelch(vel, win, overlap, nfft, fs);
+[Gvf,~] = cpsd(vel, force, win, overlap, nfft, fs);
+
+Y = Gvf ./ Gff;
+coh = abs(Gvf).^2 ./ (Gff .* Gvv);
+
+figure;
+semilogy(f, abs(Y)); grid on;
+xlabel('Frequency / Hz');
+ylabel('Mobility / (m/s)/N');
+
+figure;
+plot(f, coh); grid on; ylim([0 1.05]);
+xlabel('Frequency / Hz');
+ylabel('Coherence');
+</code></pre>
+<hr />
+<h1 id="d">附录 D 实验记录模板</h1>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验名称</td>
+<td></td>
+</tr>
+<tr>
+<td>日期</td>
+<td></td>
+</tr>
+<tr>
+<td>实验人员</td>
+<td></td>
+</tr>
+<tr>
+<td>被测对象</td>
+<td></td>
+</tr>
+<tr>
+<td>材料/尺寸/质量</td>
+<td></td>
+</tr>
+<tr>
+<td>边界条件</td>
+<td></td>
+</tr>
+<tr>
+<td>激励方式</td>
+<td>Shaker / 锤击 / 压电 / 声激励 / 工作激励</td>
+</tr>
+<tr>
+<td>参考信号</td>
+<td>力 / 电压 / 加速度 / 转速 / 其他</td>
+</tr>
+<tr>
+<td>测量方式</td>
+<td>单点 / 扫描 / 三维扫描</td>
+</tr>
+<tr>
+<td>频率范围</td>
+<td></td>
+</tr>
+<tr>
+<td>采样率</td>
+<td></td>
+</tr>
+<tr>
+<td>频率分辨率</td>
+<td></td>
+</tr>
+<tr>
+<td>测点数量</td>
+<td></td>
+</tr>
+<tr>
+<td>表面处理</td>
+<td>无 / 反光贴 / 喷粉 / 其他</td>
+</tr>
+<tr>
+<td>平均次数</td>
+<td></td>
+</tr>
+<tr>
+<td>窗函数</td>
+<td></td>
+</tr>
+<tr>
+<td>相干函数情况</td>
+<td></td>
+</tr>
+<tr>
+<td>主要结果</td>
+<td></td>
+</tr>
+<tr>
+<td>异常说明</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="e">附录 E 术语中英对照</h1>
+<table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>激光多普勒测振仪</td>
+<td>Laser Doppler Vibrometer, LDV</td>
+</tr>
+<tr>
+<td>扫描式激光测振仪</td>
+<td>Scanning Laser Doppler Vibrometer, SLDV</td>
+</tr>
+<tr>
+<td>三维扫描测振仪</td>
+<td>3D Scanning Vibrometer</td>
+</tr>
+<tr>
+<td>外差干涉</td>
+<td>Heterodyne Interferometry</td>
+</tr>
+<tr>
+<td>声光调制器</td>
+<td>Acousto-Optic Modulator, Bragg Cell</td>
+</tr>
+<tr>
+<td>多普勒频移</td>
+<td>Doppler Frequency Shift</td>
+</tr>
+<tr>
+<td>工作变形形态</td>
+<td>Operating Deflection Shape, ODS</td>
+</tr>
+<tr>
+<td>模态振型</td>
+<td>Mode Shape</td>
+</tr>
+<tr>
+<td>频率响应函数</td>
+<td>Frequency Response Function, FRF</td>
+</tr>
+<tr>
+<td>相干函数</td>
+<td>Coherence Function</td>
+</tr>
+<tr>
+<td>散斑噪声</td>
+<td>Speckle Noise</td>
+</tr>
+<tr>
+<td>余弦误差</td>
+<td>Cosine Error</td>
+</tr>
+<tr>
+<td>振镜</td>
+<td>Galvanometer Scanner</td>
+</tr>
+<tr>
+<td>反光胶带</td>
+<td>Retroreflective Tape</td>
+</tr>
+<tr>
+<td>模态置信准则</td>
+<td>Modal Assurance Criterion, MAC</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="f">附录 F 习题与参考答案要点</h1>
+<h2 id="f1">F.1 思考题</h2>
+<ol>
+<li>为什么 LDV 直接测量速度？</li>
+<li>余弦误差如何产生？</li>
+<li>扫描式 LDV 为什么需要参考信号？</li>
+<li>ODS 与模态振型有什么区别？</li>
+<li>表面反射条件差会造成哪些问题？</li>
+<li>为什么超声测量适合用 LDV？</li>
+<li>三维 LDV 为什么需要标定？</li>
+<li>扫描网格过稀会导致什么问题？</li>
+</ol>
+<h2 id="f2">F.2 答案要点</h2>
+<ol>
+<li>多普勒频移 <code>Δf=2v/λ</code> 与速度成正比，因此 LDV 最直接输出速度。</li>
+<li>LDV 测量激光方向速度投影，当运动方向与激光方向夹角为 <code>θ</code> 时，测量值为真实值的 <code>cosθ</code> 倍。</li>
+<li>扫描式 LDV 多为逐点测量，不同测点不同时采集，必须用统一参考保证相位一致。</li>
+<li>ODS 是某工作频率下实际响应，可能由多个模态叠加；模态振型是结构固有动力学特性。</li>
+<li>反射差会导致信噪比低、掉点、相位噪声和相干度下降。</li>
+<li>超声频率高、振幅小、接触式传感器会影响结构，LDV 非接触且带宽高。</li>
+<li>三维 LDV 需知道各光束方向和测点坐标，否则无法由投影速度反演三维速度。</li>
+<li>网格过稀会导致空间混叠，漏掉高阶振型或错误显示节点线。</li>
+</ol>
+<hr />
+<h1 id="g">附录 G 推荐阅读与标准</h1>
+<ol>
+<li>D. J. Ewins, <strong>Modal Testing: Theory, Practice and Application</strong>.</li>
+<li>N. M. M. Maia, J. M. M. Silva, <strong>Theoretical and Experimental Modal Analysis</strong>.</li>
+<li>D. J. Inman, <strong>Engineering Vibration</strong>.</li>
+<li>P. Castellini, M. Martarelli, E. P. Tomasini, “Laser Doppler Vibrometry: Development of advanced solutions answering to technology's needs,” Mechanical Systems and Signal Processing.</li>
+<li>H. A. Rothberg et al., “An international review of laser Doppler vibrometry: Making light work of vibration measurement,” Optics and Lasers in Engineering.</li>
+<li>ISO 7626: Mechanical vibration and shock — Experimental determination of mechanical mobility.</li>
+<li>ISO 18431: Mechanical vibration and shock — Signal processing.</li>
+<li>IEC 60825: Safety of laser products.</li>
+</ol>
+<hr />
+<h1 id="a_1">理论补充篇 A 干涉测振的数学模型</h1>
+<p>本篇进一步增加扫描式激光测振仪背后的理论知识，适合作为研究生课程、仪器原理课程或教材进阶章节使用。重点包括：光学干涉信号模型、多普勒频移的矢量形式、外差解调、模态叠加、空间采样、不确定度和三维标定。</p>
+<p><img alt="图12 干涉式测振的参考光与测量光模型" src="slv_fig/fig12_interferometer_model.png" /></p>
+<h2 id="a1">A.1 光场表示</h2>
+<p>激光测振仪中，参考光和测量光可分别写为：</p>
+<pre><code class="language-text">E_r(t)=A_r cos(2π f_r t + φ_r)
+E_m(t)=A_m cos(2π f_m t + φ_m)
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>A_r, A_m</code> 为参考光和测量光的电场幅值；</li>
+<li><code>f_r, f_m</code> 为两束光的频率；</li>
+<li><code>φ_r, φ_m</code> 为初始相位；</li>
+<li>下标 <code>r</code> 表示 reference，<code>m</code> 表示 measurement。</li>
+</ul>
+<p>光电探测器并不直接测量光场电场，而是测量与光强成正比的量。光强与总电场平方的时间平均有关：</p>
+<pre><code class="language-text">I(t) ∝ &lt;[E_r(t)+E_m(t)]²&gt;
+</code></pre>
+<p>展开后得到：</p>
+<pre><code class="language-text">I(t)=I_r+I_m+2√(I_r I_m) cos[2π(f_m-f_r)t+(φ_m-φ_r)]
+</code></pre>
+<p>其中第三项为干涉项。激光测振仪真正利用的正是这一项，因为它包含频率差和相位差信息。</p>
+<h2 id="a2">A.2 同频干涉与位移信息</h2>
+<p>若两束光频率相同，即：</p>
+<pre><code class="language-text">f_m=f_r
+</code></pre>
+<p>则干涉光强为：</p>
+<pre><code class="language-text">I(t)=I_0+I_c cos[Δφ(t)]
+</code></pre>
+<p>反射式测量中，被测表面位移 <code>x(t)</code> 会引起往返光程变化 <code>2x(t)</code>，相位变化为：</p>
+<pre><code class="language-text">Δφ(t)=4πx(t)/λ
+</code></pre>
+<p>因此：</p>
+<pre><code class="language-text">I(t)=I_0+I_c cos[4πx(t)/λ]
+</code></pre>
+<p>该式说明，激光干涉测量对位移极其敏感。但同频干涉也存在一些问题：</p>
+<ol>
+<li>光强是余弦函数，位移方向不易直接判断；</li>
+<li>当相位超过 <code>2π</code> 时，需要相位展开或条纹计数；</li>
+<li>在振动速度较高时，条纹变化很快，对电子系统要求高；</li>
+<li>光强幅值波动会影响解调。</li>
+</ol>
+<p>因此现代激光多普勒测振仪多采用外差干涉。</p>
+<h2 id="a3">A.3 外差干涉模型</h2>
+<p>外差干涉通过声光调制器等器件给参考光引入固定频移 <code>f_B</code>。若目标运动引起多普勒频移 <code>Δf_D</code>，则探测器输出拍频为：</p>
+<pre><code class="language-text">f_beat = f_B + Δf_D
+</code></pre>
+<p>当目标运动方向相反时：</p>
+<pre><code class="language-text">f_beat = f_B - Δf_D
+</code></pre>
+<p>所以外差测量可以判断速度方向。若 <code>f_B=40 MHz</code>，目标运动引起 <code>Δf_D=20 kHz</code>，则拍频可能为：</p>
+<pre><code class="language-text">40.020 MHz 或 39.980 MHz
+</code></pre>
+<p>解调器通过判断拍频相对于 <code>f_B</code> 的偏移方向，得到带符号速度。</p>
+<p><img alt="图7 外差激光测振中的拍频信号与方向判别" src="slv_fig/fig7_heterodyne.png" /></p>
+<h2 id="a4">A.4 由相位导数推导多普勒速度公式</h2>
+<p>反射式干涉相位为：</p>
+<pre><code class="language-text">φ(t)=4πx(t)/λ
+</code></pre>
+<p>对时间求导：</p>
+<pre><code class="language-text">dφ/dt = 4π/λ · dx/dt = 4πv(t)/λ
+</code></pre>
+<p>瞬时频率偏移等于相位变化率除以 <code>2π</code>：</p>
+<pre><code class="language-text">Δf_D = 1/(2π) · dφ/dt
+     = 1/(2π) · 4πv/λ
+     = 2v/λ
+</code></pre>
+<p>因此：</p>
+<pre><code class="language-text">v = λΔf_D/2
+</code></pre>
+<p>这从相位变化角度解释了为什么 LDV 天然测量速度。</p>
+<h2 id="a5-iq">A.5 正交解调和 IQ 信号</h2>
+<p>外差拍频信号可写为：</p>
+<pre><code class="language-text">s(t)=A cos[2πf_B t + φ_D(t)]
+</code></pre>
+<p>其中 <code>φ_D(t)</code> 包含目标运动信息。若分别用：</p>
+<pre><code class="language-text">cos(2πf_B t)
+sin(2πf_B t)
+</code></pre>
+<p>与 <code>s(t)</code> 相乘并低通滤波，可得到正交分量：</p>
+<pre><code class="language-text">I(t)=A/2 cos[φ_D(t)]
+Q(t)=A/2 sin[φ_D(t)]
+</code></pre>
+<p>于是相位为：</p>
+<pre><code class="language-text">φ_D(t)=atan2(Q(t),I(t))
+</code></pre>
+<p>速度为：</p>
+<pre><code class="language-text">v(t)=λ/(4π) · dφ_D(t)/dt
+</code></pre>
+<p>这种方法称为 IQ 解调或正交解调，是许多现代数字解调器的基本思想。</p>
+<h2 id="a6">A.6 相位包裹与相位展开</h2>
+<p>由 <code>atan2</code> 得到的相位通常限制在 <code>(-π, π]</code> 区间。当真实相位连续变化超过该范围时，会出现相位跳变，称为相位包裹。</p>
+<p>相位展开的目标是将跳变修正为连续相位：</p>
+<pre><code class="language-text">φ_unwrapped(t)=unwrap[φ_wrapped(t)]
+</code></pre>
+<p>在信噪比低、反射光掉落或散斑突变时，相位展开可能失败，导致速度尖峰或位移阶跃。</p>
+<hr />
+<h1 id="b">理论补充篇 B 多普勒频移的矢量理论</h1>
+<p>普通公式 <code>Δf=2v/λ</code> 只适用于反射式、速度沿激光方向的简化情形。在扫描测振、曲面测量和三维测振中，需要使用矢量形式。</p>
+<p><img alt="图13 多普勒频移的矢量表达" src="slv_fig/fig13_vector_doppler.png" /></p>
+<h2 id="b1">B.1 波矢定义</h2>
+<p>光波的波矢 <code>k</code> 方向表示传播方向，大小为：</p>
+<pre><code class="language-text">|k|=2π/λ
+</code></pre>
+<p>若入射光波矢为 <code>k_i</code>，散射或反射光波矢为 <code>k_s</code>，目标速度为 <code>v</code>，则多普勒角频移为：</p>
+<pre><code class="language-text">Δω=(k_s-k_i)·v
+</code></pre>
+<p>对应频率偏移为：</p>
+<pre><code class="language-text">Δf = [(k_s-k_i)·v] / (2π)
+</code></pre>
+<p>该式说明：LDV 测量的是速度矢量在光学灵敏度向量 <code>(k_s-k_i)</code> 上的投影。</p>
+<h2 id="b2_1">B.2 正入射反射的简化</h2>
+<p>若激光沿单位方向 <code>n</code> 照射目标并沿相反方向反射，则：</p>
+<pre><code class="language-text">k_s-k_i = 2(2π/λ)n
+</code></pre>
+<p>于是：</p>
+<pre><code class="language-text">Δf = 2(n·v)/λ
+</code></pre>
+<p>若速度也沿 <code>n</code> 方向，则：</p>
+<pre><code class="language-text">Δf = 2v/λ
+</code></pre>
+<h2 id="b3">B.3 余弦误差</h2>
+<p>若真实速度方向与激光方向夹角为 <code>θ</code>，则：</p>
+<pre><code class="language-text">n·v = |v|cosθ
+</code></pre>
+<p>所以：</p>
+<pre><code class="language-text">v_measured = v_true cosθ
+</code></pre>
+<p>这就是余弦误差。角度越大，测量值越低估真实速度。该误差不是仪器噪声，而是测量几何决定的系统误差。</p>
+<h2 id="b4">B.4 曲面测量中的速度投影</h2>
+<p>对于曲面结构，不同测点的法向不同，激光入射角也不同。测量值可写为：</p>
+<pre><code class="language-text">v_m = n_x v_x + n_y v_y + n_z v_z
+</code></pre>
+<p>如果只想得到法向速度，但激光方向与法向不一致，就需要做几何修正。若结构同时存在面内振动，简单除以 <code>cosθ</code> 并不总是足够，因为测量中可能混入面内分量。</p>
+<h2 id="b5-ldv">B.5 三维 LDV 矩阵模型</h2>
+<p>三维测振使用三个不同方向的光束，得到三个投影速度：</p>
+<pre><code class="language-text">v_1 = n_1 · v
+v_2 = n_2 · v
+v_3 = n_3 · v
+</code></pre>
+<p>写成矩阵：</p>
+<pre><code class="language-text">[v_1]   [n_1x n_1y n_1z] [v_x]
+[v_2] = [n_2x n_2y n_2z] [v_y]
+[v_3]   [n_3x n_3y n_3z] [v_z]
+</code></pre>
+<p>即：</p>
+<pre><code class="language-text">v_m = N v
+v = N^{-1} v_m
+</code></pre>
+<p>若测量方向超过三个，可采用最小二乘：</p>
+<pre><code class="language-text">v = (N^T N)^{-1} N^T v_m
+</code></pre>
+<h2 id="b6">B.6 条件数与误差放大</h2>
+<p>矩阵 <code>N</code> 的条件数决定三维反演对噪声的敏感性：</p>
+<pre><code class="language-text">||δv||/||v|| ≤ cond(N) · ||δv_m||/||v_m||
+</code></pre>
+<p>如果三个光束方向过于接近，<code>N</code> 条件数很大，小的测量噪声会被放大。因此三维 LDV 需要合理的光束几何和准确标定。</p>
+<hr />
+<h1 id="c">理论补充篇 C 扫描测振的空间采样理论</h1>
+<p>扫描式 LDV 的核心优势是多点测量，但测点布置必须满足空间采样要求。测点过稀会导致振型失真，甚至产生错误的节点和反节点。</p>
+<p><img alt="图14 扫描测点过稀导致空间混叠" src="slv_fig/fig14_spatial_aliasing.png" /></p>
+<h2 id="c1">C.1 时间采样与空间采样类比</h2>
+<p>时间采样中，为避免混叠，采样频率应大于信号最高频率的两倍。空间采样也类似：若振型沿空间方向存在最高波数 <code>k_max</code>，测点间距 <code>Δx</code> 应满足：</p>
+<pre><code class="language-text">k_s = 2π/Δx &gt; 2k_max
+</code></pre>
+<p>等价于：</p>
+<pre><code class="language-text">Δx &lt; π/k_max
+</code></pre>
+<p>若空间波长为 <code>λ_s=2π/k_max</code>，则：</p>
+<pre><code class="language-text">Δx &lt; λ_s/2
+</code></pre>
+<p>工程上为了振型显示稳定，常取：</p>
+<pre><code class="language-text">Δx ≤ λ_s/4 到 λ_s/6
+</code></pre>
+<h2 id="c2">C.2 梁结构测点数量</h2>
+<p>对于梁的第 <code>r</code> 阶弯曲模态，阶数越高，节点数越多，空间变化越快。如果只用少量测点，高阶模态可能被误判。</p>
+<p>教学建议：</p>
+<ul>
+<li>一阶模态可用较少测点观察；</li>
+<li>二阶、三阶需要更多测点；</li>
+<li>若要识别曲率或应变模态，需要比位移振型更多测点。</li>
+</ul>
+<h2 id="c3">C.3 板结构二维网格</h2>
+<p>薄板振型可近似写为：</p>
+<pre><code class="language-text">w_mn(x,y)=sin(mπx/a) sin(nπy/b)
+</code></pre>
+<p>其中 <code>m</code>、<code>n</code> 分别表示两个方向的半波数。若要识别到 <code>(m,n)</code> 阶振型，两个方向都必须有足够测点。</p>
+<p><img alt="图10 薄板二维振型云图示意" src="slv_fig/fig10_plate_modes.png" /></p>
+<h2 id="c4">C.4 空间窗与边界效应</h2>
+<p>扫描区域有限，相当于对真实空间响应加了空间窗。若只扫描结构局部区域，可能导致：</p>
+<ul>
+<li>节点线不完整；</li>
+<li>局部振型被误解为整体模态；</li>
+<li>与有限元全局振型对比困难。</li>
+</ul>
+<p>因此应根据测试目标决定扫描区域：</p>
+<ul>
+<li>若做整体模态，应覆盖整个结构；</li>
+<li>若查局部故障，可对局部区域加密；</li>
+<li>若做有限元验证，应覆盖模态能量集中的区域。</li>
+</ul>
+<h2 id="c5">C.5 插值的边界</h2>
+<p>振型云图通常经过插值显示。插值方法包括线性插值、三角剖分插值、样条插值等。但插值不能恢复未采样的信息。测点过稀时，插值可能生成非常平滑但完全错误的振型。</p>
+<hr />
+<h1 id="d_1">理论补充篇 D 模态理论与扫描测振数据解释</h1>
+<p>扫描式 LDV 提供大量空间响应数据，是实验模态分析的理想工具之一。但要正确解释数据，必须理解模态叠加理论。</p>
+<p><img alt="图15 结构响应可视为多个模态贡献的叠加" src="slv_fig/fig15_modal_superposition.png" /></p>
+<h2 id="d1">D.1 多自由度系统方程</h2>
+<p>线性结构离散化后满足：</p>
+<pre><code class="language-text">M x¨(t) + C x˙(t) + K x(t) = f(t)
+</code></pre>
+<p>其中 <code>M</code>、<code>C</code>、<code>K</code> 分别为质量、阻尼和刚度矩阵。</p>
+<h2 id="d2">D.2 特征值问题</h2>
+<p>无阻尼自由振动：</p>
+<pre><code class="language-text">M x¨ + K x = 0
+</code></pre>
+<p>令：</p>
+<pre><code class="language-text">x(t)=φ e^{jωt}
+</code></pre>
+<p>代入得：</p>
+<pre><code class="language-text">(K - ω²M)φ = 0
+</code></pre>
+<p>该方程的非零解给出固有频率 <code>ω_r</code> 和模态振型 <code>φ_r</code>。</p>
+<h2 id="d3">D.3 模态正交性</h2>
+<p>对于经典线性系统，不同模态满足：</p>
+<pre><code class="language-text">φ_r^T M φ_s = 0,  r ≠ s
+φ_r^T K φ_s = 0,  r ≠ s
+</code></pre>
+<p>正交性使复杂多自由度系统可以在模态坐标中近似解耦。</p>
+<h2 id="d4-frf">D.4 FRF 的模态展开</h2>
+<p>某输入点 <code>j</code> 到输出点 <code>i</code> 的位移 FRF 可写为：</p>
+<pre><code class="language-text">H_ij(ω)=Σ_r [φ_ir φ_jr] / [ω_r² - ω² + j2ζ_rω_rω]
+</code></pre>
+<p>若输出为速度，则：</p>
+<pre><code class="language-text">Y_ij(ω)=jωH_ij(ω)
+</code></pre>
+<p>这解释了几个重要现象：</p>
+<ol>
+<li>FRF 峰值出现在固有频率附近；</li>
+<li>阻尼越小，峰越尖；</li>
+<li>激励点在某模态节点时，该模态难以被激发；</li>
+<li>输出点在某模态节点时，该模态难以被测到；</li>
+<li>ODS 通常是多个模态贡献的叠加。</li>
+</ol>
+<h2 id="d5-ods">D.5 ODS 的数学解释</h2>
+<p>在频率 <code>ω</code> 处，结构响应可写为：</p>
+<pre><code class="language-text">x(ω)=Σ_r φ_r q_r(ω)
+</code></pre>
+<p>其中 <code>q_r(ω)</code> 为第 <code>r</code> 阶模态坐标响应。若某一模态占主导，则 ODS 近似为该模态；若多个模态贡献接近，则 ODS 是混合形态。</p>
+<h2 id="d6">D.6 模态振型的归一化</h2>
+<p>实验振型可按多种方式归一化：</p>
+<ul>
+<li>最大分量归一化；</li>
+<li>参考点归一化；</li>
+<li>单位模态质量归一化；</li>
+<li>单位范数归一化。</li>
+</ul>
+<p>不同归一化方式会改变振型幅值，但不改变振型形状。比较振型时常用 MAC。</p>
+<h2 id="d7-mac">D.7 MAC 理论</h2>
+<p>MAC 定义为：</p>
+<pre><code class="language-text">MAC(φ,ψ)=|φ^Hψ|²/[(φ^Hφ)(ψ^Hψ)]
+</code></pre>
+<p>MAC 接近 1，说明两个振型方向相似；接近 0，说明两个振型正交或差异很大。MAC 不受振型尺度影响，适合比较实验与有限元模态。</p>
+<hr />
+<h1 id="e_1">理论补充篇 E 测量不确定度分析</h1>
+<p>SLDV 测量精度很高，但实际测量仍受几何、光学、信号处理和结构状态影响。</p>
+<p><img alt="图16 SLDV测量不确定度来源示意" src="slv_fig/fig16_uncertainty_budget.png" /></p>
+<h2 id="e1">E.1 一维速度测量模型</h2>
+<p>考虑余弦修正：</p>
+<pre><code class="language-text">v = λΔf/(2cosθ)
+</code></pre>
+<p>其中 <code>λ</code> 通常非常稳定，主要不确定度来自：</p>
+<ul>
+<li>频移测量 <code>Δf</code>；</li>
+<li>角度 <code>θ</code>；</li>
+<li>信号噪声；</li>
+<li>表面反射；</li>
+<li>扫描定位。</li>
+</ul>
+<h2 id="e2">E.2 误差传播</h2>
+<p>对 <code>v = λΔf/(2cosθ)</code>，相对不确定度近似为：</p>
+<pre><code class="language-text">u_v²/v² ≈ u_Δf²/Δf² + (tanθ · u_θ)²
+</code></pre>
+<p>该式说明：</p>
+<ul>
+<li>当 <code>θ</code> 较小时，角度误差影响较小；</li>
+<li>当 <code>θ</code> 较大时，<code>tanθ</code> 增大，角度误差快速放大；</li>
+<li>斜视测量必须谨慎。</li>
+</ul>
+<h2 id="e3">E.3 频移测量不确定度</h2>
+<p>频移测量误差来自：</p>
+<ul>
+<li>光电探测噪声；</li>
+<li>解调器噪声；</li>
+<li>反射光强不足；</li>
+<li>散斑噪声；</li>
+<li>光路振动；</li>
+<li>信号过载；</li>
+<li>掉光。</li>
+</ul>
+<p>提高信噪比的方式：</p>
+<ol>
+<li>改善表面反射；</li>
+<li>缩短测量距离；</li>
+<li>调整入射角；</li>
+<li>选择合适量程；</li>
+<li>增加平均次数；</li>
+<li>减少环境振动。</li>
+</ol>
+<h2 id="e4-frf">E.4 FRF 不确定度</h2>
+<p>FRF 是输出与输入之比，因此其不确定度同时来自输出速度和输入参考。若输入力传感器安装不良、力谱不足或出现双击，FRF 会被污染。</p>
+<p>相干函数可作为数据质量指示，但不能完全替代不确定度评估。相干度高并不一定表示绝对幅值完全准确；相干度低则一定需要警惕。</p>
+<h2 id="e5">E.5 扫描过程的不确定度</h2>
+<p>逐点扫描还会引入：</p>
+<ul>
+<li>激励随时间漂移；</li>
+<li>结构温度漂移；</li>
+<li>边界松动；</li>
+<li>测点落点误差；</li>
+<li>反射状态变化；</li>
+<li>参考相位漂移。</li>
+</ul>
+<p>这些误差对振型相位尤其敏感，可能导致 ODS 动画失真。</p>
+<hr />
+<h1 id="f_1">理论补充篇 F 三维坐标标定基础</h1>
+<p>三维扫描 LDV 需要将测量光束、扫描坐标、相机图像坐标和结构坐标统一起来。</p>
+<h2 id="f1_1">F.1 坐标系</h2>
+<p>常见坐标系包括：</p>
+<ol>
+<li>仪器坐标系；</li>
+<li>扫描镜坐标系；</li>
+<li>相机图像坐标系；</li>
+<li>被测结构坐标系；</li>
+<li>有限元模型坐标系。</li>
+</ol>
+<p>实验中必须明确每个测点在结构坐标系中的位置，否则无法正确显示振型或与有限元对比。</p>
+<h2 id="f2_1">F.2 坐标变换</h2>
+<p>三维刚体坐标变换可写为：</p>
+<pre><code class="language-text">p_s = R p_i + t
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>p_i</code> 为仪器坐标系下的点；</li>
+<li><code>p_s</code> 为结构坐标系下的点；</li>
+<li><code>R</code> 为旋转矩阵；</li>
+<li><code>t</code> 为平移向量。</li>
+</ul>
+<p>若存在尺度变化或图像投影，还需要引入相机标定模型。</p>
+<h2 id="f3">F.3 标定误差的影响</h2>
+<p>标定误差会导致：</p>
+<ul>
+<li>测点位置错误；</li>
+<li>振型空间畸变；</li>
+<li>三向速度分解错误；</li>
+<li>与有限元模型对比误差增大；</li>
+<li>曲面法向修正错误。</li>
+</ul>
+<p>因此三维扫描测量前应进行几何标定，并用已知点或标定板验证。</p>
+<hr />
+<h1 id="g_1">理论补充篇 G 数字信号处理补充</h1>
+<h2 id="g1">G.1 窗函数与谱泄漏</h2>
+<p>有限长度采样相当于将无限长信号乘以时间窗。频域中，这相当于真实频谱与窗函数频谱卷积。若信号频率不落在 FFT 频率线上，会出现谱泄漏。</p>
+<p><img alt="图9 窗函数与频谱泄漏示意" src="slv_fig/fig9_window_leakage.png" /></p>
+<h2 id="g2">G.2 频率分辨率与记录时间</h2>
+<p>频率分辨率为：</p>
+<pre><code class="language-text">Δf = fs/N = 1/T
+</code></pre>
+<p>其中 <code>T</code> 为记录长度。要分辨两个相近模态，必须有足够长的记录时间。</p>
+<h2 id="g3">G.3 平均的作用</h2>
+<p>随机平均可降低不相关噪声。若平均次数为 <code>N_avg</code>，理想情况下随机噪声幅值约按以下规律下降：</p>
+<pre><code class="language-text">noise ∝ 1/sqrt(N_avg)
+</code></pre>
+<p>但平均不能消除系统误差，如余弦误差、标定误差和结构非线性。</p>
+<h2 id="g4">G.4 相干函数的局限</h2>
+<p>相干度低说明数据可能有问题，但相干度高并不保证所有问题都不存在。例如：</p>
+<ul>
+<li>输入和输出都受到同一个错误参考影响；</li>
+<li>系统稳定但存在余弦误差；</li>
+<li>振型空间采样过稀；</li>
+<li>表面处理改变了局部结构。</li>
+</ul>
+<p>因此相干函数应与 FRF、反射光强、重复性和工程判断结合使用。</p>
+<hr />
+<p><em>本理论增强版在教材扩展版基础上补充了更系统的理论推导。后续可继续加入真实实验数据、完整案例、课程PPT和题库。</em></p></body></html>

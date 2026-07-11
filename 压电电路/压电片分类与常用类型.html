@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>压电片的分类及常用类型</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+    font-size: 14px; line-height: 1.75; color: #1a1a1a;
+    background: #fff; padding: 30px 44px; max-width: 920px; margin: 0 auto;
+  }
+  h1 { font-size: 23px; text-align: center; margin-bottom: 6px; }
+  .subtitle { text-align: center; color: #555; margin-bottom: 28px; font-size: 13px; }
+  h2 { font-size: 18px; background: #1f618d; color: white; padding: 8px 16px;
+       margin: 30px 0 14px; border-radius: 3px; }
+  h3 { font-size: 15px; color: #1f618d; border-left: 4px solid #1f618d;
+       padding-left: 10px; margin: 20px 0 10px; }
+  h4 { font-size: 14px; color: #333; margin: 14px 0 6px; }
+  p { margin-bottom: 10px; text-align: justify; }
+  a { color: #1565c0; }
+  .notice {
+    background: #eaf2f8; border: 1px solid #85c1e9; border-radius: 4px;
+    padding: 11px 16px; margin: 14px 0; font-size: 13.5px;
+  }
+  .notice strong { color: #1a5276; }
+  .keypoint {
+    background: #fef9e7; border-left: 4px solid #f0c040; border-radius: 0 4px 4px 0;
+    padding: 11px 16px; margin: 14px 0; font-size: 13.5px;
+  }
+  .keypoint strong { color: #b7770d; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12.5px; }
+  th { background: #1f618d; color: white; padding: 8px 10px; text-align: left; }
+  td { padding: 7px 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f8fb; }
+  svg { display: block; margin: 18px auto; }
+  .fig-title { text-align: center; font-size: 12.5px; color: #555; margin-top: -8px; margin-bottom: 18px; font-style: italic; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin-bottom: 6px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 26px 0; }
+  .star { color: #e67e22; font-weight: bold; }
+  .toc { background: #f4f8fb; border: 1px solid #aed6f1; border-radius: 6px; padding: 16px 24px; margin: 18px 0; }
+  .toc h3 { border: none; padding: 0; margin: 0 0 10px; }
+  .toc ol { margin: 0; } .toc a { color: #1f618d; text-decoration: none; }
+  @media print {
+    body { padding: 14px 22px; font-size: 12px; }
+    svg, table { break-inside: avoid; }
+    .page-break { page-break-before: always; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>压电片的分类及目前常用类型</h1>
+<p class="subtitle">按材料 · 按结构形态 · 按工作模式 · 选型指南　|　学习资料 v1.0　|　2026-06</p>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li>分类总览（三个维度）</li>
+    <li>按材料分类（单晶 / 陶瓷 / 聚合物 / 复合 / 无铅）</li>
+    <li>按结构形态分类（圆片 / 双晶片 / 叠堆 / MFC 等）</li>
+    <li>按工作模式分类（d₃₃ / d₃₁ / d₁₅）</li>
+    <li>目前最常用的压电片（含具体型号）</li>
+    <li>选型决策指南</li>
+  </ol>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2>1. 分类总览：三个维度</h2>
+<p>"压电片"的分类没有单一标准，工程上通常从<strong>三个维度</strong>同时描述一个压电元件。比如"一片 PZT-5H 的圆形 d₃₃ 模式陶瓷片"，就同时用到了三个维度：</p>
+
+<svg width="780" height="300" viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="780" height="300" fill="#fafafa" stroke="#ccc" rx="6"/>
+  <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f618d">压电片的三个分类维度</text>
+
+  <!-- center -->
+  <circle cx="390" cy="160" r="42" fill="#d4e6f1" stroke="#1f618d" stroke-width="2"/>
+  <text x="390" y="156" text-anchor="middle" font-size="12" fill="#1a5276" font-weight="bold">压电片</text>
+  <text x="390" y="172" text-anchor="middle" font-size="9" fill="#555">一个元件</text>
+
+  <!-- branch 1: material (left) -->
+  <line x1="348" y1="160" x2="200" y2="100" stroke="#117a65" stroke-width="2"/>
+  <rect x="40" y="65" width="160" height="75" fill="#e8f8f5" stroke="#117a65" stroke-width="2" rx="6"/>
+  <text x="120" y="85" text-anchor="middle" font-size="12" fill="#0e6655" font-weight="bold">① 按材料</text>
+  <text x="55" y="103" font-size="9.5" fill="#333">单晶 / 陶瓷(PZT)</text>
+  <text x="55" y="118" font-size="9.5" fill="#333">聚合物(PVDF)</text>
+  <text x="55" y="133" font-size="9.5" fill="#333">复合 / 无铅</text>
+
+  <!-- branch 2: structure (right) -->
+  <line x1="432" y1="160" x2="580" y2="100" stroke="#e67e22" stroke-width="2"/>
+  <rect x="580" y="65" width="170" height="75" fill="#fdf2e9" stroke="#e67e22" stroke-width="2" rx="6"/>
+  <text x="665" y="85" text-anchor="middle" font-size="12" fill="#a04000" font-weight="bold">② 按结构形态</text>
+  <text x="595" y="103" font-size="9.5" fill="#333">圆片 / 圆环 / 方片</text>
+  <text x="595" y="118" font-size="9.5" fill="#333">双晶片 / 叠堆</text>
+  <text x="595" y="133" font-size="9.5" fill="#333">MFC / 管 / 球</text>
+
+  <!-- branch 3: mode (bottom) -->
+  <line x1="390" y1="202" x2="390" y2="235" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="290" y="235" width="200" height="55" fill="#f5eef8" stroke="#8e44ad" stroke-width="2" rx="6"/>
+  <text x="390" y="255" text-anchor="middle" font-size="12" fill="#6c3483" font-weight="bold">③ 按工作模式</text>
+  <text x="390" y="275" text-anchor="middle" font-size="9.5" fill="#333">d₃₃纵向 / d₃₁横向 / d₁₅剪切</text>
+</svg>
+<p class="fig-title">图 1：压电片的三个分类维度（材料、结构、工作模式）</p>
+
+<div class="page-break"></div>
+
+<!-- ============ 2 ============ -->
+<h2>2. 按材料分类</h2>
+<p>这是最根本的分类，决定了压电片的性能上限。</p>
+
+<table>
+  <tr><th>大类</th><th>代表材料</th><th>d₃₃ (pC/N)</th><th>优点</th><th>缺点</th><th>典型用途</th></tr>
+  <tr><td rowspan="2"><strong>压电单晶</strong></td>
+    <td>石英 SiO₂</td><td>2.3</td><td>极稳定、损耗极低、温度系数小</td><td>d 极小（输出弱）</td><td>频率基准、精密力传感</td></tr>
+  <tr><td>铌酸锂 LiNbO₃</td><td>~6~40</td><td>高温稳定、高频特性好</td><td>d 小、脆</td><td>高频/高温超声、声表面波器件</td></tr>
+  <tr><td rowspan="2" style="background:#fff3cd;"><strong class="star">压电陶瓷★</strong><br>（最主流）</td>
+    <td>PZT 系（锆钛酸铅）</td><td>200~600</td><td>d 大、性能可调、价廉、易成型</td><td>含铅、温度受限</td><td>绝大多数传感器/驱动器</td></tr>
+  <tr style="background:#fff3cd;"><td>钛酸钡 BaTiO₃</td><td>~190</td><td>早期经典、无铅</td><td>居里温度低(120℃)</td><td>低端器件、电容</td></tr>
+  <tr><td><strong>压电聚合物</strong></td>
+    <td>PVDF / P(VDF-TrFE)</td><td>−33</td><td>柔软可弯、面积大、g 大、阻抗匹配水/人体</td><td>d 小、耐温低</td><td>柔性/可穿戴传感、水听器</td></tr>
+  <tr><td><strong>压电复合材料</strong></td>
+    <td>PZT/聚合物 1-3 复合</td><td>300~600</td><td>兼具高 d 与柔性、声阻抗匹配好</td><td>工艺复杂、贵</td><td>医用超声成像探头</td></tr>
+  <tr><td><strong>无铅压电</strong><br>（发展方向）</td>
+    <td>KNN 系、BNT 系</td><td>100~400</td><td>环保无铅、性能逐渐接近 PZT</td><td>一致性/成本仍待提升</td><td>替代 PZT 的趋势产品</td></tr>
+  <tr><td><strong>弛豫铁电单晶</strong><br>（高端）</td>
+    <td>PMN-PT、PIN-PMN-PT</td><td>1500~2800</td><td>d 和耦合系数极高、性能最强</td><td>贵、居里温度低、易退极化</td><td>高端医用超声、高性能换能器</td></tr>
+</table>
+
+<div class="keypoint">
+  <strong>一句话总结材料选择：</strong>
+  日常工程 90% 用 <strong>PZT 陶瓷</strong>；要柔性用 <strong>PVDF</strong>；要极致稳定用 <strong>石英</strong>；
+  要顶级性能用 <strong>PMN-PT 单晶</strong>；环保趋势看 <strong>无铅 KNN</strong>。
+</div>
+
+<h3>2.1 PZT 陶瓷的"软"与"硬"（最重要的工程区分）</h3>
+<p>PZT 陶瓷通过掺杂分为"软性"和"硬性"两类，这是实际选型中<strong>最常打交道的区分</strong>：</p>
+<table>
+  <tr><th>类型</th><th>典型牌号</th><th>d₃₃</th><th>特点</th><th>适合</th></tr>
+  <tr><td><strong>软性 PZT</strong></td><td>PZT-5A、<strong>PZT-5H</strong></td><td>大（374~593）</td><td>灵敏度高、耦合系数大、但损耗大、易退极化、不耐大功率</td><td><strong>传感器</strong>、小信号驱动、低功率</td></tr>
+  <tr><td><strong>硬性 PZT</strong></td><td><strong>PZT-4</strong>、PZT-8</td><td>中（225~289）</td><td>损耗低、机械品质因数 Q 高、耐高电压大功率、稳定</td><td><strong>大功率驱动</strong>、超声、换能器</td></tr>
+</table>
+<div class="notice">
+  <strong>软硬选择口诀：</strong>"<strong>软做传感，硬做功率</strong>"。
+  做检测/小位移驱动选软性（如 PZT-5H，灵敏度高）；做大功率超声/强力驱动选硬性（如 PZT-4/PZT-8，耐用不发热）。
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============ 3 ============ -->
+<h2>3. 按结构形态分类</h2>
+<p>同样的材料可以做成不同的物理形状和结构，对应不同的位移/力输出方式。</p>
+
+<svg width="780" height="270" viewBox="0 0 780 270" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="780" height="270" fill="#fafafa" stroke="#ccc" rx="6"/>
+  <text x="390" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f618d">常见压电片结构形态</text>
+
+  <!-- 1. disc -->
+  <text x="90" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">圆片 (Disc)</text>
+  <ellipse cx="90" cy="95" rx="50" ry="14" fill="#d6eaf8" stroke="#2471a3" stroke-width="1.5"/>
+  <ellipse cx="90" cy="88" rx="50" ry="14" fill="#aed6f1" stroke="#2471a3" stroke-width="1.5"/>
+  <text x="90" y="125" text-anchor="middle" font-size="8.5" fill="#555">最基础、最常用</text>
+
+  <!-- 2. ring -->
+  <text x="240" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">圆环 (Ring)</text>
+  <ellipse cx="240" cy="92" rx="50" ry="15" fill="#aed6f1" stroke="#2471a3" stroke-width="1.5"/>
+  <ellipse cx="240" cy="92" rx="20" ry="6" fill="#fafafa" stroke="#2471a3" stroke-width="1.5"/>
+  <text x="240" y="125" text-anchor="middle" font-size="8.5" fill="#555">超声换能器、马达</text>
+
+  <!-- 3. plate -->
+  <text x="390" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">方片/条 (Plate)</text>
+  <polygon points="350,100 430,100 440,88 370,88" fill="#aed6f1" stroke="#2471a3" stroke-width="1.5"/>
+  <polygon points="430,100 430,112 440,100 440,88" fill="#85c1e9" stroke="#2471a3" stroke-width="1.5"/>
+  <polygon points="350,100 350,112 430,112 430,100" fill="#d6eaf8" stroke="#2471a3" stroke-width="1.5"/>
+  <text x="390" y="128" text-anchor="middle" font-size="8.5" fill="#555">阵列、传感</text>
+
+  <!-- 4. bimorph -->
+  <text x="560" y="55" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">双晶片 (Bimorph)</text>
+  <rect x="510" y="85" width="100" height="8" fill="#aed6f1" stroke="#2471a3" stroke-width="1.2"/>
+  <rect x="510" y="93" width="100" height="4" fill="#7f8c8d"/>
+  <rect x="510" y="97" width="100" height="8" fill="#d6eaf8" stroke="#2471a3" stroke-width="1.2"/>
+  <path d="M510,95 Q560,75 610,95" fill="none" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="560" y="125" text-anchor="middle" font-size="8.5" fill="#555">弯曲大位移(蜂鸣/振)</text>
+
+  <!-- 5. stack -->
+  <text x="120" y="170" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">叠堆 (Stack)</text>
+  <g>
+    <rect x="100" y="185" width="40" height="6" fill="#aed6f1" stroke="#2471a3" stroke-width="0.8"/>
+    <rect x="100" y="192" width="40" height="6" fill="#d6eaf8" stroke="#2471a3" stroke-width="0.8"/>
+    <rect x="100" y="199" width="40" height="6" fill="#aed6f1" stroke="#2471a3" stroke-width="0.8"/>
+    <rect x="100" y="206" width="40" height="6" fill="#d6eaf8" stroke="#2471a3" stroke-width="0.8"/>
+    <rect x="100" y="213" width="40" height="6" fill="#aed6f1" stroke="#2471a3" stroke-width="0.8"/>
+  </g>
+  <line x1="120" y1="183" x2="120" y2="173" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <text x="120" y="238" text-anchor="middle" font-size="8.5" fill="#555">多层叠加→大力大位移</text>
+
+  <!-- 6. tube -->
+  <text x="290" y="170" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">圆管 (Tube)</text>
+  <ellipse cx="290" cy="188" rx="26" ry="8" fill="#aed6f1" stroke="#2471a3" stroke-width="1.2"/>
+  <line x1="264" y1="188" x2="264" y2="218" stroke="#2471a3" stroke-width="1.2"/>
+  <line x1="316" y1="188" x2="316" y2="218" stroke="#2471a3" stroke-width="1.2"/>
+  <ellipse cx="290" cy="218" rx="26" ry="8" fill="#d6eaf8" stroke="#2471a3" stroke-width="1.2"/>
+  <ellipse cx="290" cy="188" rx="12" ry="4" fill="#fafafa" stroke="#2471a3" stroke-width="1"/>
+  <text x="290" y="240" text-anchor="middle" font-size="8.5" fill="#555">扫描管(AFM)、水声</text>
+
+  <!-- 7. MFC -->
+  <text x="470" y="170" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">MFC 柔性宏纤维</text>
+  <rect x="420" y="185" width="100" height="34" fill="#fdebd0" stroke="#e67e22" stroke-width="1.5" rx="3"/>
+  <line x1="430" y1="185" x2="430" y2="219" stroke="#e67e22" stroke-width="0.8"/>
+  <line x1="445" y1="185" x2="445" y2="219" stroke="#e67e22" stroke-width="0.8"/>
+  <line x1="460" y1="185" x2="460" y2="219" stroke="#e67e22" stroke-width="0.8"/>
+  <line x1="475" y1="185" x2="475" y2="219" stroke="#e67e22" stroke-width="0.8"/>
+  <line x1="490" y1="185" x2="490" y2="219" stroke="#e67e22" stroke-width="0.8"/>
+  <line x1="505" y1="185" x2="505" y2="219" stroke="#e67e22" stroke-width="0.8"/>
+  <path d="M420,202 Q470,192 520,202" fill="none" stroke="#e74c3c" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="470" y="238" text-anchor="middle" font-size="8.5" fill="#555">可贴曲面、结构监测</text>
+
+  <!-- 8. buzzer -->
+  <text x="650" y="170" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">蜂鸣片(金属基)</text>
+  <ellipse cx="650" cy="200" rx="50" ry="15" fill="#d5d8dc" stroke="#7f8c8d" stroke-width="1.5"/>
+  <ellipse cx="650" cy="200" rx="30" ry="9" fill="#aed6f1" stroke="#2471a3" stroke-width="1.2"/>
+  <text x="650" y="232" text-anchor="middle" font-size="8.5" fill="#555">陶瓷+黄铜片,最廉价</text>
+
+  <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0,0 L0,7 L8,3.5 z" fill="#e74c3c"/></marker></defs>
+</svg>
+<p class="fig-title">图 2：常见压电片结构形态</p>
+
+<table>
+  <tr><th>结构</th><th>位移/力特点</th><th>典型用途</th></tr>
+  <tr><td><strong>圆片 (Disc)</strong></td><td>厚度方向纳米级伸缩；最通用</td><td>传感、超声、激励（最常见的实验用片）</td></tr>
+  <tr><td><strong>圆环 (Ring)</strong></td><td>中心可穿轴/导波</td><td>夹心式超声换能器、压电马达</td></tr>
+  <tr><td><strong>方片/长条 (Plate)</strong></td><td>便于排列成阵列</td><td>传感阵列、超声相控阵</td></tr>
+  <tr><td><strong>双晶片 (Bimorph)</strong></td><td>两片反向贴合，弯曲产生<strong>大位移</strong>（亚毫米）、力小</td><td>蜂鸣器、压电风扇、振动能量采集、继电器</td></tr>
+  <tr><td><strong>叠堆 (Stack)</strong></td><td>几十~几百层串联，<strong>大力(kN)+较大位移(µm)</strong>，低电压</td><td>精密定位、燃油喷射、主动减振</td></tr>
+  <tr><td><strong>圆管 (Tube)</strong></td><td>径向/轴向变形，可做扫描</td><td>AFM/STM 扫描管、水声换能</td></tr>
+  <tr><td><strong>MFC 宏纤维复合</strong></td><td>柔性、可贴附曲面、d₃₁/d₃₃ 模式</td><td>结构健康监测、形状控制、柔性能量采集</td></tr>
+  <tr><td><strong>蜂鸣片 (金属基)</strong></td><td>陶瓷贴在黄铜/不锈钢振动膜上，<strong>最廉价</strong></td><td>蜂鸣器、报警、低成本超声</td></tr>
+</table>
+
+<div class="keypoint">
+  <strong>结构与位移的关系：</strong>
+  要<strong>大位移小力</strong>→双晶片（弯曲）；要<strong>大力较大位移低电压</strong>→叠堆；
+  要<strong>柔性贴曲面</strong>→MFC/PVDF；做<strong>实验/通用</strong>→圆片；要<strong>最便宜</strong>→金属基蜂鸣片。
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============ 4 ============ -->
+<h2>4. 按工作模式分类（d₃₃ / d₃₁ / d₁₅）</h2>
+<p>取决于"电极方向"与"受力/变形方向"的相对关系，对应不同的压电常数（详见配套《基础理论》第 7 节）。</p>
+<table>
+  <tr><th>模式</th><th>电极方向</th><th>力/变形方向</th><th>特点</th><th>常见结构</th></tr>
+  <tr><td><strong>d₃₃ 纵向</strong></td><td>沿极化轴(3)</td><td>同极化轴(3)</td><td>系数最大，厚度伸缩</td><td>圆片、叠堆</td></tr>
+  <tr><td><strong>d₃₁ 横向</strong></td><td>沿极化轴(3)</td><td>垂直极化(1)</td><td>系数约为 d₃₃ 一半且为负，用于弯曲</td><td>双晶片、悬臂梁、MFC</td></tr>
+  <tr><td><strong>d₁₅ 剪切</strong></td><td>垂直极化(1)</td><td>绕轴剪切</td><td>剪切模式，系数也较大</td><td>剪切式加速度计</td></tr>
+</table>
+
+<!-- ============ 5 ============ -->
+<h2>5. 目前最常用的压电片（含具体型号）</h2>
+<p>结合材料、结构、价格和可获得性，以下是实际工程与实验中<strong>最常用、最容易买到</strong>的压电片，按场景推荐：</p>
+
+<table>
+  <tr><th>排名/场景</th><th>推荐压电片</th><th>材料/结构</th><th>为什么常用</th></tr>
+  <tr style="background:#fff3cd;"><td><strong class="star">① 通用首选</strong></td>
+    <td><strong>PZT-5H 圆片</strong><br>(如 Φ20~50mm × 1~2mm)</td>
+    <td>软性PZT陶瓷 / 圆片</td>
+    <td>灵敏度高、传感驱动通用、规格全、国产货源多、便宜（几元~几十元）</td></tr>
+  <tr><td><strong>② 大功率/超声</strong></td>
+    <td><strong>PZT-4 / PZT-8 圆片或圆环</strong></td>
+    <td>硬性PZT / 圆片/环</td>
+    <td>耐高压大功率、损耗低、超声换能器标配</td></tr>
+  <tr><td><strong>③ 廉价发声/报警</strong></td>
+    <td><strong>金属基蜂鸣片</strong><br>(如 27mm 黄铜片)</td>
+    <td>PZT+黄铜 / 金属基</td>
+    <td>1~2 元，超声测距、蜂鸣器、入门实验海量使用</td></tr>
+  <tr><td><strong>④ 大位移驱动</strong></td>
+    <td><strong>压电双晶片 Bimorph</strong></td>
+    <td>PZT / 双晶弯曲</td>
+    <td>低电压获得亚毫米弯曲位移，振动/能量采集常用</td></tr>
+  <tr><td><strong>⑤ 精密定位</strong></td>
+    <td><strong>叠堆执行器 Stack</strong><br>(如 PI PICMA、芯明天等)</td>
+    <td>多层PZT / 叠堆</td>
+    <td>µm 级位移 + kN 级力 + 低电压，纳米定位标配</td></tr>
+  <tr><td><strong>⑥ 柔性/结构监测</strong></td>
+    <td><strong>MFC（如 Smart Material P1型）</strong><br>或 <strong>PVDF 薄膜</strong></td>
+    <td>复合/聚合物 / 柔性片</td>
+    <td>可贴曲面、柔韧耐疲劳，SHM、可穿戴</td></tr>
+  <tr><td><strong>⑦ 医用超声成像</strong></td>
+    <td><strong>1-3 压电复合材料</strong> 或 <strong>PMN-PT</strong></td>
+    <td>复合/单晶 / 阵列</td>
+    <td>带宽宽、声阻抗匹配人体、成像质量高</td></tr>
+</table>
+
+<div class="notice">
+  <strong>给你的建议（结合前面的电路设计）：</strong>
+  如果是做<strong>学习和实验</strong>——激励 + 检测，首选 <strong>PZT-5H 圆片（Φ25×2mm 左右）</strong>，
+  这正是配套《电路设计参考》中选用的型号：货源充足、参数齐全、价格低廉、软性陶瓷灵敏度高，
+  既能做激励器也能做传感器。若要<strong>大功率超声激励</strong>则换 PZT-4；若只是<strong>验证发声/超声</strong>用几元的<strong>金属基蜂鸣片</strong>即可起步。
+</div>
+
+<h3>5.1 常用国产/进口货源参考</h3>
+<table>
+  <tr><th>渠道</th><th>说明</th></tr>
+  <tr><td>国产厂商</td><td>芯明天（精密叠堆/定位）、海鹰/中科院声学（超声）、淘宝/1688（PZT-5H圆片、蜂鸣片大量现货）</td></tr>
+  <tr><td>进口品牌</td><td>PI Ceramic、APC International、Noliac、CTS、Smart Material（MFC）、TRS（PMN-PT）</td></tr>
+  <tr><td>购买注意</td><td>索要数据手册：材料牌号、d₃₃、电容 C<sub>p</sub>、谐振频率、极化方向（银面/标记面极性）</td></tr>
+</table>
+
+<!-- ============ 6 ============ -->
+<h2>6. 选型决策指南</h2>
+<table>
+  <tr><th>你的需求</th><th>材料</th><th>结构</th><th>推荐</th></tr>
+  <tr><td>实验/学习，激励+检测通用</td><td>软性 PZT-5H</td><td>圆片</td><td>Φ25×2mm 圆片</td></tr>
+  <tr><td>大功率超声、强力驱动</td><td>硬性 PZT-4/8</td><td>圆片/圆环/叠堆</td><td>PZT-4 换能器</td></tr>
+  <tr><td>纳米精密定位</td><td>软性 PZT</td><td>叠堆 Stack</td><td>PICMA 类叠堆执行器</td></tr>
+  <tr><td>大位移、蜂鸣、振动采集</td><td>PZT</td><td>双晶片 Bimorph</td><td>双晶片</td></tr>
+  <tr><td>柔性、贴曲面、结构监测</td><td>复合/PVDF</td><td>MFC/薄膜</td><td>MFC 或 PVDF</td></tr>
+  <tr><td>极致稳定（频率/计量）</td><td>石英单晶</td><td>片/谐振子</td><td>石英晶片</td></tr>
+  <tr><td>顶级性能（高端超声）</td><td>PMN-PT单晶</td><td>片/复合阵列</td><td>PMN-PT</td></tr>
+  <tr><td>最低成本入门</td><td>PZT</td><td>金属基蜂鸣片</td><td>27mm 蜂鸣片</td></tr>
+</table>
+
+<div class="keypoint">
+  <strong>三步选型法：</strong>
+  ① 先定<strong>材料</strong>（通用 PZT-5H / 功率 PZT-4 / 柔性 PVDF…）→
+  ② 再定<strong>结构</strong>（位移需求：圆片 / 双晶片 / 叠堆）→
+  ③ 最后定<strong>尺寸和参数</strong>（按目标电容、电压、频率，配合驱动/检测电路）。
+</div>
+
+<hr>
+<p style="text-align:center; color:#888; font-size:12px; margin-top:20px;">
+  压电片分类与选型学习资料 · 参数为典型值，以具体厂商数据手册为准<br>
+  配套文档：《压电效应基础理论》《压电陶瓷电路设计参考》《压电驱动模块推荐》<br>
+  使用浏览器"打印"功能（Ctrl+P）→ 目标选择"另存为 PDF"，即可生成 PDF 文件。
+</p>
+
+</body>
+</html>

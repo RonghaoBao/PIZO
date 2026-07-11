@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>压电片工作原理、振动模态与应用</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+    font-size: 14px; line-height: 1.75; color: #1a1a1a;
+    background: #fff; padding: 30px 44px; max-width: 920px; margin: 0 auto;
+  }
+  h1 { font-size: 23px; text-align: center; margin-bottom: 6px; }
+  .subtitle { text-align: center; color: #555; margin-bottom: 28px; font-size: 13px; }
+  h2 { font-size: 18px; background: #4a235a; color: white; padding: 8px 16px;
+       margin: 30px 0 14px; border-radius: 3px; }
+  h3 { font-size: 15px; color: #4a235a; border-left: 4px solid #4a235a;
+       padding-left: 10px; margin: 20px 0 10px; }
+  h4 { font-size: 14px; color: #333; margin: 14px 0 6px; }
+  p { margin-bottom: 10px; text-align: justify; }
+  a { color: #1565c0; }
+  .notice {
+    background: #f4ecf7; border: 1px solid #bb8fce; border-radius: 4px;
+    padding: 11px 16px; margin: 14px 0; font-size: 13.5px;
+  }
+  .notice strong { color: #4a235a; }
+  .keypoint {
+    background: #fef9e7; border-left: 4px solid #f0c040; border-radius: 0 4px 4px 0;
+    padding: 11px 16px; margin: 14px 0; font-size: 13.5px;
+  }
+  .keypoint strong { color: #b7770d; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 12.5px; }
+  th { background: #4a235a; color: white; padding: 8px 10px; text-align: left; }
+  td { padding: 7px 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8f4fb; }
+  svg { display: block; margin: 18px auto; }
+  .fig-title { text-align: center; font-size: 12.5px; color: #555; margin-top: -8px; margin-bottom: 18px; font-style: italic; }
+  ul, ol { padding-left: 24px; margin: 8px 0; }
+  li { margin-bottom: 6px; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 26px 0; }
+  .formula {
+    background: #f4f4f4; border-left: 3px solid #4a235a;
+    padding: 12px 18px; margin: 12px 0; font-family: "Cambria Math","Times New Roman",serif;
+    font-size: 16px; border-radius: 0 3px 3px 0; text-align: center;
+  }
+  .formula .desc { font-size: 12px; color: #666; font-family: "Microsoft YaHei"; margin-top: 6px; }
+  sub, sup { font-size: 0.75em; }
+  .toc { background: #f8f4fb; border: 1px solid #d7bde2; border-radius: 6px; padding: 16px 24px; margin: 18px 0; }
+  .toc h3 { border: none; padding: 0; margin: 0 0 10px; }
+  .toc ol { margin: 0; } .toc a { color: #4a235a; text-decoration: none; }
+  @media print {
+    body { padding: 14px 22px; font-size: 12px; }
+    svg, table, .formula { break-inside: avoid; }
+    .page-break { page-break-before: always; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>压电片工作原理、振动模态与应用</h1>
+<p class="subtitle">从电极/极化配置 → 振动模态 → 在结构中激发的波 → 应用　|　学习资料 v1.0　|　2026-06</p>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li>模态从何而来：电极方向 + 极化方向决定一切</li>
+    <li>压电元件的六种基本振动模态（含模态图）</li>
+    <li>各类压电片对应的模态、频率与应用（总表）</li>
+    <li>谐振频率与尺寸的关系（设计公式）</li>
+    <li>在被测结构中激发的波动模态（NDT/SHM）</li>
+    <li>按应用领域归纳</li>
+    <li>选型决策：要什么模态选什么片</li>
+  </ol>
+</div>
+
+<!-- ===== 1 ===== -->
+<h2>1. 模态从何而来：电极方向 + 极化方向决定一切</h2>
+<p>
+同样一块压电陶瓷，做成不同形状、电极贴在不同面、极化方向不同，激发出的振动模态就完全不同。
+决定模态的是三件事：<strong>极化方向、电极（电场）方向、几何形状</strong>。它们共同决定了用哪个压电常数（d₃₃ / d₃₁ / d₁₅）。
+</p>
+
+<table>
+  <tr><th>压电常数</th><th>电场方向</th><th>变形方向</th><th>对应主要模态</th></tr>
+  <tr><td><strong>d₃₃</strong></td><td>沿极化轴(3)</td><td>同极化轴(3)</td><td>厚度伸缩、长度伸缩（叠堆）</td></tr>
+  <tr><td><strong>d₃₁</strong></td><td>沿极化轴(3)</td><td>垂直极化(1)</td><td>径向/平面、长度伸缩、弯曲</td></tr>
+  <tr><td><strong>d₁₅</strong></td><td>垂直极化(1)</td><td>剪切</td><td>厚度剪切、扭转</td></tr>
+</table>
+
+<div class="keypoint">
+  <strong>一句话：</strong>"频率由<strong>尺寸</strong>定，模态由<strong>电极+极化的方向关系</strong>定。"
+  薄片激发高频厚度模态，大直径片激发低频径向模态，剪切电极激发剪切模态，双层反向贴合激发弯曲模态。
+</div>
+
+<!-- ===== 2 ===== -->
+<h2>2. 六种基本振动模态</h2>
+
+<svg width="800" height="480" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0,0 L0,7 L8,3.5 z" fill="#e74c3c"/></marker>
+    <marker id="arb" markerWidth="8" markerHeight="8" refX="6" refY="3.5" orient="auto"><path d="M0,0 L0,7 L8,3.5 z" fill="#2980b9"/></marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="480" fill="#fafafa" stroke="#ccc" rx="6"/>
+  <text x="400" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a235a">压电元件六种基本振动模态</text>
+
+  <!-- 1. Thickness Extensional -->
+  <text x="140" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">① 厚度伸缩 (d₃₃)</text>
+  <rect x="90" y="95" width="100" height="20" fill="#d6eaf8" stroke="#2471a3" stroke-width="1.5"/>
+  <rect x="90" y="80" width="100" height="35" fill="none" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="140" y1="78" x2="140" y2="68" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="140" y1="117" x2="140" y2="127" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="240" y="92" font-size="9" fill="#555">薄片沿厚度</text>
+  <text x="240" y="106" font-size="9" fill="#555">方向伸缩</text>
+  <text x="240" y="120" font-size="9" fill="#888">→ 高频(MHz)</text>
+
+  <!-- 2. Radial/Planar -->
+  <text x="460" y="60" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">② 径向/平面 (d₃₁)</text>
+  <ellipse cx="440" cy="100" rx="45" ry="14" fill="#d6eaf8" stroke="#2471a3" stroke-width="1.5"/>
+  <ellipse cx="440" cy="100" rx="58" ry="18" fill="none" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="385" y1="100" x2="372" y2="100" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="495" y1="100" x2="508" y2="100" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="560" y="96" font-size="9" fill="#555">圆片在平面内</text>
+  <text x="560" y="110" font-size="9" fill="#555">径向胀缩</text>
+  <text x="560" y="124" font-size="9" fill="#888">→ 中低频</text>
+
+  <!-- 3. Length Extensional -->
+  <text x="140" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">③ 长度伸缩 (d₃₁/d₃₃)</text>
+  <rect x="80" y="215" width="90" height="18" fill="#d6eaf8" stroke="#2471a3" stroke-width="1.5"/>
+  <rect x="80" y="215" width="115" height="18" fill="none" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="172" y1="224" x2="200" y2="224" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="78" y1="224" x2="62" y2="224" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="240" y="216" font-size="9" fill="#555">长条沿长度</text>
+  <text x="240" y="230" font-size="9" fill="#555">方向伸缩</text>
+  <text x="240" y="244" font-size="9" fill="#888">→ 低频</text>
+
+  <!-- 4. Thickness Shear -->
+  <text x="460" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">④ 厚度剪切 (d₁₅)</text>
+  <rect x="410" y="210" width="80" height="30" fill="#d6eaf8" stroke="#2471a3" stroke-width="1.5"/>
+  <polygon points="420,210 500,210 490,240 410,240" fill="none" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="450" y1="205" x2="475" y2="205" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="450" y1="245" x2="425" y2="245" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="560" y="216" font-size="9" fill="#555">上下表面相对</text>
+  <text x="560" y="230" font-size="9" fill="#555">错动(剪切)</text>
+  <text x="560" y="244" font-size="9" fill="#888">→ 石英表/滤波</text>
+
+  <!-- 5. Flexural/Bending -->
+  <text x="140" y="300" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">⑤ 弯曲振动 (双晶片)</text>
+  <rect x="80" y="335" width="120" height="6" fill="#aed6f1" stroke="#2471a3" stroke-width="1"/>
+  <rect x="80" y="341" width="120" height="6" fill="#d6eaf8" stroke="#2471a3" stroke-width="1"/>
+  <path d="M80,338 Q140,310 200,338" fill="none" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <path d="M80,344 Q140,372 200,344" fill="none" stroke="#2980b9" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="140" y1="320" x2="140" y2="312" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="240" y="330" font-size="9" fill="#555">两片反向贴合</text>
+  <text x="240" y="344" font-size="9" fill="#555">上下弯曲</text>
+  <text x="240" y="358" font-size="9" fill="#888">→ 大位移,低频</text>
+
+  <!-- 6. Torsional -->
+  <text x="460" y="300" text-anchor="middle" font-size="12" font-weight="bold" fill="#333">⑥ 扭转振动 (d₁₅)</text>
+  <ellipse cx="440" cy="330" rx="22" ry="7" fill="#aed6f1" stroke="#2471a3" stroke-width="1.2"/>
+  <line x1="418" y1="330" x2="418" y2="365" stroke="#2471a3" stroke-width="1.2"/>
+  <line x1="462" y1="330" x2="462" y2="365" stroke="#2471a3" stroke-width="1.2"/>
+  <ellipse cx="440" cy="365" rx="22" ry="7" fill="#d6eaf8" stroke="#2471a3" stroke-width="1.2"/>
+  <path d="M462,330 A22,7 0 0,1 448,336" fill="none" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M418,365 A22,7 0 0,1 432,359" fill="none" stroke="#2980b9" stroke-width="1.5" marker-end="url(#arb)"/>
+  <text x="560" y="330" font-size="9" fill="#555">绕轴扭转</text>
+  <text x="560" y="344" font-size="9" fill="#555">(上下反向旋)</text>
+  <text x="560" y="358" font-size="9" fill="#888">→ 扭转作动</text>
+
+  <!-- bottom legend -->
+  <rect x="60" y="410" width="680" height="50" fill="#f8f4fb" stroke="#d7bde2" stroke-width="1" rx="5"/>
+  <line x1="80" y1="428" x2="105" y2="428" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="112" y="432" font-size="9.5" fill="#555">红色虚线 = 变形后形状（夸张表示）</text>
+  <rect x="370" y="423" width="20" height="10" fill="#d6eaf8" stroke="#2471a3" stroke-width="1"/>
+  <text x="397" y="432" font-size="9.5" fill="#555">蓝色实体 = 原始形状</text>
+  <text x="80" y="450" font-size="9.5" fill="#4a235a">规律：薄→高频厚度模态；大直径→径向；长条→长度；剪切电极→剪切/扭转；双层→弯曲大位移</text>
+</svg>
+<p class="fig-title">图 1：压电元件六种基本振动模态及其变形示意</p>
+
+<table>
+  <tr><th>模态</th><th>压电常数</th><th>典型元件</th><th>频率特点</th><th>主要应用</th></tr>
+  <tr><td><strong>厚度伸缩</strong></td><td>d₃₃</td><td>薄圆片/方片</td><td>高（MHz级，由厚度定）</td><td>高频超声换能、测厚、医用成像</td></tr>
+  <tr><td><strong>径向/平面</strong></td><td>d₃₁</td><td>圆片</td><td>中低（由直径定）</td><td>蜂鸣器、低频超声、声呐</td></tr>
+  <tr><td><strong>长度伸缩</strong></td><td>d₃₁/d₃₃</td><td>长条、叠堆</td><td>低（由长度定）</td><td>精密定位、低频换能、谐振传感</td></tr>
+  <tr><td><strong>厚度剪切</strong></td><td>d₁₅</td><td>剪切极化片(石英AT切)</td><td>高（石英表）</td><td>石英谐振器、滤波器、剪切传感</td></tr>
+  <tr><td><strong>弯曲</strong></td><td>d₃₁</td><td>双晶片/悬臂梁</td><td>低（大位移）</td><td>蜂鸣、风扇、能量采集、继电器</td></tr>
+  <tr><td><strong>扭转</strong></td><td>d₁₅</td><td>剪切电极管/片</td><td>低中</td><td>扭转作动、压电马达</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ===== 3 总表 ===== -->
+<h2>3. 各类压电片对应的模态与应用（速查总表）</h2>
+<table>
+  <tr><th>压电片形态</th><th>工作原理/激发模态</th><th>典型频率</th><th>代表应用</th></tr>
+  <tr><td><strong>薄圆片/方片</strong></td><td>厚度伸缩(d₃₃)，薄片厚度方向共振</td><td>1~20 MHz</td><td>超声测厚、探伤、医用成像探头、超声清洗</td></tr>
+  <tr><td><strong>大直径薄圆片</strong></td><td>径向(平面)模态(d₃₁)</td><td>几~几百 kHz</td><td>压电蜂鸣器、空气超声、超声测距</td></tr>
+  <tr><td><strong>长条/柱</strong></td><td>长度伸缩(d₃₁)</td><td>几~几十 kHz</td><td>低频换能、谐振式力/质量传感</td></tr>
+  <tr><td><strong>叠堆 (Stack)</strong></td><td>多层 d₃₃ 长度方向累加</td><td>DC~几十 kHz</td><td>精密定位、燃油喷射、主动减振、快速阀</td></tr>
+  <tr><td><strong>双晶片 (Bimorph)</strong></td><td>两片反向 d₃₁ → 弯曲</td><td>几十 Hz~几 kHz</td><td>蜂鸣器、压电风扇、振动能量采集、阀</td></tr>
+  <tr><td><strong>圆环</strong></td><td>径向 + 厚度复合，中心穿轴</td><td>kHz~MHz</td><td>夹心式(朗之万)换能器、压电马达、流量计</td></tr>
+  <tr><td><strong>圆管</strong></td><td>径向收缩/轴向(d₃₁)，可分段电极扫描</td><td>kHz~MHz</td><td>AFM/STM扫描管、水声换能、喷墨</td></tr>
+  <tr><td><strong>石英AT切片</strong></td><td>厚度剪切(d₁₅)，温度稳定</td><td>MHz</td><td>石英晶振、QCM石英微天平、滤波器</td></tr>
+  <tr><td><strong>SAW叉指器件</strong></td><td>叉指电极激发表面声波</td><td>10MHz~GHz</td><td>射频滤波器、SAW传感器、无线标签</td></tr>
+  <tr><td><strong>MFC/薄片贴片</strong></td><td>d₃₁/d₃₃，在结构中激发导波</td><td>几十~几百 kHz</td><td>结构健康监测(SHM)、形状控制、能量采集</td></tr>
+  <tr><td><strong>1-3复合阵列</strong></td><td>厚度模态，柱阵列宽带</td><td>1~15 MHz</td><td>医用超声成像、相控阵探伤</td></tr>
+</table>
+
+<!-- ===== 4 频率公式 ===== -->
+<h2>4. 谐振频率与尺寸的关系（设计核心）</h2>
+<p>各模态的谐振频率由对应方向的<strong>尺寸</strong>和材料的<strong>频率常数 N</strong>决定。这是设计/选片的关键公式：</p>
+
+<div class="formula">
+  f<sub>厚度</sub> = N<sub>t</sub> / t　　f<sub>径向</sub> = N<sub>p</sub> / D　　f<sub>长度</sub> = N<sub>L</sub> / L
+  <div class="desc">t 厚度、D 直径、L 长度（m）；N 为频率常数（Hz·m），是材料常数，可查数据手册</div>
+</div>
+
+<table>
+  <tr><th>模态</th><th>频率常数(典型,Hz·m)</th><th>说明</th></tr>
+  <tr><td>厚度 N<sub>t</sub></td><td>~2000（PZT）</td><td>例：1mm 厚 PZT → f≈2MHz；越薄频率越高</td></tr>
+  <tr><td>径向 N<sub>p</sub></td><td>~2200（PZT）</td><td>例：Φ20mm → f≈110kHz</td></tr>
+  <tr><td>长度 N<sub>L</sub></td><td>~1400（PZT）</td><td>由长条长度决定</td></tr>
+</table>
+
+<div class="keypoint">
+  <strong>实用结论：</strong>要<strong>高频</strong>用<strong>薄片厚度模态</strong>（如医用超声几 MHz，片厚零点几 mm）；
+  要<strong>低频大位移</strong>用<strong>弯曲(双晶)或叠堆</strong>；要<strong>极稳定频率</strong>用<strong>石英厚度剪切</strong>。
+  注意工作时通常让驱动频率<strong>对准谐振频率</strong>以获得最大输出（换能器），或<strong>远离谐振</strong>以获得平坦响应（传感器/精密定位）。
+</div>
+
+<div class="page-break"></div>
+
+<!-- ===== 5 结构中的波 ===== -->
+<h2>5. 在被测结构中激发的波动模态（NDT / SHM 重点）</h2>
+<p>
+当压电片贴在或耦合到<strong>被测结构</strong>（金属板、管道、构件）上做无损检测(NDT)或结构健康监测(SHM)时，
+它激发的不再只是自身振动，而是在结构中传播的<strong>弹性波</strong>。波的类型取决于结构几何和激励方式。
+</p>
+
+<svg width="800" height="430" viewBox="0 0 800 430" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="800" height="430" fill="#fafafa" stroke="#ccc" rx="6"/>
+  <text x="400" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#4a235a">结构中常见弹性波模态</text>
+
+  <!-- 1. Longitudinal -->
+  <text x="160" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">① 纵波 (P波/压缩波)</text>
+  <g>
+    <line x1="60" y1="80" x2="60" y2="110" stroke="#2471a3" stroke-width="1.5"/>
+    <line x1="70" y1="80" x2="70" y2="110" stroke="#2471a3" stroke-width="1.5"/>
+    <line x1="78" y1="80" x2="78" y2="110" stroke="#2471a3" stroke-width="2.5"/>
+    <line x1="84" y1="80" x2="84" y2="110" stroke="#2471a3" stroke-width="2.5"/>
+    <line x1="95" y1="80" x2="95" y2="110" stroke="#2471a3" stroke-width="1.5"/>
+    <line x1="110" y1="80" x2="110" y2="110" stroke="#2471a3" stroke-width="1"/>
+    <line x1="128" y1="80" x2="128" y2="110" stroke="#2471a3" stroke-width="1"/>
+    <line x1="142" y1="80" x2="142" y2="110" stroke="#2471a3" stroke-width="2.5"/>
+    <line x1="148" y1="80" x2="148" y2="110" stroke="#2471a3" stroke-width="2.5"/>
+    <line x1="160" y1="80" x2="160" y2="110" stroke="#2471a3" stroke-width="1.5"/>
+  </g>
+  <line x1="60" y1="122" x2="180" y2="122" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="200" y="92" font-size="8.5" fill="#555">质点沿传播</text>
+  <text x="200" y="104" font-size="8.5" fill="#555">方向疏密振动</text>
+  <text x="200" y="120" font-size="8" fill="#888">体内NDT纵波探伤</text>
+
+  <!-- 2. Shear -->
+  <text x="560" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">② 横波 (S波/剪切波)</text>
+  <path d="M440,95 Q470,75 500,95 T560,95 T620,95" fill="none" stroke="#2471a3" stroke-width="1.8"/>
+  <line x1="440" y1="120" x2="640" y2="120" stroke="#e74c3c" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="470" y1="78" x2="470" y2="95" stroke="#2980b9" stroke-width="1" marker-end="url(#arb)"/>
+  <text x="655" y="92" font-size="8.5" fill="#555">质点垂直于</text>
+  <text x="655" y="104" font-size="8.5" fill="#555">传播方向振动</text>
+  <text x="655" y="120" font-size="8" fill="#888">剪切探伤、测速</text>
+
+  <!-- 3. Rayleigh surface -->
+  <text x="160" y="170" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">③ 表面波 (Rayleigh)</text>
+  <rect x="60" y="195" width="200" height="40" fill="#eaeded" stroke="#aab" stroke-width="1"/>
+  <path d="M70,195 q10,-12 20,0 q10,12 20,0 q10,-12 20,0 q10,12 20,0 q10,-12 20,0 q10,12 20,0 q10,-12 20,0" fill="none" stroke="#2471a3" stroke-width="1.8"/>
+  <ellipse cx="110" cy="200" rx="5" ry="8" fill="none" stroke="#e74c3c" stroke-width="1"/>
+  <text x="160" y="252" text-anchor="middle" font-size="8.5" fill="#555">能量集中在表面一个波长内，椭圆运动</text>
+  <text x="160" y="266" text-anchor="middle" font-size="8" fill="#888">表面裂纹检测、SAW器件</text>
+
+  <!-- 4. SH wave -->
+  <text x="560" y="170" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">④ SH波 (水平剪切)</text>
+  <rect x="460" y="195" width="200" height="40" fill="#eaeded" stroke="#aab" stroke-width="1"/>
+  <path d="M470,215 q15,-10 30,0 t30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#16a085" stroke-width="1.8"/>
+  <text x="560" y="252" text-anchor="middle" font-size="8.5" fill="#555">质点平行板面、垂直传播方向振动</text>
+  <text x="560" y="266" text-anchor="middle" font-size="8" fill="#888">管道/板SHM(EMAT常用)</text>
+
+  <!-- 5. Lamb S0 -->
+  <text x="200" y="300" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">⑤ 兰姆波 S0 (对称/伸缩)</text>
+  <path d="M70,318 q15,-8 30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#2471a3" stroke-width="1.5"/>
+  <path d="M70,340 q15,8 30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#2471a3" stroke-width="1.5"/>
+  <line x1="70" y1="329" x2="220" y2="329" stroke="#bbb" stroke-width="0.8" stroke-dasharray="3,2"/>
+  <text x="330" y="318" font-size="8.5" fill="#555">上下表面对称运动</text>
+  <text x="330" y="332" font-size="8.5" fill="#555">板厚方向伸缩</text>
+  <text x="330" y="346" font-size="8" fill="#888">速度快,衰减小</text>
+
+  <!-- 6. Lamb A0 -->
+  <text x="200" y="378" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">⑥ 兰姆波 A0 (反对称/弯曲)</text>
+  <path d="M70,395 q15,-8 30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#8e44ad" stroke-width="1.5"/>
+  <path d="M70,408 q15,-8 30,0 t30,0 t30,0 t30,0 t30,0" fill="none" stroke="#8e44ad" stroke-width="1.5"/>
+  <text x="330" y="395" font-size="8.5" fill="#555">上下表面同向运动(板弯曲)</text>
+  <text x="330" y="409" font-size="8.5" fill="#555">速度慢,对表面缺陷敏感</text>
+  <text x="540" y="402" font-size="8" fill="#888">← SHM最常用的导波</text>
+</svg>
+<p class="fig-title">图 2：压电片在结构中可激发的弹性波模态（体波、表面波、SH波、兰姆波）</p>
+
+<table>
+  <tr><th>波模态</th><th>传播位置</th><th>特点</th><th>典型应用</th></tr>
+  <tr><td><strong>纵波 (P)</strong></td><td>体内</td><td>速度最快，质点沿传播方向</td><td>厚度测量、体积缺陷探伤</td></tr>
+  <tr><td><strong>横波 (S)</strong></td><td>体内</td><td>质点垂直传播，固体中才有</td><td>裂纹、斜入射探伤、测弹性模量</td></tr>
+  <tr><td><strong>表面波 (Rayleigh)</strong></td><td>表面</td><td>能量集中表面，对表面裂纹敏感</td><td>表面/近表面裂纹、SAW器件</td></tr>
+  <tr><td><strong>SH波</strong></td><td>板/管内</td><td>水平剪切，无离面位移、不漏入液体</td><td>带包覆层管道、板SHM（EMAT）</td></tr>
+  <tr><td><strong>兰姆波 S0</strong></td><td>薄板内(导波)</td><td>对称伸缩，速度快、传播远</td><td>大面积板结构快速扫查</td></tr>
+  <tr><td><strong>兰姆波 A0</strong></td><td>薄板内(导波)</td><td>反对称弯曲，速度慢、对表面/分层敏感</td><td><strong>SHM 最常用</strong>，损伤/腐蚀监测</td></tr>
+</table>
+
+<div class="notice">
+  <strong>与你前面"检测结构变形"的衔接：</strong>结构健康监测(SHM)通常用<strong>PZT 薄片或 MFC 贴片</strong>激发<strong>兰姆波(导波)</strong>，
+  一片发、多片收，通过波的渡越时间、幅值、模态变化来定位损伤。这是把"压电激励+检测"用于结构监测的主流技术路线。
+</div>
+
+<div class="page-break"></div>
+
+<!-- ===== 6 应用归纳 ===== -->
+<h2>6. 按应用领域归纳</h2>
+<table>
+  <tr><th>领域</th><th>用的模态/元件</th><th>说明</th></tr>
+  <tr><td><strong>医用超声成像</strong></td><td>厚度模态 / 1-3复合阵列、PMN-PT</td><td>高频(2~15MHz)、宽带、相控阵扫描</td></tr>
+  <tr><td><strong>工业无损检测(NDT)</strong></td><td>纵波/横波/表面波 / 厚度模态片</td><td>测厚、探伤、缺陷定位</td></tr>
+  <tr><td><strong>结构健康监测(SHM)</strong></td><td>兰姆波/导波 / PZT贴片、MFC</td><td>大面积监测损伤、腐蚀、裂纹</td></tr>
+  <tr><td><strong>超声清洗/焊接/雾化</strong></td><td>厚度/长度模态 / 朗之万换能器</td><td>大功率、谐振工作、硬性PZT</td></tr>
+  <tr><td><strong>超声测距/接近</strong></td><td>径向模态 / 空气超声片(40kHz)</td><td>蜂鸣片类、低成本</td></tr>
+  <tr><td><strong>精密定位/纳米台</strong></td><td>长度伸缩 / 叠堆</td><td>非谐振、准静态、大力</td></tr>
+  <tr><td><strong>蜂鸣/发声/风扇</strong></td><td>弯曲模态 / 双晶片</td><td>大位移、低频、廉价</td></tr>
+  <tr><td><strong>计时/滤波/微天平</strong></td><td>厚度剪切 / 石英AT切</td><td>频率极稳定，QCM测质量</td></tr>
+  <tr><td><strong>射频信号处理</strong></td><td>表面声波 / SAW叉指器件</td><td>手机滤波器、无线传感</td></tr>
+  <tr><td><strong>能量采集</strong></td><td>弯曲模态 / 悬臂双晶片</td><td>振动→电，自供电传感</td></tr>
+</table>
+
+<!-- ===== 7 选型 ===== -->
+<h2>7. 选型决策：要什么模态选什么片</h2>
+<div class="keypoint">
+  <strong>从需求反推：</strong><br>
+  · 要<strong>高频、体内探伤/成像</strong> → 薄片<strong>厚度模态</strong>（厚度定频率）<br>
+  · 要<strong>低频、空气中发声/测距</strong> → 大直径片<strong>径向模态</strong>或双晶片<br>
+  · 要<strong>大位移、能量采集、蜂鸣</strong> → <strong>双晶片弯曲模态</strong><br>
+  · 要<strong>大力、精密定位</strong> → <strong>叠堆长度模态</strong><br>
+  · 要<strong>大面积结构监测</strong> → PZT贴片/MFC 激发<strong>兰姆波导波</strong>（A0为主）<br>
+  · 要<strong>极稳定频率/计时</strong> → 石英<strong>厚度剪切模态</strong><br>
+  · 要<strong>射频滤波</strong> → <strong>SAW表面波</strong>器件
+</div>
+
+<div class="notice">
+  <strong>三步法：</strong>① 先定<strong>要激发的模态/波</strong>（由应用决定）→ ② 选对应的<strong>元件形态与切型</strong>（厚度/径向/弯曲/剪切/导波）→
+  ③ 按<strong>谐振频率公式</strong>定尺寸，再配合前面的<strong>激励/检测电路</strong>。
+</div>
+
+<hr>
+<p style="text-align:center; color:#888; font-size:12px; margin-top:20px;">
+  压电片工作原理、振动模态与应用学习资料 · 频率常数等为典型值，以具体材料数据手册为准<br>
+  配套文档：《压电效应基础理论》《压电片分类》《压电电路设计》《压电驱动模块推荐》《磁致伸缩激励/检测电路》<br>
+  使用浏览器"打印"功能（Ctrl+P）→ 目标选择"另存为 PDF"，即可生成 PDF 文件。
+</p>
+
+</body>
+</html>

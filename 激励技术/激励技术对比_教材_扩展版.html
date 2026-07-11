@@ -1,0 +1,2566 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 17mm 14mm; }
+body { font-family: "Microsoft YaHei","SimSun",sans-serif; font-size:10.5pt; line-height:1.68; color:#222; }
+h1 { font-size:19pt; border-bottom:3px solid #1f4e79; padding-bottom:8px; color:#123c69; text-align:center; page-break-after:avoid; }
+h2 { font-size:14.5pt; color:#fff; background:#1f4e79; padding:7px 12px; margin-top:26px; border-radius:4px; page-break-after:avoid; }
+h3 { font-size:12.8pt; color:#1f4e79; margin-top:18px; border-left:5px solid #1f4e79; padding-left:10px; page-break-after:avoid; }
+h4 { font-size:11.5pt; color:#333; margin-top:13px; page-break-after:avoid; }
+table { border-collapse:collapse; width:100%; margin:11px 0; font-size:8.5pt; page-break-inside:avoid; }
+th,td { border:1px solid #999; padding:4px 6px; text-align:left; vertical-align:top; }
+th { background:#1f4e79; color:#fff; }
+tr:nth-child(even) { background:#f4f8fc; }
+pre { background:#f7f7f7; border:1px solid #ddd; border-left:4px solid #1f4e79; padding:8px; font-size:8.7pt; overflow-x:auto; page-break-inside:avoid; white-space:pre-wrap; }
+code { background:#eef2ff; padding:1px 4px; border-radius:3px; font-family:Consolas,monospace; }
+pre code { background:none; padding:0; }
+strong { color:#123c69; }
+blockquote { background:#f2f6fc; border-left:4px solid #1f4e79; margin:12px 0; padding:8px 14px; color:#444; }
+hr { border:none; border-top:1px solid #ccc; margin:18px 0; }
+em { color:#666; }
+img { max-width:90%; display:block; margin:12px auto; page-break-inside:avoid; }
+ul,ol { margin-top:5px; }
+li { margin:1.5px 0; }
+</style></head><body><h1 id="shaker">振动与测试激励技术教材稿：磁致伸缩、压电作动、超声换能、Shaker 与激振锤</h1>
+<p><strong>面向：结构动力学测试、智能材料作动、无损检测、主动振动控制与工程实验教学</strong></p>
+<hr />
+<h2 id="_1">前言</h2>
+<p>在振动测试、结构模态分析、声学测试、主动振动控制、精密定位和无损检测中，“如何把能量以合适的方式注入被测对象”是一个核心问题。不同激励源的物理机理、输出能力、频率特性、可控性和工程代价差异很大。选错激励方式，可能导致测试频带不足、信噪比低、结构被附加约束、非线性被误判、甚至损坏被测件。</p>
+<p>本教材稿重点比较五类典型激励技术：</p>
+<ol>
+<li><strong>磁致伸缩材料激励</strong>：基于磁畴转动导致材料伸缩，适合大力、高能量密度、低—中频大功率作动。</li>
+<li><strong>压电作动激励</strong>：基于逆压电效应，适合高带宽、小位移、高精度作动。</li>
+<li><strong>超声换能激励</strong>：多以压电或磁致伸缩为核心，通过谐振实现高频高能量密度输出。</li>
+<li><strong>电动激振器 Shaker</strong>：基于洛伦兹力，是实验模态分析和环境振动试验中最通用的可控激励源。</li>
+<li><strong>激振锤/力锤</strong>：基于瞬态冲击，是现场快速模态测试中最便携的宽频激励方法。</li>
+</ol>
+<p>本文档既可作为教材章节草稿，也可作为实验室选型和课程讲义的基础版本。后续可继续补充实物照片、实验数据、有限元模型、驱动电路图和习题解答。</p>
+<hr />
+<h1 id="1">第 1 章 振动激励技术基础</h1>
+<h2 id="11">1.1 激励的本质：能量输入与动力学响应</h2>
+<p>振动测试中的激励，本质上是将外部能量注入结构，使结构在目标频带内产生可测量的响应。根据输入形式不同，激励可以是：</p>
+<ul>
+<li><strong>力激励</strong>：直接向结构施加力，如激振器、激振锤。</li>
+<li><strong>位移/速度/加速度边界激励</strong>：通过振动台或夹具使结构基座运动。</li>
+<li><strong>应变激励</strong>：作动器粘贴或嵌入结构内部，引入局部应变，如压电片、磁致伸缩棒。</li>
+<li><strong>声场激励</strong>：通过空气、水或固体介质传播声波激励结构，如超声换能器、声压级试验。</li>
+<li><strong>环境激励</strong>：利用风、车流、海浪、设备运行载荷等天然或工作载荷。</li>
+</ul>
+<p>对线性时不变系统，若输入为力 <code>F(t)</code>，输出为位移、速度或加速度 <code>x(t)</code>，频域中可写为：</p>
+<pre><code class="language-text">X(ω) = H(ω) F(ω)
+</code></pre>
+<p>其中 <code>H(ω)</code> 是频率响应函数 FRF。激励源的作用不是“越大越好”，而是要满足：</p>
+<ol>
+<li>目标频带内输入能量足够；</li>
+<li>输入信号可测量、可重复；</li>
+<li>不显著改变被测结构边界条件；</li>
+<li>不引入不可接受的非线性或损伤；</li>
+<li>与传感器、采集系统、控制器匹配。</li>
+</ol>
+<h2 id="12">1.2 激励源的评价指标</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>含义</th>
+<th>重要性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>频率范围</td>
+<td>激励源可有效输出的频带</td>
+<td>决定能否覆盖目标模态或工作频率</td>
+</tr>
+<tr>
+<td>输出力</td>
+<td>可施加的最大力</td>
+<td>决定能否驱动大质量、高刚度或高阻尼结构</td>
+</tr>
+<tr>
+<td>输出位移/行程</td>
+<td>激励端最大位移</td>
+<td>对低频大位移试验尤其重要</td>
+</tr>
+<tr>
+<td>输出功率</td>
+<td>单位时间内注入结构的机械能</td>
+<td>决定持续激励能力</td>
+</tr>
+<tr>
+<td>能量密度</td>
+<td>单位体积输出能量</td>
+<td>决定紧凑型作动器设计</td>
+</tr>
+<tr>
+<td>线性度</td>
+<td>输入与输出之间的线性关系</td>
+<td>决定开环控制和 FRF 精度</td>
+</tr>
+<tr>
+<td>迟滞/蠕变</td>
+<td>输入变化后输出滞后或缓慢漂移</td>
+<td>影响定位和低频控制</td>
+</tr>
+<tr>
+<td>可控波形</td>
+<td>能否输出任意波形</td>
+<td>决定是否适合环境谱复现和控制实验</td>
+</tr>
+<tr>
+<td>可重复性</td>
+<td>多次激励是否一致</td>
+<td>影响平均和模态参数识别</td>
+</tr>
+<tr>
+<td>安装影响</td>
+<td>附加质量、刚度和边界约束</td>
+<td>影响被测结构真实动力学特性</td>
+</tr>
+<tr>
+<td>成本与复杂度</td>
+<td>设备、驱动、电源、冷却、控制难度</td>
+<td>决定工程可用性</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13">1.3 力、位移、速度与功率的关系</h2>
+<p>对于谐波激励：</p>
+<pre><code class="language-text">F(t) = F0 sin(ωt)
+x(t) = X0 sin(ωt - φ)
+v(t) = ω X0 cos(ωt - φ)
+</code></pre>
+<p>机械平均功率与力和速度的同相分量有关：</p>
+<pre><code class="language-text">P_avg = 1/2 · Re{F · v*}
+</code></pre>
+<p>这说明：</p>
+<ul>
+<li>只看“最大力”并不足以评价激励能力；</li>
+<li>在共振附近，较小力也可能产生很大响应；</li>
+<li>在远离共振或结构阻抗很高时，即使力大，响应也可能很小；</li>
+<li>激励源与结构之间存在<strong>机械阻抗匹配</strong>问题。</li>
+</ul>
+<p>机械阻抗定义为：</p>
+<pre><code class="language-text">Z_m(ω) = F(ω) / v(ω)
+</code></pre>
+<p>若激励源阻抗与结构阻抗严重不匹配，能量传递效率会下降。例如，压电作动器刚度很高、位移很小，适合驱动刚性小行程系统；激振锤冲击时间短、峰值力高，但总能量有限，不适合持续驱动大阻尼结构。</p>
+<h2 id="14">1.4 宽带激励与窄带激励</h2>
+<p>激励方法从频域角度可分为：</p>
+<ul>
+<li><strong>宽带激励</strong>：随机激励、冲击激励、伪随机、多正弦等。适合快速获得多个模态。</li>
+<li><strong>窄带激励</strong>：正弦扫频、步进正弦、超声谐振激励。适合精确研究单个频率或共振点。</li>
+<li><strong>准静态/低频激励</strong>：用于刚度、低阶模态、慢速形变控制。</li>
+<li><strong>高频/超声激励</strong>：用于无损检测、清洗、焊接、疲劳等。</li>
+</ul>
+<p>教材中应强调：<strong>激励源本身的频带不等于实际可用测试频带</strong>。实际频带还受功率放大器、夹具、传感器、采样率、结构阻抗、安装方式和信噪比共同限制。</p>
+<hr />
+<h1 id="2">第 2 章 磁致伸缩材料激励</h1>
+<p><img alt="图1 磁致伸缩 λ-H 蝶形曲线与偏置工作点" src="fig/fig1.png" /></p>
+<h2 id="21">2.1 基本物理现象</h2>
+<p>磁致伸缩是指铁磁材料在外磁场作用下发生尺寸变化的现象。其微观根源是材料内部磁畴的取向变化。未加磁场时，磁畴方向分布较随机，宏观磁化强度较低；施加外磁场后，磁畴壁移动、磁畴旋转，更多磁畴沿磁场方向排列，导致晶格应变发生变化。</p>
+<p>常见相关效应包括：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>含义</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>焦耳效应 Joule Effect</td>
+<td>外磁场引起材料伸缩</td>
+<td>作动器、换能器</td>
+</tr>
+<tr>
+<td>维拉里效应 Villari Effect</td>
+<td>应力改变材料磁化状态</td>
+<td>力/应力传感器</td>
+</tr>
+<tr>
+<td>ΔE 效应</td>
+<td>弹性模量随磁场变化</td>
+<td>可调刚度结构、传感</td>
+</tr>
+<tr>
+<td>Wiedemann 效应</td>
+<td>磁场和电流引起扭转</td>
+<td>扭转作动器</td>
+</tr>
+</tbody>
+</table>
+<p>磁致伸缩应变通常用 <code>λ</code> 表示，单位常用 ppm：</p>
+<pre><code class="language-text">1 ppm = 10^-6 应变
+1000 ppm = 0.001 = 0.1%
+</code></pre>
+<p>超磁致伸缩材料 Terfenol-D 的饱和磁致伸缩可达约 1000–2000 ppm，比传统镍材料高一个数量级以上。</p>
+<h2 id="22">2.2 磁致伸缩的本构关系</h2>
+<p>在小信号线性化条件下，磁致伸缩材料可用压磁本构方程描述：</p>
+<pre><code class="language-text">S = s^H T + d H
+B = d T + μ^T H
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>S</code>：应变；</li>
+<li><code>T</code>：应力；</li>
+<li><code>H</code>：磁场强度；</li>
+<li><code>B</code>：磁感应强度；</li>
+<li><code>s^H</code>：恒磁场下的弹性柔顺系数；</li>
+<li><code>d</code>：压磁系数；</li>
+<li><code>μ^T</code>：恒应力下的磁导率。</li>
+</ul>
+<p>对于一维棒状作动器，可近似写为：</p>
+<pre><code class="language-text">ε = s^H σ + d33 H
+B = d33 σ + μ^σ H
+</code></pre>
+<p>由于实际 <code>λ-H</code> 关系强非线性，工程中常在某个偏置点附近线性化：</p>
+<pre><code class="language-text">Δλ ≈ (dλ/dH)|H=Hb · ΔH
+</code></pre>
+<p>其中 <code>Hb</code> 为偏置磁场。若不加偏置，<code>λ-H</code> 曲线近似偶函数，交变磁场会导致输出应变频率为输入频率的两倍，这在精密激励中通常是不希望的。</p>
+<h2 id="23">2.3 典型材料</h2>
+<table>
+<thead>
+<tr>
+<th>材料</th>
+<th style="text-align: right;">饱和磁致伸缩</th>
+<th>特点</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>镍 Ni</td>
+<td style="text-align: right;">约 -30 到 -50 ppm</td>
+<td>早期材料，性能有限</td>
+<td>低功率传感/换能</td>
+</tr>
+<tr>
+<td>铁钴合金 Fe-Co</td>
+<td style="text-align: right;">数十 ppm</td>
+<td>强度好</td>
+<td>特殊磁弹器件</td>
+</tr>
+<tr>
+<td>Terfenol-D</td>
+<td style="text-align: right;">1000–2000 ppm</td>
+<td>超大磁致伸缩、高能量密度，但脆且贵</td>
+<td>大功率声呐、作动器</td>
+</tr>
+<tr>
+<td>Galfenol Fe-Ga</td>
+<td style="text-align: right;">200–400 ppm</td>
+<td>韧性好、可加工、可承受拉应力</td>
+<td>传感、结构嵌入、能量采集</td>
+</tr>
+<tr>
+<td>Metglas 非晶合金</td>
+<td style="text-align: right;">高磁弹耦合</td>
+<td>高频、薄带、低损耗</td>
+<td>传感、磁弹谐振器</td>
+</tr>
+</tbody>
+</table>
+<p>Terfenol-D 名称来自 Tb、Fe、Naval Ordnance Laboratory、Dy，代表铽-镝-铁合金。它是超磁致伸缩作动器中最经典的材料。</p>
+<h2 id="24">2.4 磁致伸缩作动器结构</h2>
+<p>典型纵向磁致伸缩作动器由以下部分组成：</p>
+<ol>
+<li><strong>磁致伸缩棒</strong>：输出轴向应变；</li>
+<li><strong>驱动线圈</strong>：产生交变磁场；</li>
+<li><strong>偏置磁场源</strong>：永磁体或直流偏置线圈；</li>
+<li><strong>预压机构</strong>：弹簧、碟簧、螺母等；</li>
+<li><strong>导磁回路</strong>：提高磁场利用率，减少漏磁；</li>
+<li><strong>输出顶杆</strong>：将棒材伸缩传递给负载；</li>
+<li><strong>外壳与散热结构</strong>：保证定位、绝缘、散热和机械保护。</li>
+</ol>
+<h2 id="25">2.5 偏置磁场与预压应力</h2>
+<h3 id="251">2.5.1 为什么需要偏置磁场？</h3>
+<p>磁致伸缩曲线相对于磁场方向近似偶对称。若输入为：</p>
+<pre><code class="language-text">H(t) = H0 sin(ωt)
+</code></pre>
+<p>而 <code>λ ∝ H²</code>，则：</p>
+<pre><code class="language-text">λ(t) ∝ H0² sin²(ωt)
+     = 1/2 H0² [1 - cos(2ωt)]
+</code></pre>
+<p>输出中主要包含 <code>2ω</code> 分量，即倍频失真。若加入偏置：</p>
+<pre><code class="language-text">H(t) = Hb + H0 sin(ωt)
+</code></pre>
+<p>则：</p>
+<pre><code class="language-text">λ(t) ∝ Hb² + 2HbH0 sin(ωt) + H0² sin²(ωt)
+</code></pre>
+<p>其中 <code>2HbH0 sin(ωt)</code> 为同频线性项。偏置越合适，同频输出越强，非线性越小。</p>
+<h3 id="252">2.5.2 为什么需要预压？</h3>
+<p>Terfenol-D 等材料虽然能输出大应变，但抗拉强度和抗弯能力有限。预压的作用包括：</p>
+<ul>
+<li>使材料始终处于压应力状态，避免拉裂；</li>
+<li>改善磁畴初始取向，提高有效磁致伸缩；</li>
+<li>增强输出稳定性；</li>
+<li>提高抗冲击能力；</li>
+<li>改善与输出杆的接触状态。</li>
+</ul>
+<p>预压过小会导致输出不稳定；预压过大则会降低行程、增加损耗，并可能改变最佳偏置点。</p>
+<h2 id="26">2.6 驱动电路与控制</h2>
+<p>磁致伸缩作动器通常为<strong>电流驱动型</strong>。其线圈可等效为电阻 <code>R</code> 与电感 <code>L</code> 串联：</p>
+<pre><code class="language-text">u(t) = R i(t) + L di(t)/dt + e_back(t)
+</code></pre>
+<p>其中 <code>e_back</code> 为机电耦合引起的反电动势。高频时电感阻抗 <code>ωL</code> 增大，需要更高驱动电压。</p>
+<p>常见驱动方式：</p>
+<table>
+<thead>
+<tr>
+<th>驱动方式</th>
+<th>特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电流源线性功放</td>
+<td>输出精度高，带宽好，效率低</td>
+<td>实验室、精密控制</td>
+</tr>
+<tr>
+<td>PWM 功率放大</td>
+<td>效率高，需滤波</td>
+<td>大功率系统</td>
+</tr>
+<tr>
+<td>偏置线圈 + 交流线圈</td>
+<td>偏置可调</td>
+<td>研究型装置</td>
+</tr>
+<tr>
+<td>永磁偏置 + 交流线圈</td>
+<td>结构简单、效率高</td>
+<td>工程产品</td>
+</tr>
+</tbody>
+</table>
+<p>控制策略可包括：</p>
+<ul>
+<li>开环电流控制；</li>
+<li>应变片/位移传感闭环；</li>
+<li>磁通反馈控制；</li>
+<li>迟滞逆模型补偿；</li>
+<li>Preisach 模型或 Jiles-Atherton 模型补偿。</li>
+</ul>
+<h2 id="27">2.7 频率特性与损耗</h2>
+<p>磁致伸缩作动器的高频性能受以下因素限制：</p>
+<ol>
+<li><strong>涡流损耗</strong>：导电材料在交变磁场中产生涡流，导致发热和磁场屏蔽；</li>
+<li><strong>线圈电感</strong>：高频电流难以快速变化；</li>
+<li><strong>机械谐振</strong>：棒材和外壳形成机械共振；</li>
+<li><strong>磁滞损耗</strong>：磁畴翻转和旋转产生能量损耗；</li>
+<li><strong>热漂移</strong>：温度改变磁导率、磁致伸缩系数和电阻。</li>
+</ol>
+<p>降低涡流损耗的方法包括：</p>
+<ul>
+<li>使用叠片结构；</li>
+<li>使用细棒或粉末复合材料；</li>
+<li>采用高电阻率磁致伸缩材料；</li>
+<li>降低工作频率或优化磁路。</li>
+</ul>
+<h2 id="28">2.8 优势、劣势与适用场景</h2>
+<h3 id="_2">优势</h3>
+<ul>
+<li>输出力大，适合 kN 级驱动；</li>
+<li>能量密度高，结构紧凑；</li>
+<li>金属材料韧性优于压电陶瓷；</li>
+<li>低电压大电流驱动，避免高压绝缘问题；</li>
+<li>适合低频到中频大功率作动；</li>
+<li>可兼作传感器，形成自感知结构。</li>
+</ul>
+<h3 id="_3">劣势</h3>
+<ul>
+<li>非线性、磁滞和温漂明显；</li>
+<li>需要偏置磁场和预压结构；</li>
+<li>稀土材料成本高；</li>
+<li>涡流损耗限制高频性能；</li>
+<li>线圈发热与散热设计复杂；</li>
+<li>受外部磁场和磁路设计影响。</li>
+</ul>
+<h3 id="_4">典型应用</h3>
+<ol>
+<li>大功率低频水声换能器；</li>
+<li>主动振动控制作动器；</li>
+<li>精密阀和伺服阀；</li>
+<li>低频大力激振源；</li>
+<li>能量采集和磁弹传感；</li>
+<li>航空航天智能结构驱动。</li>
+</ol>
+<h2 id="29">2.9 教学案例：磁致伸缩主动减振器</h2>
+<p>某机械设备低阶振动频率约为 80 Hz，需要在支撑点施加反向控制力。若采用压电片，位移和力可能不足；若采用电动激振器，体积较大且不便嵌入。磁致伸缩作动器可提供较大轴向力，并可布置在支撑路径中。</p>
+<p>基本设计步骤：</p>
+<ol>
+<li>确定目标频率和所需控制力；</li>
+<li>根据力需求选择磁致伸缩棒截面积；</li>
+<li>根据位移需求确定棒长；</li>
+<li>设计预压结构；</li>
+<li>设计永磁偏置或直流偏置线圈；</li>
+<li>设计导磁回路，避免磁饱和；</li>
+<li>选择电流驱动器；</li>
+<li>加入加速度传感器或力传感器闭环控制。</li>
+</ol>
+<hr />
+<h1 id="3">第 3 章 压电作动激励</h1>
+<p><img alt="图2 压电作动器位移-电压迟滞环" src="fig/fig2.png" /></p>
+<h2 id="31">3.1 压电效应概述</h2>
+<p>压电材料在机械应力作用下产生电荷，称为<strong>正压电效应</strong>；在电场作用下产生机械变形，称为<strong>逆压电效应</strong>。压电作动器利用的是逆压电效应。</p>
+<p>压电效应要求晶体结构不具有反演中心。工程中最常用的压电材料是锆钛酸铅陶瓷 PZT。PZT 经过极化处理后，内部电畴有序排列，从而具有明显压电性能。</p>
+<h2 id="32">3.2 压电本构方程</h2>
+<p>常用的应变-电荷型本构方程为：</p>
+<pre><code class="language-text">S = s^E T + d E
+D = d T + ε^T E
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>S</code>：应变向量；</li>
+<li><code>T</code>：应力向量；</li>
+<li><code>E</code>：电场向量；</li>
+<li><code>D</code>：电位移向量；</li>
+<li><code>s^E</code>：恒电场下弹性柔顺矩阵；</li>
+<li><code>d</code>：压电应变常数矩阵；</li>
+<li><code>ε^T</code>：恒应力下介电常数矩阵。</li>
+</ul>
+<p>对极化方向定义为 3 方向，常用参数包括：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>常见用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>d33</td>
+<td>电场与应变同向</td>
+<td>叠堆作动器、厚度伸缩</td>
+</tr>
+<tr>
+<td>d31</td>
+<td>电场沿厚度、应变沿长度</td>
+<td>贴片、双晶片、梁弯曲</td>
+</tr>
+<tr>
+<td>d15</td>
+<td>剪切压电常数</td>
+<td>剪切作动器、超声换能</td>
+</tr>
+<tr>
+<td>k33/k31</td>
+<td>机电耦合系数</td>
+<td>衡量能量转换能力</td>
+</tr>
+<tr>
+<td>εr</td>
+<td>相对介电常数</td>
+<td>决定电容与驱动电流</td>
+</tr>
+<tr>
+<td>Qm</td>
+<td>机械品质因数</td>
+<td>决定谐振损耗和带宽</td>
+</tr>
+</tbody>
+</table>
+<h2 id="33">3.3 工作模式</h2>
+<h3 id="331-d33">3.3.1 d33 纵向模式</h3>
+<p>电场方向、极化方向和机械变形方向一致。典型结构为压电叠堆作动器。</p>
+<p>优点：</p>
+<ul>
+<li>输出力大；</li>
+<li>刚度高；</li>
+<li>响应快；</li>
+<li>位移可通过多层叠加增加。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>行程仍然有限；</li>
+<li>需要预压，避免拉应力；</li>
+<li>容性负载明显。</li>
+</ul>
+<h3 id="332-d31">3.3.2 d31 横向模式</h3>
+<p>电场沿厚度方向，伸缩沿片长方向。常用于粘贴式压电片和双晶片结构。</p>
+<p>优点：</p>
+<ul>
+<li>可直接粘贴在梁、板、壳表面；</li>
+<li>易实现弯曲控制；</li>
+<li>成本较低。</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>输出力相对较小；</li>
+<li>与基体粘接层强相关；</li>
+<li>容易受温度、胶层老化和边界条件影响。</li>
+</ul>
+<h3 id="333-bimorph">3.3.3 弯曲双晶片 Bimorph</h3>
+<p>两片压电片粘贴在弹性基片两侧，一片伸长、一片缩短，引起整体弯曲。它适合获得较大端部位移，但输出力和刚度低。</p>
+<h3 id="334">3.3.4 惯性压电作动</h3>
+<p>压电叠堆驱动一个小质量块，通过惯性力作用于结构。其输出力近似：</p>
+<pre><code class="language-text">F = m a = -m ω² x
+</code></pre>
+<p>这种方式可用于小型振动控制和结构模态激励，但低频力输出较弱。</p>
+<h2 id="34">3.4 压电叠堆作动器</h2>
+<p>单片压电陶瓷在厚度方向的位移为：</p>
+<pre><code class="language-text">Δl = d33 · V
+</code></pre>
+<p>对于 <code>N</code> 层叠堆，若每层电压相同，则总位移近似为：</p>
+<pre><code class="language-text">ΔL ≈ N d33 V
+</code></pre>
+<p>叠堆的特点是“机械串联、电学并联”：</p>
+<ul>
+<li>位移按层数叠加；</li>
+<li>驱动电压保持较低；</li>
+<li>电容增大，需要驱动器提供更大电流。</li>
+</ul>
+<p>压电叠堆的堵转力可近似表示为：</p>
+<pre><code class="language-text">F_blocked ≈ k_pzt · ΔL_free
+</code></pre>
+<p>其中 <code>k_pzt</code> 为叠堆刚度，<code>ΔL_free</code> 为自由位移。</p>
+<h2 id="35">3.5 迟滞、蠕变与非线性</h2>
+<p>压电作动器开环输入-输出关系并非理想直线，主要误差包括：</p>
+<ol>
+<li><strong>迟滞</strong>：升压和降压路径不同；</li>
+<li><strong>蠕变</strong>：电压保持不变后，位移仍缓慢变化；</li>
+<li><strong>温漂</strong>：温度影响介电常数和压电常数；</li>
+<li><strong>老化</strong>：极化状态随时间变化；</li>
+<li><strong>动态非线性</strong>：高速驱动时出现相位滞后和谐振。</li>
+</ol>
+<p>压电迟滞可达满量程 10%–15%，精密定位时必须补偿。常见方法包括：</p>
+<ul>
+<li>电容传感器闭环；</li>
+<li>应变片闭环；</li>
+<li>电荷驱动；</li>
+<li>Preisach 迟滞模型；</li>
+<li>Prandtl-Ishlinskii 模型；</li>
+<li>前馈 + 反馈复合控制。</li>
+</ul>
+<h2 id="36">3.6 驱动电源</h2>
+<p>压电作动器为容性负载，其电流近似为：</p>
+<pre><code class="language-text">i(t) = C · du(t)/dt
+</code></pre>
+<p>若电压为正弦：</p>
+<pre><code class="language-text">u(t) = U0 sin(ωt)
+i_peak = ω C U0
+</code></pre>
+<p>因此，高频、大电容、大电压驱动时，需要很大的无功电流。驱动器选型不能只看电压，还要看最大电流、带宽和稳定性。</p>
+<p>常见驱动器：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>特点</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高压线性放大器</td>
+<td>低噪声、波形好、效率低</td>
+<td>实验室精密驱动</td>
+</tr>
+<tr>
+<td>开关型高压放大器</td>
+<td>效率高、纹波需处理</td>
+<td>大功率动态驱动</td>
+</tr>
+<tr>
+<td>电荷放大器</td>
+<td>可减小迟滞</td>
+<td>精密控制</td>
+</tr>
+<tr>
+<td>低压多层驱动器</td>
+<td>100–200 V 常见</td>
+<td>叠堆作动器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="37">3.7 安装与可靠性</h2>
+<p>压电陶瓷抗压强、抗拉弱，安装时要注意：</p>
+<ul>
+<li>对叠堆施加预压；</li>
+<li>避免横向剪切和弯矩；</li>
+<li>避免冲击载荷；</li>
+<li>保证电绝缘；</li>
+<li>避免超过最大电压和反向电场；</li>
+<li>避免超过居里温度；</li>
+<li>粘贴式压电片需保证胶层薄、均匀、强度足够。</li>
+</ul>
+<h2 id="38">3.8 优势、劣势与适用场景</h2>
+<h3 id="_5">优势</h3>
+<ul>
+<li>响应速度极快；</li>
+<li>带宽高，可达 kHz 至 MHz；</li>
+<li>位移分辨率极高；</li>
+<li>小型轻量，易集成；</li>
+<li>静态保持功耗低；</li>
+<li>无磁场干扰；</li>
+<li>可兼作传感器。</li>
+</ul>
+<h3 id="_6">劣势</h3>
+<ul>
+<li>行程小；</li>
+<li>迟滞与蠕变明显；</li>
+<li>陶瓷脆、怕拉、怕冲击；</li>
+<li>驱动电压较高；</li>
+<li>高频驱动电流大；</li>
+<li>温度和老化影响性能。</li>
+</ul>
+<h3 id="_7">典型应用</h3>
+<ol>
+<li>纳米定位平台；</li>
+<li>扫描探针显微镜；</li>
+<li>精密光学调节；</li>
+<li>喷墨打印头；</li>
+<li>主动振动控制；</li>
+<li>智能梁板结构；</li>
+<li>超声换能器；</li>
+<li>微流控阀门。</li>
+</ol>
+<h2 id="39">3.9 教学案例：压电片主动控制悬臂梁振动</h2>
+<p>在悬臂梁根部表面粘贴压电片。当压电片沿梁长方向伸缩时，会对梁施加等效弯矩，从而控制弯曲振动。</p>
+<p>基本建模思路：</p>
+<ol>
+<li>梁的弯曲振动满足 Euler-Bernoulli 梁方程；</li>
+<li>压电片产生的应变与电压成比例；</li>
+<li>胶层把压电应变传递给梁；</li>
+<li>压电片作用可等效为局部弯矩或分布弯矩；</li>
+<li>通过加速度传感器反馈实现模态阻尼控制。</li>
+</ol>
+<p>适合教学演示：</p>
+<ul>
+<li>压电作动与传感双重功能；</li>
+<li>迟滞对开环控制的影响；</li>
+<li>模态控制与传感器/作动器位置优化。</li>
+</ul>
+<hr />
+<h1 id="4">第 4 章 超声换能激励</h1>
+<p><img alt="图5 超声换能器谐振放大特性" src="fig/fig5.png" /></p>
+<h2 id="41">4.1 超声换能的定位</h2>
+<p>超声换能器并不是完全独立于压电或磁致伸缩的物理机理。它通常是以压电陶瓷、压电单晶或磁致伸缩材料为换能核心，在超声频段工作，并通过机械谐振和声学匹配实现高效能量传输的系统。</p>
+<p>超声频率通常定义为：</p>
+<pre><code class="language-text">f &gt; 20 kHz
+</code></pre>
+<p>常见超声应用频段：</p>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th style="text-align: right;">典型频率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>超声清洗</td>
+<td style="text-align: right;">20–80 kHz</td>
+</tr>
+<tr>
+<td>超声焊接</td>
+<td style="text-align: right;">15–40 kHz</td>
+</tr>
+<tr>
+<td>超声加工</td>
+<td style="text-align: right;">20–40 kHz</td>
+</tr>
+<tr>
+<td>医学成像</td>
+<td style="text-align: right;">1–15 MHz</td>
+</tr>
+<tr>
+<td>工业探伤</td>
+<td style="text-align: right;">0.5–10 MHz</td>
+</tr>
+<tr>
+<td>高频疲劳</td>
+<td style="text-align: right;">20 kHz 左右</td>
+</tr>
+<tr>
+<td>水声换能</td>
+<td style="text-align: right;">几百 Hz 至数十 kHz</td>
+</tr>
+</tbody>
+</table>
+<h2 id="42">4.2 朗之万夹心式换能器</h2>
+<p>大功率超声系统常采用朗之万夹心式结构：</p>
+<pre><code class="language-text">后盖板 — 压电陶瓷片组 — 前盖板 — 变幅杆 — 工具头/负载
+</code></pre>
+<p>整个结构通过预紧螺栓压紧，使压电陶瓷始终处于压应力状态，避免拉裂。</p>
+<p>换能器设计为半波长或整数倍半波长谐振：</p>
+<pre><code class="language-text">L ≈ n · λ/2
+λ = c/f
+</code></pre>
+<p>其中 <code>c</code> 是材料中的纵波声速，<code>f</code> 是谐振频率。</p>
+<h2 id="43-q">4.3 谐振放大与品质因数 Q</h2>
+<p>超声换能器在谐振频率附近输出最大。品质因数 <code>Q</code> 表征谐振尖锐程度：</p>
+<pre><code class="language-text">Q = f0 / Δf
+</code></pre>
+<p>其中 <code>f0</code> 为谐振频率，<code>Δf</code> 为半功率带宽。</p>
+<p>高 Q 的意义：</p>
+<ul>
+<li>谐振放大倍数高；</li>
+<li>能量转换效率高；</li>
+<li>发热相对可控；</li>
+<li>但带宽窄，对频率漂移敏感。</li>
+</ul>
+<p>低 Q 的意义：</p>
+<ul>
+<li>带宽较宽；</li>
+<li>对负载变化不太敏感；</li>
+<li>但峰值效率低。</li>
+</ul>
+<p>这就是超声换能“窄带”的双重性：窄带使能量高度集中，是优点；但也限制了频率可调性，是缺点。</p>
+<h2 id="44">4.4 变幅杆与声阻抗匹配</h2>
+<p>变幅杆用于放大位移或振速，同时实现声阻抗变换。常见形状：</p>
+<table>
+<thead>
+<tr>
+<th>变幅杆类型</th>
+<th>特点</th>
+<th>应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阶梯型</td>
+<td>放大比高，应力集中明显</td>
+<td>焊接、加工</td>
+</tr>
+<tr>
+<td>指数型</td>
+<td>应力分布较好</td>
+<td>大功率连续工作</td>
+</tr>
+<tr>
+<td>圆锥型</td>
+<td>加工简单</td>
+<td>通用超声工具</td>
+</tr>
+<tr>
+<td>悬链线型</td>
+<td>综合性能好</td>
+<td>高可靠系统</td>
+</tr>
+</tbody>
+</table>
+<p>理想阶梯变幅杆的位移放大近似与截面积比有关：</p>
+<pre><code class="language-text">M ≈ S_in / S_out
+</code></pre>
+<p>但实际设计还必须考虑：</p>
+<ul>
+<li>节点位置；</li>
+<li>应力峰值；</li>
+<li>疲劳寿命；</li>
+<li>工具头质量；</li>
+<li>负载变化；</li>
+<li>材料声速与损耗。</li>
+</ul>
+<h2 id="45">4.5 电学等效模型</h2>
+<p>压电超声换能器常用 Butterworth-Van Dyke 等效电路表示：</p>
+<pre><code class="language-text">        C0
+        |
+输入 ---+--- [Rm, Lm, Cm 串联支路] --- 输出
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>C0</code>：静态电容；</li>
+<li><code>Rm</code>：机械损耗等效电阻；</li>
+<li><code>Lm</code>：等效质量；</li>
+<li><code>Cm</code>：等效柔顺；</li>
+<li>串联谐振点：阻抗最低，电流最大；</li>
+<li>并联谐振点：阻抗最高。</li>
+</ul>
+<p>驱动电源通常需要：</p>
+<ol>
+<li>阻抗匹配；</li>
+<li>自动频率跟踪；</li>
+<li>恒功率或恒振幅控制；</li>
+<li>过流、过压、过温保护。</li>
+</ol>
+<h2 id="46-pll">4.6 自动跟频 PLL</h2>
+<p>超声换能器谐振频率会随温度、负载、夹紧状态和工具磨损变化。若驱动频率偏离谐振点，会出现：</p>
+<ul>
+<li>输出振幅下降；</li>
+<li>电流增大或相位异常；</li>
+<li>发热增加；</li>
+<li>焊接/清洗效率下降。</li>
+</ul>
+<p>自动跟频系统通常检测电压与电流相位，调节驱动频率，使系统保持在目标谐振点附近。</p>
+<h2 id="47">4.7 超声换能与普通压电作动的区别</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>普通压电作动</th>
+<th>超声换能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作方式</td>
+<td>可准静态或宽频动态</td>
+<td>主要在谐振频率工作</td>
+</tr>
+<tr>
+<td>目标</td>
+<td>精密位移/力控制</td>
+<td>高效声/振动能量输出</td>
+</tr>
+<tr>
+<td>带宽</td>
+<td>可较宽</td>
+<td>通常窄带</td>
+</tr>
+<tr>
+<td>结构</td>
+<td>叠堆、片、双晶片等</td>
+<td>夹心换能器、变幅杆、匹配层</td>
+</tr>
+<tr>
+<td>控制重点</td>
+<td>迟滞、蠕变、定位误差</td>
+<td>跟频、阻抗匹配、发热</td>
+</tr>
+<tr>
+<td>应用</td>
+<td>纳米定位、主动控制</td>
+<td>清洗、焊接、探伤、成像</td>
+</tr>
+</tbody>
+</table>
+<h2 id="48">4.8 优势、劣势与适用场景</h2>
+<h3 id="_8">优势</h3>
+<ul>
+<li>高频能量密度高；</li>
+<li>谐振效率高；</li>
+<li>可实现大振速和大加速度；</li>
+<li>可通过介质传播，实现声场激励；</li>
+<li>适合焊接、清洗、探伤和医学成像。</li>
+</ul>
+<h3 id="_9">劣势</h3>
+<ul>
+<li>窄带；</li>
+<li>对负载变化敏感；</li>
+<li>需要阻抗匹配与自动跟频；</li>
+<li>大功率下工具疲劳和发热明显；</li>
+<li>不适合宽频随机激励；</li>
+<li>对耦合层和接触压力敏感。</li>
+</ul>
+<h2 id="49">4.9 教学案例：超声焊接系统</h2>
+<p>超声焊接中，电源产生高频电信号，换能器将其转化为机械振动，变幅杆放大振幅，工具头把振动传入焊接界面。界面处因摩擦、塑性变形和局部发热形成焊接。</p>
+<p>关键参数：</p>
+<ul>
+<li>频率；</li>
+<li>振幅；</li>
+<li>焊接压力；</li>
+<li>焊接时间；</li>
+<li>触发力；</li>
+<li>保压时间；</li>
+<li>工具头材料与形状。</li>
+</ul>
+<p>教学重点：超声焊接并不是简单“振动越大越好”，而是要在频率、振幅、压力和材料热机械特性之间匹配。</p>
+<hr />
+<h1 id="5-shaker">第 5 章 电动激振器 Shaker</h1>
+<p><img alt="图4 电动激振器输出力频率特性" src="fig/fig4.png" /></p>
+<h2 id="51">5.1 工作原理</h2>
+<p>电动激振器基于洛伦兹力。置于磁场中的导线通电后受到力：</p>
+<pre><code class="language-text">F = B L i
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>B</code>：气隙磁感应强度；</li>
+<li><code>L</code>：导线有效长度；</li>
+<li><code>i</code>：线圈电流。</li>
+</ul>
+<p>电动激振器基本结构包括：</p>
+<ol>
+<li>磁路系统：永磁体或励磁线圈产生稳定磁场；</li>
+<li>动圈：通入驱动电流，产生轴向力；</li>
+<li>动台/电枢：连接负载或夹具；</li>
+<li>悬挂系统：支撑动圈并提供恢复力；</li>
+<li>功率放大器：提供所需电流和电压；</li>
+<li>冷却系统：风冷或水冷；</li>
+<li>振动控制器：实现闭环控制。</li>
+</ol>
+<h2 id="52">5.2 电动激振器与扬声器的关系</h2>
+<p>电动激振器的基本机理与动圈扬声器类似，区别在于：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>扬声器</th>
+<th>电动激振器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标</td>
+<td>推动空气产生声压</td>
+<td>推动结构产生机械振动</td>
+</tr>
+<tr>
+<td>负载</td>
+<td>空气声阻抗</td>
+<td>试件、夹具、顶杆</td>
+</tr>
+<tr>
+<td>关注指标</td>
+<td>声压、频响、失真</td>
+<td>力、位移、加速度、控制精度</td>
+</tr>
+<tr>
+<td>安装</td>
+<td>开放声场</td>
+<td>刚性基础和夹具</td>
+</tr>
+<tr>
+<td>功率</td>
+<td>通常较小</td>
+<td>可从数 W 到数十 kW</td>
+</tr>
+</tbody>
+</table>
+<h2 id="53">5.3 输出限制：力、位移、速度、加速度</h2>
+<p>激振器并非在所有频率都能输出额定力。其工作包络通常由四个限制组成：</p>
+<ol>
+<li><strong>低频位移限制</strong>：低频下为达到一定加速度，需要大位移；</li>
+<li><strong>中频力限制</strong>：在有效频带内由额定力决定；</li>
+<li><strong>高频速度限制</strong>：动圈速度和反电动势限制；</li>
+<li><strong>高频加速度/功率限制</strong>：动圈质量、功放和热限制。</li>
+</ol>
+<p>对于正弦运动：</p>
+<pre><code class="language-text">x(t) = X sin(ωt)
+v_max = ω X
+a_max = ω² X
+</code></pre>
+<p>因此，同样的位移在高频下对应很大加速度；同样的加速度在低频下需要很大位移。</p>
+<h2 id="54">5.4 激振器安装方式</h2>
+<h3 id="541">5.4.1 直接安装在振动台上</h3>
+<p>被测件固定在动台上，适合环境振动试验。优点是能施加基座加速度，缺点是夹具和试件共同运动，夹具模态会影响试验。</p>
+<h3 id="542-stinger">5.4.2 顶杆 Stinger 连接</h3>
+<p>实验模态分析中常用顶杆连接激振器和结构。顶杆应满足：</p>
+<ul>
+<li>轴向刚度较高；</li>
+<li>横向柔度较大；</li>
+<li>只传递轴向力，减少弯矩；</li>
+<li>质量小；</li>
+<li>避免顶杆自身共振落入测试频带。</li>
+</ul>
+<h3 id="543">5.4.3 悬挂式或软支撑结构</h3>
+<p>对于自由-自由边界模态测试，结构常用软绳或弹性支撑悬挂，使支撑频率远低于测试频带。</p>
+<h2 id="55">5.5 激励信号类型</h2>
+<p>电动激振器最大的优势之一是可输出多种信号：</p>
+<table>
+<thead>
+<tr>
+<th>信号</th>
+<th>特点</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正弦扫频</td>
+<td>能量集中、信噪比高</td>
+<td>共振搜索、环境试验</td>
+</tr>
+<tr>
+<td>步进正弦</td>
+<td>每频点稳态测量</td>
+<td>阻尼和非线性研究</td>
+</tr>
+<tr>
+<td>随机</td>
+<td>同时覆盖宽频</td>
+<td>环境随机振动、FRF</td>
+</tr>
+<tr>
+<td>猝发随机</td>
+<td>减少泄漏</td>
+<td>模态测试</td>
+</tr>
+<tr>
+<td>伪随机</td>
+<td>周期可重复</td>
+<td>高质量 FRF</td>
+</tr>
+<tr>
+<td>多正弦</td>
+<td>多频点可控</td>
+<td>非线性识别</td>
+</tr>
+<tr>
+<td>冲击/半正弦</td>
+<td>模拟冲击载荷</td>
+<td>冲击试验</td>
+</tr>
+</tbody>
+</table>
+<h2 id="56">5.6 闭环振动控制</h2>
+<p>环境振动试验通常不是简单给功放一个电压，而是闭环控制加速度谱。基本流程：</p>
+<ol>
+<li>控制器生成目标驱动信号；</li>
+<li>功放驱动激振器；</li>
+<li>控制加速度计测量台面或控制点响应；</li>
+<li>控制器比较目标谱与实测谱；</li>
+<li>迭代修正驱动信号。</li>
+</ol>
+<p>常见控制目标：</p>
+<ul>
+<li>正弦扫频加速度幅值；</li>
+<li>随机振动功率谱密度 PSD；</li>
+<li>冲击响应谱 SRS；</li>
+<li>多点平均控制；</li>
+<li>限制点 notching 控制。</li>
+</ul>
+<h2 id="57">5.7 与液压激振器比较</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>电动激振器</th>
+<th>液压激振器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>频率范围</td>
+<td>中高频较好</td>
+<td>低频大力较好</td>
+</tr>
+<tr>
+<td>位移</td>
+<td>中等</td>
+<td>大</td>
+</tr>
+<tr>
+<td>力值</td>
+<td>中到大</td>
+<td>很大</td>
+</tr>
+<tr>
+<td>波形质量</td>
+<td>好</td>
+<td>受伺服阀限制</td>
+</tr>
+<tr>
+<td>维护</td>
+<td>较简单</td>
+<td>液压系统复杂</td>
+</tr>
+<tr>
+<td>噪声/污染</td>
+<td>较低</td>
+<td>有油液、噪声</td>
+</tr>
+<tr>
+<td>典型应用</td>
+<td>模态、环境振动</td>
+<td>大型结构、地震、车辆道路模拟</td>
+</tr>
+</tbody>
+</table>
+<h2 id="58">5.8 优势、劣势与适用场景</h2>
+<h3 id="_10">优势</h3>
+<ul>
+<li>波形可控性最好；</li>
+<li>频带宽且可闭环控制；</li>
+<li>输出力范围广；</li>
+<li>可用于 MIMO 多输入多输出试验；</li>
+<li>标准化程度高；</li>
+<li>适合定量试验和标准符合性测试。</li>
+</ul>
+<h3 id="_11">劣势</h3>
+<ul>
+<li>设备大、成本高；</li>
+<li>需功放、控制器、冷却和基础；</li>
+<li>安装夹具会影响结构；</li>
+<li>高频受动圈质量和局部模态限制；</li>
+<li>低频受行程限制；</li>
+<li>大型系统能耗高。</li>
+</ul>
+<h2 id="59">5.9 教学案例：自由梁实验模态分析</h2>
+<p>实验步骤：</p>
+<ol>
+<li>用软绳悬挂梁，近似自由-自由边界；</li>
+<li>用激振器通过顶杆在某一点施加力；</li>
+<li>顶杆与梁之间串入力传感器；</li>
+<li>梁上布置加速度传感器；</li>
+<li>用随机或猝发随机激励；</li>
+<li>计算 FRF；</li>
+<li>识别固有频率、阻尼比和模态振型。</li>
+</ol>
+<p>教学重点：</p>
+<ul>
+<li>顶杆如何减少横向约束；</li>
+<li>力传感器为何必须靠近输入点；</li>
+<li>激励点不能选在目标模态节点；</li>
+<li>夹具和传感器附加质量会影响结果。</li>
+</ul>
+<hr />
+<h1 id="6">第 6 章 激振锤 / 力锤</h1>
+<p><img alt="图3 锤头硬度决定激励带宽" src="fig/fig3.png" /></p>
+<h2 id="61">6.1 工作原理</h2>
+<p>激振锤通过短时冲击给结构施加近似脉冲力。理想单位脉冲的频谱在所有频率上幅值相同，因此一次冲击可同时激励多个模态。</p>
+<p>实际冲击不是数学上的无限短脉冲，而是有限持续时间的半正弦或类似波形。接触时间越短，频谱越宽；接触时间越长，高频成分越少。</p>
+<h2 id="62">6.2 力锤结构</h2>
+<p>典型力锤包括：</p>
+<ol>
+<li>锤柄；</li>
+<li>锤体；</li>
+<li>内置力传感器；</li>
+<li>可更换锤头；</li>
+<li>信号调理器；</li>
+<li>电缆或无线采集模块。</li>
+</ol>
+<p>锤头材质常见为：</p>
+<table>
+<thead>
+<tr>
+<th>锤头</th>
+<th style="text-align: right;">接触时间</th>
+<th>有效频带</th>
+<th>适用对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>钢头</td>
+<td style="text-align: right;">最短</td>
+<td>高频</td>
+<td>小型、刚性结构</td>
+</tr>
+<tr>
+<td>硬塑料/尼龙</td>
+<td style="text-align: right;">中等</td>
+<td>中高频</td>
+<td>通用模态测试</td>
+</tr>
+<tr>
+<td>橡胶</td>
+<td style="text-align: right;">较长</td>
+<td>低频</td>
+<td>大型、柔性结构</td>
+</tr>
+<tr>
+<td>软橡胶</td>
+<td style="text-align: right;">最长</td>
+<td>低频</td>
+<td>土木结构、大型机械</td>
+</tr>
+</tbody>
+</table>
+<h2 id="63">6.3 脉冲带宽估算</h2>
+<p>若冲击持续时间为 <code>τ</code>，有效频率上限可粗略理解为：</p>
+<pre><code class="language-text">f_c ∝ 1/τ
+</code></pre>
+<p>这不是严格截止频率，而是说明接触时间越短，高频能量越丰富。</p>
+<p>在实验中应观察力谱：</p>
+<ul>
+<li>若目标频带内力谱太低，则 FRF 信噪比差；</li>
+<li>若力谱出现深谷，可能导致某些频率估计不可靠；</li>
+<li>若出现双击，力谱会有明显梳状干涉。</li>
+</ul>
+<h2 id="64-frf">6.4 FRF 测量</h2>
+<p>锤击法常用于计算频率响应函数：</p>
+<pre><code class="language-text">H1(ω) = GXF(ω) / GFF(ω)
+H2(ω) = GXX(ω) / GFX(ω)
+</code></pre>
+<p>其中：</p>
+<ul>
+<li><code>GFF</code>：输入力自谱；</li>
+<li><code>GXX</code>：响应自谱；</li>
+<li><code>GXF</code>：响应-力互谱；</li>
+<li><code>GFX</code>：力-响应互谱。</li>
+</ul>
+<p>相干函数用于判断测量质量：</p>
+<pre><code class="language-text">γ²(ω) = |GXF(ω)|² / [GFF(ω) GXX(ω)]
+</code></pre>
+<p>相干度接近 1 表示输入输出线性相关性好；若低于 1，可能原因包括噪声、非线性、双击、输入能量不足、传感器问题或结构时变。</p>
+<h2 id="65">6.5 窗函数与双击问题</h2>
+<p>锤击测试常使用：</p>
+<ul>
+<li><strong>力窗 Force Window</strong>：保留冲击段，抑制冲击后的噪声；</li>
+<li><strong>指数窗 Exponential Window</strong>：用于响应衰减不完全时减少泄漏。</li>
+</ul>
+<p>双击 double hit 是锤击法常见错误：锤头在一次敲击后反弹又接触结构，导致输入不再是单一脉冲。双击会使力谱出现周期性波纹，严重污染 FRF。</p>
+<p>避免双击的方法：</p>
+<ol>
+<li>改变敲击姿势；</li>
+<li>使用合适锤头；</li>
+<li>增加结构局部阻尼或改变支撑；</li>
+<li>使用自动冲击锤；</li>
+<li>观察实时力信号并剔除异常敲击。</li>
+</ol>
+<h2 id="66">6.6 优势、劣势与适用场景</h2>
+<h3 id="_12">优势</h3>
+<ul>
+<li>设备简单、便携；</li>
+<li>成本低；</li>
+<li>一次敲击可覆盖宽频；</li>
+<li>不需要固定激振器；</li>
+<li>对自由边界结构影响小；</li>
+<li>适合现场快速诊断。</li>
+</ul>
+<h3 id="_13">劣势</h3>
+<ul>
+<li>输入能量有限；</li>
+<li>重复性依赖操作者；</li>
+<li>难以实现精确波形和长时间激励；</li>
+<li>大型或高阻尼结构信噪比差；</li>
+<li>容易双击；</li>
+<li>峰值力可能导致局部非线性或损伤。</li>
+</ul>
+<h2 id="67">6.7 教学案例：机床部件锤击模态测试</h2>
+<p>对机床立柱或主轴箱进行现场模态测试时，激振器安装困难，且设备不能拆卸。此时力锤是最实用的选择。</p>
+<p>基本流程：</p>
+<ol>
+<li>在结构上布置加速度传感器；</li>
+<li>选择合适锤头，使力谱覆盖目标频带；</li>
+<li>在多个点依次敲击；</li>
+<li>每个点平均 3–5 次有效敲击；</li>
+<li>检查相干函数；</li>
+<li>识别固有频率和模态振型；</li>
+<li>根据模态结果优化结构刚度或阻尼。</li>
+</ol>
+<hr />
+<h1 id="7">第 7 章 五类激励技术横向比较</h1>
+<p><img alt="图6 四类可控激励综合能力雷达图" src="fig/fig6.png" /></p>
+<h2 id="71">7.1 工作原理对比</h2>
+<table>
+<thead>
+<tr>
+<th>激励方式</th>
+<th>能量转换链路</th>
+<th>核心物理规律</th>
+<th>输出形式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁致伸缩</td>
+<td>电能 → 磁场 → 磁畴转动 → 应变</td>
+<td>焦耳效应、压磁耦合</td>
+<td>位移/力</td>
+</tr>
+<tr>
+<td>压电作动</td>
+<td>电能 → 电场 → 晶格变形</td>
+<td>逆压电效应</td>
+<td>位移/力</td>
+</tr>
+<tr>
+<td>超声换能</td>
+<td>电能 → 压电/磁致伸缩 → 谐振 → 声/机械振动</td>
+<td>逆压电 + 机械谐振</td>
+<td>高频振动/声场</td>
+</tr>
+<tr>
+<td>Shaker</td>
+<td>电能 → 电流 → 洛伦兹力 → 动台运动</td>
+<td>F = B L i</td>
+<td>可控力/加速度</td>
+</tr>
+<tr>
+<td>激振锤</td>
+<td>人/机械动能 → 冲击力 → 结构响应</td>
+<td>冲量与脉冲频谱</td>
+<td>瞬态力</td>
+</tr>
+</tbody>
+</table>
+<h2 id="72">7.2 频率能力对比</h2>
+<table>
+<thead>
+<tr>
+<th>激励方式</th>
+<th>典型频率范围</th>
+<th>频带特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁致伸缩</td>
+<td>准静态至数 kHz</td>
+<td>低中频大力，受涡流与线圈限制</td>
+</tr>
+<tr>
+<td>压电作动</td>
+<td>准静态至数十 kHz，甚至 MHz</td>
+<td>高频响应好，但行程小</td>
+</tr>
+<tr>
+<td>超声换能</td>
+<td>20 kHz 至 MHz</td>
+<td>谐振窄带，效率高</td>
+</tr>
+<tr>
+<td>Shaker</td>
+<td>DC/几 Hz 至数 kHz</td>
+<td>宽频可控，低频受行程限制，高频受动圈限制</td>
+</tr>
+<tr>
+<td>激振锤</td>
+<td>取决于锤头和结构</td>
+<td>宽频但能量不可控</td>
+</tr>
+</tbody>
+</table>
+<h2 id="73">7.3 力—位移—带宽综合对比</h2>
+<table>
+<thead>
+<tr>
+<th>激励方式</th>
+<th>输出力</th>
+<th>输出位移</th>
+<th>带宽</th>
+<th>典型强项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁致伸缩</td>
+<td>大</td>
+<td>中等</td>
+<td>中</td>
+<td>大力紧凑作动</td>
+</tr>
+<tr>
+<td>压电叠堆</td>
+<td>大</td>
+<td>小</td>
+<td>高</td>
+<td>精密高频作动</td>
+</tr>
+<tr>
+<td>压电双晶片</td>
+<td>小</td>
+<td>大</td>
+<td>中</td>
+<td>轻载弯曲驱动</td>
+</tr>
+<tr>
+<td>超声换能</td>
+<td>中到大</td>
+<td>谐振放大</td>
+<td>窄</td>
+<td>高频能量集中</td>
+</tr>
+<tr>
+<td>Shaker</td>
+<td>范围广</td>
+<td>大</td>
+<td>宽</td>
+<td>通用测试与环境试验</td>
+</tr>
+<tr>
+<td>激振锤</td>
+<td>峰值高</td>
+<td>不适用</td>
+<td>宽</td>
+<td>快速模态普查</td>
+</tr>
+</tbody>
+</table>
+<h2 id="74">7.4 可控性与测试精度对比</h2>
+<table>
+<thead>
+<tr>
+<th>激励方式</th>
+<th>波形可控性</th>
+<th>重复性</th>
+<th>FRF 测试适用性</th>
+<th>主要误差来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁致伸缩</td>
+<td>中</td>
+<td>中</td>
+<td>可用于专用激励</td>
+<td>磁滞、温漂、偏置不当</td>
+</tr>
+<tr>
+<td>压电作动</td>
+<td>高</td>
+<td>高</td>
+<td>高频小结构较好</td>
+<td>迟滞、蠕变、安装耦合</td>
+</tr>
+<tr>
+<td>超声换能</td>
+<td>低到中</td>
+<td>高</td>
+<td>不适合宽带 FRF</td>
+<td>频率漂移、耦合层变化</td>
+</tr>
+<tr>
+<td>Shaker</td>
+<td>最高</td>
+<td>高</td>
+<td>最标准</td>
+<td>夹具、顶杆、附加质量</td>
+</tr>
+<tr>
+<td>激振锤</td>
+<td>低</td>
+<td>中到低</td>
+<td>现场快速测试优秀</td>
+<td>双击、手法、输入能量不足</td>
+</tr>
+</tbody>
+</table>
+<h2 id="75">7.5 工程选型建议</h2>
+<h3 id="751">7.5.1 如果目标是实验模态分析</h3>
+<ul>
+<li>快速现场测试：优先激振锤；</li>
+<li>高质量 FRF：优先 Shaker；</li>
+<li>小型高频结构：可考虑压电片或压电惯性激励器；</li>
+<li>大型低频结构：液压激振器或环境激励；</li>
+<li>水下或声场耦合：可考虑磁致伸缩/压电水声换能器。</li>
+</ul>
+<h3 id="752">7.5.2 如果目标是主动振动控制</h3>
+<ul>
+<li>高频小幅控制：压电；</li>
+<li>中低频大力控制：磁致伸缩或电动作动器；</li>
+<li>大行程低频隔振：电磁/液压；</li>
+<li>分布式智能结构：粘贴式压电片；</li>
+<li>高功率声振控制：超声或水声换能。</li>
+</ul>
+<h3 id="753">7.5.3 如果目标是无损检测</h3>
+<ul>
+<li>接触式超声探伤：压电超声探头；</li>
+<li>水浸/水声检测：压电或磁致伸缩水声换能器；</li>
+<li>低频导波检测：压电片阵列或磁致伸缩导波传感器；</li>
+<li>宽频结构健康监测：压电片主动 Lamb 波激励。</li>
+</ul>
+<h3 id="754">7.5.4 如果目标是教材实验</h3>
+<p>建议按以下顺序设计实验：</p>
+<ol>
+<li>激振锤 + 加速度计：学习 FRF 和相干函数；</li>
+<li>Shaker + 顶杆：学习可控激励和模态识别；</li>
+<li>压电片悬臂梁：学习智能材料作动与迟滞；</li>
+<li>超声换能器：学习谐振、Q 值和跟频；</li>
+<li>磁致伸缩棒：学习偏置磁场、预压和磁滞。</li>
+</ol>
+<hr />
+<h1 id="8">第 8 章 典型实验设计</h1>
+<h2 id="81">8.1 实验一：激振锤模态测试</h2>
+<h3 id="_14">目的</h3>
+<ul>
+<li>理解冲击激励的宽频特性；</li>
+<li>学会计算 FRF；</li>
+<li>学会判断相干函数；</li>
+<li>比较不同锤头对频带的影响。</li>
+</ul>
+<h3 id="_15">设备</h3>
+<ul>
+<li>激振锤；</li>
+<li>加速度传感器；</li>
+<li>数据采集系统；</li>
+<li>悬臂梁或简支梁；</li>
+<li>模态分析软件。</li>
+</ul>
+<h3 id="_16">步骤</h3>
+<ol>
+<li>固定或悬挂试件；</li>
+<li>贴装加速度传感器；</li>
+<li>选择软锤头敲击，记录力谱；</li>
+<li>换硬锤头敲击，比较力谱；</li>
+<li>计算 FRF；</li>
+<li>提取固有频率和阻尼；</li>
+<li>判断相干函数并剔除双击数据。</li>
+</ol>
+<h3 id="_17">思考</h3>
+<ul>
+<li>为什么硬锤头高频成分更强？</li>
+<li>为什么软锤头对低频大结构更有效？</li>
+<li>双击如何从时域和频域识别？</li>
+</ul>
+<h2 id="82-shaker">8.2 实验二：Shaker 正弦扫频与随机激励</h2>
+<h3 id="_18">目的</h3>
+<ul>
+<li>学习可控激励；</li>
+<li>比较正弦扫频与随机激励；</li>
+<li>理解顶杆连接对结构边界的影响。</li>
+</ul>
+<h3 id="_19">设备</h3>
+<ul>
+<li>电动激振器；</li>
+<li>功率放大器；</li>
+<li>信号发生器或振动控制器；</li>
+<li>力传感器；</li>
+<li>加速度计；</li>
+<li>被测梁/板结构。</li>
+</ul>
+<h3 id="_20">步骤</h3>
+<ol>
+<li>用顶杆连接激振器与结构；</li>
+<li>串入力传感器；</li>
+<li>进行低幅随机激励；</li>
+<li>计算 FRF；</li>
+<li>对某一模态进行正弦扫频；</li>
+<li>比较两种方法识别的频率和阻尼；</li>
+<li>增加激励幅值，观察非线性迹象。</li>
+</ol>
+<h3 id="_21">思考</h3>
+<ul>
+<li>为什么激振点不能选在模态节点？</li>
+<li>顶杆过粗会产生什么问题？</li>
+<li>随机激励和正弦扫频各自适合什么情况？</li>
+</ul>
+<h2 id="83">8.3 实验三：压电作动器迟滞测量</h2>
+<h3 id="_22">目的</h3>
+<ul>
+<li>观察压电迟滞；</li>
+<li>理解开环与闭环控制差异；</li>
+<li>学习容性负载驱动电流估算。</li>
+</ul>
+<h3 id="_23">设备</h3>
+<ul>
+<li>压电叠堆或压电片；</li>
+<li>高压驱动器；</li>
+<li>位移传感器；</li>
+<li>信号发生器；</li>
+<li>示波器。</li>
+</ul>
+<h3 id="_24">步骤</h3>
+<ol>
+<li>施加三角波电压；</li>
+<li>测量位移；</li>
+<li>绘制位移-电压曲线；</li>
+<li>改变频率，观察动态迟滞变化；</li>
+<li>保持电压阶跃，观察蠕变；</li>
+<li>若有闭环控制，比较闭环前后误差。</li>
+</ol>
+<h3 id="_25">思考</h3>
+<ul>
+<li>为什么电荷驱动可减小迟滞？</li>
+<li>为什么高频驱动时电流需求增加？</li>
+<li>压电叠堆为什么需要预压？</li>
+</ul>
+<h2 id="84">8.4 实验四：超声换能器谐振特性</h2>
+<h3 id="_26">目的</h3>
+<ul>
+<li>理解谐振放大；</li>
+<li>学习阻抗曲线测量；</li>
+<li>认识 Q 值和带宽；</li>
+<li>观察负载对谐振频率的影响。</li>
+</ul>
+<h3 id="_27">设备</h3>
+<ul>
+<li>超声换能器；</li>
+<li>阻抗分析仪或扫频电源；</li>
+<li>激光测振仪或加速度传感器；</li>
+<li>变幅杆/工具头。</li>
+</ul>
+<h3 id="_28">步骤</h3>
+<ol>
+<li>扫描电阻抗；</li>
+<li>找到串联谐振和并联谐振；</li>
+<li>测量空载振幅；</li>
+<li>加装工具头或接触负载；</li>
+<li>观察谐振频率变化；</li>
+<li>估计 Q 值。</li>
+</ol>
+<h3 id="_29">思考</h3>
+<ul>
+<li>为什么负载会改变谐振频率？</li>
+<li>为什么超声电源需要跟频？</li>
+<li>高 Q 是优点还是缺点？</li>
+</ul>
+<h2 id="85">8.5 实验五：磁致伸缩作动器偏置与倍频</h2>
+<h3 id="_30">目的</h3>
+<ul>
+<li>理解磁致伸缩蝶形曲线；</li>
+<li>观察无偏置时的倍频输出；</li>
+<li>学习偏置磁场对线性化的作用。</li>
+</ul>
+<h3 id="_31">设备</h3>
+<ul>
+<li>磁致伸缩棒作动器；</li>
+<li>电流驱动器；</li>
+<li>偏置磁体或偏置线圈；</li>
+<li>位移传感器；</li>
+<li>示波器或频谱分析仪。</li>
+</ul>
+<h3 id="_32">步骤</h3>
+<ol>
+<li>不加偏置，输入正弦电流；</li>
+<li>观察位移输出频谱；</li>
+<li>加入不同偏置磁场；</li>
+<li>比较基频和二倍频分量；</li>
+<li>改变预压，观察输出变化；</li>
+<li>记录发热和漂移。</li>
+</ol>
+<h3 id="_33">思考</h3>
+<ul>
+<li>为什么无偏置会出现二倍频？</li>
+<li>预压如何影响磁致伸缩输出？</li>
+<li>涡流损耗如何限制高频？</li>
+</ul>
+<hr />
+<h1 id="9">第 9 章 常见误区与工程经验</h1>
+<h2 id="91">9.1 误区一：激励力越大越好</h2>
+<p>过大激励可能导致：</p>
+<ul>
+<li>结构进入非线性；</li>
+<li>局部损伤；</li>
+<li>传感器过载；</li>
+<li>边界条件变化；</li>
+<li>模态参数随幅值改变。</li>
+</ul>
+<p>正确做法是：在保证信噪比的前提下，尽量使用不过载、不引入非线性的激励幅值。</p>
+<h2 id="92-frf">9.2 误区二：锤击一次即可得到可靠 FRF</h2>
+<p>锤击测试应至少检查：</p>
+<ul>
+<li>力时域是否单击；</li>
+<li>力谱是否覆盖目标频带；</li>
+<li>响应是否衰减完；</li>
+<li>相干函数是否接近 1；</li>
+<li>多次平均是否稳定。</li>
+</ul>
+<h2 id="93">9.3 误区三：压电作动器输入电压与位移完全线性</h2>
+<p>压电存在迟滞、蠕变和温漂。若用于纳米定位或低频精密控制，必须闭环或补偿。</p>
+<h2 id="94">9.4 误区四：超声换能器频率可以任意调</h2>
+<p>超声换能器通常只在设计谐振频率附近高效工作。偏离谐振点会使效率显著下降，并可能导致发热。</p>
+<h2 id="95-shaker">9.5 误区五：Shaker 的标称频率范围就是试验可用频率范围</h2>
+<p>实际可用范围还受：</p>
+<ul>
+<li>动台质量；</li>
+<li>夹具模态；</li>
+<li>试件质量；</li>
+<li>功放能力；</li>
+<li>控制传感器位置；</li>
+<li>行程、速度、加速度限制。</li>
+</ul>
+<h2 id="96">9.6 误区六：磁致伸缩只要通电就能线性输出</h2>
+<p>磁致伸缩必须考虑：</p>
+<ul>
+<li>偏置磁场；</li>
+<li>预压应力；</li>
+<li>磁路饱和；</li>
+<li>涡流损耗；</li>
+<li>温度漂移；</li>
+<li>磁滞补偿。</li>
+</ul>
+<hr />
+<h1 id="10">第 10 章 习题与讨论题</h1>
+<h2 id="101">10.1 基础题</h2>
+<ol>
+<li>说明磁致伸缩效应与逆压电效应的根本区别。</li>
+<li>为什么压电叠堆通常需要机械预压？</li>
+<li>激振锤锤头越硬，有效频带为什么越宽？</li>
+<li>电动激振器低频时为什么容易受位移限制？</li>
+<li>超声换能器为什么需要工作在谐振频率附近？</li>
+</ol>
+<h2 id="102">10.2 计算题</h2>
+<ol>
+<li>某压电叠堆电容为 5 μF，驱动电压峰值为 100 V，频率为 1 kHz，估算峰值电流。</li>
+</ol>
+<p>提示：<code>i_peak = ω C U0</code>。</p>
+<ol>
+<li>
+<p>某冲击锤接触时间约 0.5 ms，估算其主要有效频带量级。</p>
+</li>
+<li>
+<p>某超声换能器谐振频率为 20 kHz，半功率带宽为 100 Hz，求 Q 值。</p>
+</li>
+<li>
+<p>某激振器在 10 Hz 下最大位移为 ±10 mm，求其最大正弦加速度。</p>
+</li>
+<li>
+<p>某磁致伸缩棒长 100 mm，最大应变 1000 ppm，估算最大自由位移。</p>
+</li>
+</ol>
+<h2 id="103">10.3 综合讨论题</h2>
+<ol>
+<li>若要对一块轻薄复合材料板进行 0–5 kHz 模态测试，应如何在激振锤、Shaker 和压电片之间选择？</li>
+<li>若要设计一个 20 kHz 超声焊接系统，为什么不能简单使用普通压电叠堆直接推工具头？</li>
+<li>对大型桥梁做模态识别，为什么通常不采用实验室 Shaker？可选方法有哪些？</li>
+<li>主动隔振平台中，压电作动器、电磁作动器和磁致伸缩作动器各适合什么频段？</li>
+<li>如何设计实验验证磁致伸缩作动器的偏置线性化效果？</li>
+</ol>
+<hr />
+<h1 id="11_1">第 11 章 章节小结</h1>
+<p>本教材稿围绕五类典型激励技术展开。其核心结论可归纳如下：</p>
+<ol>
+<li><strong>磁致伸缩激励</strong>适合大力、高能量密度、低—中频作动，但需要偏置、预压和磁滞补偿。</li>
+<li><strong>压电作动激励</strong>适合高带宽、高分辨率、小型化作动，但行程小、存在迟滞和蠕变。</li>
+<li><strong>超声换能激励</strong>本质上是谐振型高频换能系统，适合清洗、焊接、探伤和医学超声，不适合宽频随机激励。</li>
+<li><strong>电动激振器 Shaker</strong>是最通用、最可控的实验激励设备，适合模态分析和环境振动试验，但设备庞大、安装复杂。</li>
+<li><strong>激振锤</strong>是最便携、最快速的现场宽频激励方法，但能量有限、重复性差、易双击。</li>
+</ol>
+<p>工程选型的关键不是寻找“最好的激励源”，而是根据测试目标、频率范围、力/位移需求、结构尺寸、安装条件、可控性和成本选择“最合适的激励源”。</p>
+<hr />
+<h1 id="a">附录 A 五类激励技术快速选型表</h1>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>首选</th>
+<th>备选</th>
+<th>不推荐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现场快速模态测试</td>
+<td>激振锤</td>
+<td>便携 Shaker</td>
+<td>大型振动台</td>
+</tr>
+<tr>
+<td>高精度 FRF</td>
+<td>Shaker</td>
+<td>压电惯性激励</td>
+<td>手工锤击单次数据</td>
+</tr>
+<tr>
+<td>纳米定位</td>
+<td>压电叠堆</td>
+<td>音圈电机</td>
+<td>激振锤</td>
+</tr>
+<tr>
+<td>高频超声能量输出</td>
+<td>超声换能器</td>
+<td>磁致伸缩水声换能器</td>
+<td>普通 Shaker</td>
+</tr>
+<tr>
+<td>大力紧凑作动</td>
+<td>磁致伸缩</td>
+<td>压电叠堆</td>
+<td>压电双晶片</td>
+</tr>
+<tr>
+<td>环境振动试验</td>
+<td>电动振动台</td>
+<td>液压振动台</td>
+<td>激振锤</td>
+</tr>
+<tr>
+<td>大型低频结构试验</td>
+<td>液压激振器</td>
+<td>环境激励</td>
+<td>小型压电片</td>
+</tr>
+<tr>
+<td>智能结构分布式控制</td>
+<td>压电片</td>
+<td>磁致伸缩片/棒</td>
+<td>大型 Shaker</td>
+</tr>
+<tr>
+<td>水声低频大功率</td>
+<td>磁致伸缩</td>
+<td>压电陶瓷阵列</td>
+<td>激振锤</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="b">附录 B 术语中英对照</h1>
+<table>
+<thead>
+<tr>
+<th>中文</th>
+<th>英文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁致伸缩</td>
+<td>Magnetostriction</td>
+</tr>
+<tr>
+<td>压电效应</td>
+<td>Piezoelectric Effect</td>
+</tr>
+<tr>
+<td>逆压电效应</td>
+<td>Converse Piezoelectric Effect</td>
+</tr>
+<tr>
+<td>超声换能器</td>
+<td>Ultrasonic Transducer</td>
+</tr>
+<tr>
+<td>电动激振器</td>
+<td>Electrodynamic Shaker</td>
+</tr>
+<tr>
+<td>激振锤/力锤</td>
+<td>Impact Hammer / Modal Hammer</td>
+</tr>
+<tr>
+<td>频率响应函数</td>
+<td>Frequency Response Function, FRF</td>
+</tr>
+<tr>
+<td>相干函数</td>
+<td>Coherence Function</td>
+</tr>
+<tr>
+<td>机械阻抗</td>
+<td>Mechanical Impedance</td>
+</tr>
+<tr>
+<td>品质因数</td>
+<td>Quality Factor, Q</td>
+</tr>
+<tr>
+<td>变幅杆</td>
+<td>Horn / Sonotrode</td>
+</tr>
+<tr>
+<td>顶杆</td>
+<td>Stinger</td>
+</tr>
+<tr>
+<td>预压</td>
+<td>Prestress / Preload</td>
+</tr>
+<tr>
+<td>偏置磁场</td>
+<td>Bias Magnetic Field</td>
+</tr>
+<tr>
+<td>迟滞</td>
+<td>Hysteresis</td>
+</tr>
+<tr>
+<td>蠕变</td>
+<td>Creep</td>
+</tr>
+<tr>
+<td>涡流损耗</td>
+<td>Eddy Current Loss</td>
+</tr>
+<tr>
+<td>机电耦合系数</td>
+<td>Electromechanical Coupling Coefficient</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="c">附录 C 关键公式推导与工程估算</h1>
+<p>本附录给出教材中最常用的推导过程，便于学生从“现象描述”过渡到“可计算的工程模型”。</p>
+<h2 id="c1">C.1 单自由度系统频响函数推导</h2>
+<p>考虑单自由度质量-弹簧-阻尼系统：</p>
+<pre><code class="language-text">m x¨(t) + c x˙(t) + k x(t) = f(t)
+</code></pre>
+<p>若输入为谐波力：</p>
+<pre><code class="language-text">f(t)=F0 e^{jωt}
+x(t)=X e^{jωt}
+</code></pre>
+<p>代入得：</p>
+<pre><code class="language-text">(-mω² + j cω + k) X = F0
+</code></pre>
+<p>故位移/力频响函数为：</p>
+<pre><code class="language-text">H_xf(ω) = X/F = 1 / (k - mω² + j cω)
+</code></pre>
+<p>定义固有角频率和阻尼比：</p>
+<pre><code class="language-text">ω_n = sqrt(k/m)
+ζ = c / (2 sqrt(km))
+</code></pre>
+<p>则：</p>
+<pre><code class="language-text">H_xf(ω) = 1/k · 1 / [1 - (ω/ω_n)² + j 2ζ(ω/ω_n)]
+</code></pre>
+<p>幅值为：</p>
+<pre><code class="language-text">|H_xf| = 1/k / sqrt([1-r²]² + [2ζr]²)
+r = ω/ω_n
+</code></pre>
+<p>相位为：</p>
+<pre><code class="language-text">φ = -atan2(2ζr, 1-r²)
+</code></pre>
+<p>这说明：</p>
+<ul>
+<li>共振附近响应最大；</li>
+<li>阻尼越小，峰值越尖锐；</li>
+<li>激励源只要在共振频率附近提供足够能量，就可激起明显响应。</li>
+</ul>
+<h2 id="c2">C.2 半功率带宽法估算阻尼</h2>
+<p>对轻阻尼单模态系统，FRF 幅值峰值附近有两个半功率点 <code>f1</code>、<code>f2</code>。半功率点对应幅值下降到峰值的：</p>
+<pre><code class="language-text">1/sqrt(2) ≈ -3 dB
+</code></pre>
+<p>阻尼比可近似为：</p>
+<pre><code class="language-text">ζ ≈ (f2 - f1) / (2 f_n)
+</code></pre>
+<p>其中 <code>f_n</code> 为峰值频率。该方法要求：</p>
+<ol>
+<li>模态分离较好；</li>
+<li>阻尼较小；</li>
+<li>FRF 频率分辨率足够；</li>
+<li>输入信号在峰值附近信噪比较高。</li>
+</ol>
+<p>若模态密集或阻尼较大，应采用曲线拟合、PolyMAX、ERA、SSI 等更稳健方法。</p>
+<h2 id="c3">C.3 冲击锤有效带宽估算</h2>
+<p>实际冲击可近似为半正弦脉冲：</p>
+<pre><code class="language-text">F(t) = Fmax sin(πt/τ),  0 &lt; t &lt; τ
+</code></pre>
+<p>其中 <code>τ</code> 为接触时间。其频谱主瓣宽度与 <code>1/τ</code> 同量级。因此可用粗略经验式：</p>
+<pre><code class="language-text">f_useful ≈ 1/τ
+</code></pre>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">接触时间 τ</th>
+<th style="text-align: right;">有效频带量级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.2 ms</td>
+<td style="text-align: right;">约 5 kHz</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.5 ms</td>
+<td style="text-align: right;">约 2 kHz</td>
+</tr>
+<tr>
+<td style="text-align: right;">1 ms</td>
+<td style="text-align: right;">约 1 kHz</td>
+</tr>
+<tr>
+<td style="text-align: right;">5 ms</td>
+<td style="text-align: right;">约 200 Hz</td>
+</tr>
+</tbody>
+</table>
+<p>注意：这只是量级估算。实际可用频带要看力谱是否平坦、传感器带宽、结构响应强度和噪声水平。</p>
+<h2 id="c4">C.4 压电作动器电流估算</h2>
+<p>压电作动器可近似为电容 <code>C</code>。若驱动电压为：</p>
+<pre><code class="language-text">u(t)=U0 sin(ωt)
+</code></pre>
+<p>则电流为：</p>
+<pre><code class="language-text">i(t)=C du/dt = ω C U0 cos(ωt)
+</code></pre>
+<p>峰值电流：</p>
+<pre><code class="language-text">i_peak = ω C U0 = 2π f C U0
+</code></pre>
+<p>例：<code>C=5 μF</code>，<code>U0=100 V</code>，<code>f=1 kHz</code>：</p>
+<pre><code class="language-text">i_peak = 2π × 1000 × 5×10^-6 × 100 ≈ 3.14 A
+</code></pre>
+<p>这解释了为什么高频驱动大电容压电叠堆时，驱动器电流能力比电压能力更容易成为瓶颈。</p>
+<h2 id="c5">C.5 压电叠堆自由位移与堵转力</h2>
+<p>自由位移近似为：</p>
+<pre><code class="language-text">ΔL_free = n d33 V
+</code></pre>
+<p>其中 <code>n</code> 为有效层数，<code>d33</code> 为压电应变常数，<code>V</code> 为单层电压。</p>
+<p>若叠堆等效刚度为 <code>k_p</code>，堵转力为：</p>
+<pre><code class="language-text">F_blocked = k_p ΔL_free
+</code></pre>
+<p>带负载刚度 <code>k_L</code> 时，实际输出位移可近似为：</p>
+<pre><code class="language-text">ΔL = ΔL_free · k_p / (k_p + k_L)
+</code></pre>
+<p>输出给负载的力为：</p>
+<pre><code class="language-text">F_L = k_L ΔL
+</code></pre>
+<p>由此可见：</p>
+<ul>
+<li>负载刚度很小：位移接近自由位移，但力小；</li>
+<li>负载刚度很大：力接近堵转力，但位移小；</li>
+<li>最大能量传递通常发生在负载刚度与作动器刚度同量级时。</li>
+</ul>
+<h2 id="c6">C.6 电动激振器低频行程限制</h2>
+<p>对于正弦加速度：</p>
+<pre><code class="language-text">a(t)=A sin(ωt)
+</code></pre>
+<p>位移幅值为：</p>
+<pre><code class="language-text">X = A / ω²
+</code></pre>
+<p>因此低频下所需位移迅速增大。例如要求 <code>A=1 g=9.81 m/s²</code>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">频率</th>
+<th style="text-align: right;">所需位移幅值 X</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">5 Hz</td>
+<td style="text-align: right;">9.94 mm</td>
+</tr>
+<tr>
+<td style="text-align: right;">10 Hz</td>
+<td style="text-align: right;">2.48 mm</td>
+</tr>
+<tr>
+<td style="text-align: right;">50 Hz</td>
+<td style="text-align: right;">0.099 mm</td>
+</tr>
+<tr>
+<td style="text-align: right;">100 Hz</td>
+<td style="text-align: right;">0.025 mm</td>
+</tr>
+</tbody>
+</table>
+<p>这解释了为什么 Shaker 在低频做大加速度试验时常常首先受到行程限制。</p>
+<h2 id="c7-q">C.7 超声换能器 Q 值与带宽</h2>
+<p>品质因数：</p>
+<pre><code class="language-text">Q = f0 / Δf
+</code></pre>
+<p>其中 <code>Δf</code> 是半功率带宽。若 <code>f0=20 kHz</code>、<code>Δf=100 Hz</code>，则：</p>
+<pre><code class="language-text">Q = 20000 / 100 = 200
+</code></pre>
+<p>高 Q 系统在谐振点附近效率高，但频率偏离少量就会造成振幅大幅下降，因此需要自动跟频。</p>
+<h2 id="c8">C.8 磁致伸缩倍频的数学解释</h2>
+<p>若磁致伸缩应变近似满足：</p>
+<pre><code class="language-text">λ ∝ H²
+</code></pre>
+<p>输入交变磁场：</p>
+<pre><code class="language-text">H = H0 sin(ωt)
+</code></pre>
+<p>则：</p>
+<pre><code class="language-text">λ ∝ H0² sin²(ωt)
+  = H0²/2 · [1 - cos(2ωt)]
+</code></pre>
+<p>可见输出没有主要基频 <code>ω</code> 项，而含有直流分量和二倍频 <code>2ω</code> 分量。</p>
+<p>加入偏置磁场：</p>
+<pre><code class="language-text">H = Hb + H0 sin(ωt)
+</code></pre>
+<p>则：</p>
+<pre><code class="language-text">λ ∝ Hb² + 2HbH0 sin(ωt) + H0² sin²(ωt)
+</code></pre>
+<p>此时 <code>2HbH0 sin(ωt)</code> 成为基频线性输出项。这就是偏置磁场能够改善线性度、抑制倍频失真的根本原因。</p>
+<hr />
+<h1 id="d-frf">附录 D 数据处理示例代码：FRF、相干函数与阻尼识别</h1>
+<p>以下代码面向课堂演示，可处理激振锤或 Shaker 测试得到的输入力 <code>force</code> 与响应加速度 <code>acc</code>。真实实验中应根据采样率、传感器灵敏度、窗函数和平均方式进行调整。</p>
+<h2 id="d1-python-frf">D.1 Python 示例：计算 FRF 与相干函数</h2>
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+from scipy import signal
+
+# force: 输入力时域信号，单位 N
+# acc: 响应加速度时域信号，单位 m/s^2
+# fs: 采样频率，单位 Hz
+
+def compute_frf(force, acc, fs, nperseg=4096):
+    # 输入自谱 Gff
+    f, Gff = signal.welch(force, fs=fs, nperseg=nperseg, window=&quot;hann&quot;)
+
+    # 输出自谱 Gxx
+    _, Gxx = signal.welch(acc, fs=fs, nperseg=nperseg, window=&quot;hann&quot;)
+
+    # 互谱 Gxf：响应相对于输入
+    _, Gxf = signal.csd(acc, force, fs=fs, nperseg=nperseg, window=&quot;hann&quot;)
+
+    # H1 估计器：适合输出噪声占主导
+    H1 = Gxf / Gff
+
+    # 相干函数
+    coherence = np.abs(Gxf)**2 / (Gff * Gxx)
+
+    return f, H1, coherence
+
+# 示例绘图
+# f, H1, coh = compute_frf(force, acc, fs)
+# plt.figure()
+# plt.semilogy(f, np.abs(H1))
+# plt.xlabel(&quot;Frequency / Hz&quot;)
+# plt.ylabel(&quot;Accelerance / (m/s^2)/N&quot;)
+# plt.grid(True)
+#
+# plt.figure()
+# plt.plot(f, coh)
+# plt.xlabel(&quot;Frequency / Hz&quot;)
+# plt.ylabel(&quot;Coherence&quot;)
+# plt.ylim(0, 1.05)
+# plt.grid(True)
+# plt.show()
+</code></pre>
+<h2 id="d2-python">D.2 Python 示例：半功率带宽法估算阻尼</h2>
+<pre><code class="language-python">import numpy as np
+
+def half_power_damping(freq, frf_abs, peak_index):
+    &quot;&quot;&quot;
+    用半功率带宽法估算单个峰的阻尼比。
+    freq: 频率数组
+    frf_abs: FRF 幅值数组
+    peak_index: 峰值点索引
+    &quot;&quot;&quot;
+    peak_amp = frf_abs[peak_index]
+    target = peak_amp / np.sqrt(2)
+    fn = freq[peak_index]
+
+    # 向左找半功率点
+    i1 = peak_index
+    while i1 &gt; 0 and frf_abs[i1] &gt; target:
+        i1 -= 1
+
+    # 向右找半功率点
+    i2 = peak_index
+    while i2 &lt; len(frf_abs) - 1 and frf_abs[i2] &gt; target:
+        i2 += 1
+
+    f1 = freq[i1]
+    f2 = freq[i2]
+    zeta = (f2 - f1) / (2 * fn)
+    return fn, f1, f2, zeta
+</code></pre>
+<h2 id="d3-matlab-frf">D.3 MATLAB 示例：计算 FRF</h2>
+<pre><code class="language-matlab">fs = 10240;              % 采样频率
+nfft = 4096;
+window = hann(nfft);
+overlap = nfft/2;
+
+% force: 输入力
+% acc: 输出加速度
+
+[Gff,f] = pwelch(force, window, overlap, nfft, fs);
+[Gxx,~] = pwelch(acc, window, overlap, nfft, fs);
+[Gxf,~] = cpsd(acc, force, window, overlap, nfft, fs);
+
+H1 = Gxf ./ Gff;
+coh = abs(Gxf).^2 ./ (Gff .* Gxx);
+
+figure;
+semilogy(f, abs(H1)); grid on;
+xlabel('Frequency / Hz');
+ylabel('Accelerance / (m/s^2)/N');
+
+figure;
+plot(f, coh); grid on; ylim([0 1.05]);
+xlabel('Frequency / Hz');
+ylabel('Coherence');
+</code></pre>
+<h2 id="d4">D.4 数据质量判断建议</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>处理方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相干度低</td>
+<td>噪声、非线性、双击、输入不足</td>
+<td>增大平均次数、改善敲击、换锤头</td>
+</tr>
+<tr>
+<td>FRF 峰值不稳定</td>
+<td>边界条件变化、传感器松动</td>
+<td>检查安装、重复测量</td>
+</tr>
+<tr>
+<td>高频段噪声大</td>
+<td>输入力谱不足、传感器带宽不足</td>
+<td>换硬锤头、提高采样率</td>
+</tr>
+<tr>
+<td>低频段泄漏</td>
+<td>响应未衰减完、记录长度不足</td>
+<td>延长采样、使用指数窗</td>
+</tr>
+<tr>
+<td>频谱出现梳状波纹</td>
+<td>双击或反射干涉</td>
+<td>剔除数据、调整敲击方式</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="e">附录 E 实验记录模板</h1>
+<h2 id="e1">E.1 基本信息</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验名称</td>
+<td></td>
+</tr>
+<tr>
+<td>实验日期</td>
+<td></td>
+</tr>
+<tr>
+<td>实验人员</td>
+<td></td>
+</tr>
+<tr>
+<td>被测对象</td>
+<td></td>
+</tr>
+<tr>
+<td>材料/尺寸/质量</td>
+<td></td>
+</tr>
+<tr>
+<td>边界条件</td>
+<td></td>
+</tr>
+<tr>
+<td>温度/湿度</td>
+<td></td>
+</tr>
+<tr>
+<td>测试目的</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="e2">E.2 激励系统记录</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>激励方式</td>
+<td>激振锤 / Shaker / 压电 / 磁致伸缩 / 超声</td>
+</tr>
+<tr>
+<td>激励点位置</td>
+<td></td>
+</tr>
+<tr>
+<td>激励方向</td>
+<td></td>
+</tr>
+<tr>
+<td>激励信号</td>
+<td>冲击 / 正弦 / 随机 / 扫频 / 其他</td>
+</tr>
+<tr>
+<td>激励幅值</td>
+<td></td>
+</tr>
+<tr>
+<td>锤头材质或作动器型号</td>
+<td></td>
+</tr>
+<tr>
+<td>功率放大器型号</td>
+<td></td>
+</tr>
+<tr>
+<td>预压/偏置参数</td>
+<td></td>
+</tr>
+<tr>
+<td>备注</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="e3">E.3 传感与采集记录</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>传感器类型</td>
+<td>加速度计 / 力传感器 / 位移传感器 / 激光测振仪</td>
+</tr>
+<tr>
+<td>传感器型号</td>
+<td></td>
+</tr>
+<tr>
+<td>灵敏度</td>
+<td></td>
+</tr>
+<tr>
+<td>安装方式</td>
+<td>螺钉 / 蜡 / 胶 / 磁座</td>
+</tr>
+<tr>
+<td>采样频率</td>
+<td></td>
+</tr>
+<tr>
+<td>采样时间</td>
+<td></td>
+</tr>
+<tr>
+<td>频率分辨率</td>
+<td></td>
+</tr>
+<tr>
+<td>窗函数</td>
+<td></td>
+</tr>
+<tr>
+<td>平均次数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="e4">E.4 数据质量检查</h2>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入力是否过载</td>
+<td>是 / 否</td>
+</tr>
+<tr>
+<td>响应是否过载</td>
+<td>是 / 否</td>
+</tr>
+<tr>
+<td>是否有双击</td>
+<td>是 / 否</td>
+</tr>
+<tr>
+<td>目标频带内力谱是否足够</td>
+<td>是 / 否</td>
+</tr>
+<tr>
+<td>相干函数是否良好</td>
+<td>是 / 否</td>
+</tr>
+<tr>
+<td>重复测试是否一致</td>
+<td>是 / 否</td>
+</tr>
+<tr>
+<td>异常说明</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="e5">E.5 结果记录</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">模态阶次</th>
+<th style="text-align: right;">固有频率 / Hz</th>
+<th style="text-align: right;">阻尼比 / %</th>
+<th>主要振型描述</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="f">附录 F 参考文献与推荐阅读</h1>
+<h2 id="f1">F.1 结构动力学与模态测试</h2>
+<ol>
+<li>D. J. Ewins, <strong>Modal Testing: Theory, Practice and Application</strong>, Research Studies Press.</li>
+<li>N. M. M. Maia, J. M. M. Silva, <strong>Theoretical and Experimental Modal Analysis</strong>, Research Studies Press.</li>
+<li>D. J. Inman, <strong>Engineering Vibration</strong>, Pearson.</li>
+<li>L. Meirovitch, <strong>Elements of Vibration Analysis</strong>, McGraw-Hill.</li>
+<li>M. Géradin, D. Rixen, <strong>Mechanical Vibrations: Theory and Application to Structural Dynamics</strong>, Wiley.</li>
+<li>R. W. Clough, J. Penzien, <strong>Dynamics of Structures</strong>, Computers &amp; Structures.</li>
+</ol>
+<h2 id="f2">F.2 压电材料与智能结构</h2>
+<ol>
+<li>A. Preumont, <strong>Vibration Control of Active Structures</strong>, Springer.</li>
+<li>H. S. Tzou, <strong>Piezoelectric Shells: Distributed Sensing and Control of Continua</strong>, Kluwer.</li>
+<li>T. Ikeda, <strong>Fundamentals of Piezoelectricity</strong>, Oxford University Press.</li>
+<li>IEEE Standard on Piezoelectricity, ANSI/IEEE Std 176.</li>
+<li>APC International, <strong>Piezoelectric Ceramics: Principles and Applications</strong>.</li>
+</ol>
+<h2 id="f3">F.3 磁致伸缩材料</h2>
+<ol>
+<li>G. Engdahl, <strong>Handbook of Giant Magnetostrictive Materials</strong>, Academic Press.</li>
+<li>R. C. O'Handley, <strong>Modern Magnetic Materials: Principles and Applications</strong>, Wiley.</li>
+<li>D. C. Jiles, <strong>Introduction to Magnetism and Magnetic Materials</strong>, CRC Press.</li>
+<li>A. E. Clark, “Magnetostrictive rare earth-Fe2 compounds,” in <strong>Ferromagnetic Materials</strong>, North-Holland.</li>
+</ol>
+<h2 id="f4">F.4 超声换能与声学</h2>
+<ol>
+<li>L. Kinsler et al., <strong>Fundamentals of Acoustics</strong>, Wiley.</li>
+<li>A. Arnau, <strong>Piezoelectric Transducers and Applications</strong>, Springer.</li>
+<li>J. Blitz, G. Simpson, <strong>Ultrasonic Methods of Non-Destructive Testing</strong>, Springer.</li>
+<li>D. Ensminger, L. Bond, <strong>Ultrasonics: Fundamentals, Technologies, and Applications</strong>, CRC Press.</li>
+<li>T. G. Leighton, <strong>The Acoustic Bubble</strong>, Academic Press.</li>
+</ol>
+<h2 id="f5">F.5 振动试验标准与工程规范</h2>
+<ol>
+<li>ISO 2041: Mechanical vibration, shock and condition monitoring — Vocabulary.</li>
+<li>ISO 7626: Mechanical vibration and shock — Experimental determination of mechanical mobility.</li>
+<li>ISO 18431: Mechanical vibration and shock — Signal processing.</li>
+<li>IEC 60068-2-6: Environmental testing — Sinusoidal vibration.</li>
+<li>IEC 60068-2-64: Environmental testing — Random vibration.</li>
+<li>MIL-STD-810: Environmental Engineering Considerations and Laboratory Tests.</li>
+</ol>
+<blockquote>
+<p>说明：标准版本会更新，正式引用时应以最新有效版本为准。</p>
+</blockquote>
+<hr />
+<h1 id="g">附录 G 课程教学组织建议</h1>
+<h2 id="g1">G.1 课程定位</h2>
+<p>本内容可作为以下课程中的一个专题模块：</p>
+<ul>
+<li>机械振动；</li>
+<li>结构动力学；</li>
+<li>实验模态分析；</li>
+<li>智能材料与结构；</li>
+<li>无损检测；</li>
+<li>机电一体化作动器；</li>
+<li>振动与噪声控制。</li>
+</ul>
+<h2 id="g2">G.2 建议学时安排</h2>
+<table>
+<thead>
+<tr>
+<th>单元</th>
+<th>内容</th>
+<th style="text-align: right;">建议学时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>激励技术基础与评价指标</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>激振锤与 Shaker 模态测试</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>压电作动与智能结构</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>磁致伸缩作动</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>超声换能与谐振系统</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>实验数据处理与 FRF</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>综合实验与课程设计</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="g3">G.3 课程设计题目建议</h2>
+<ol>
+<li>设计一套悬臂梁压电主动减振实验系统；</li>
+<li>比较激振锤与 Shaker 对同一结构识别模态参数的差异；</li>
+<li>设计一个 20 kHz 朗之万超声换能器的初步尺寸；</li>
+<li>设计磁致伸缩作动器的偏置磁路和预压结构；</li>
+<li>编写 FRF 与相干函数数据处理程序；</li>
+<li>对某设备进行现场锤击模态测试并提出结构改进建议。</li>
+</ol>
+<h2 id="g4">G.4 课堂演示建议</h2>
+<ul>
+<li>用手机慢动作或高速相机展示锤击反弹和双击；</li>
+<li>用示波器同时显示力锤力信号和加速度响应；</li>
+<li>用压电叠堆驱动激光反射镜，展示微小位移的放大观测；</li>
+<li>用阻抗分析仪扫描超声换能器，展示谐振峰；</li>
+<li>用磁铁和线圈演示磁致伸缩偏置的概念；</li>
+<li>用小型 Shaker 演示扫频经过共振点时响应突增。</li>
+</ul>
+<hr />
+<h1 id="h">附录 H 习题参考答案要点</h1>
+<h2 id="h1">H.1 基础题答案要点</h2>
+<ol>
+<li><strong>磁致伸缩与逆压电区别</strong>：磁致伸缩由磁场改变磁畴取向产生应变，属于磁-机械耦合；逆压电由电场改变晶体极化和晶格状态产生应变，属于电-机械耦合。</li>
+<li><strong>压电叠堆预压原因</strong>：压电陶瓷抗压强、抗拉弱，预压可避免拉应力和冲击开裂，并改善接触状态。</li>
+<li><strong>硬锤头频带宽原因</strong>：硬锤头接触时间短，脉冲更窄，频谱主瓣更宽，高频成分更丰富。</li>
+<li><strong>Shaker 低频行程限制</strong>：同样加速度下位移 <code>X=A/ω²</code>，低频时所需位移随频率平方反比增大。</li>
+<li><strong>超声谐振工作原因</strong>：谐振时机械振幅被 Q 值放大，机电能量转换效率最高；偏离谐振点效率下降且发热增加。</li>
+</ol>
+<h2 id="h2">H.2 计算题参考答案</h2>
+<ol>
+<li>压电电流：</li>
+</ol>
+<pre><code class="language-text">i_peak = 2π f C U0
+       = 2π × 1000 × 5×10^-6 × 100
+       ≈ 3.14 A
+</code></pre>
+<ol>
+<li>冲击锤接触时间 <code>τ=0.5 ms</code>：</li>
+</ol>
+<pre><code class="language-text">f_useful ≈ 1/τ = 1 / 0.0005 = 2000 Hz
+</code></pre>
+<p>有效频带量级约为 2 kHz。</p>
+<ol>
+<li>超声换能器：</li>
+</ol>
+<pre><code class="language-text">Q = f0/Δf = 20000/100 = 200
+</code></pre>
+<ol>
+<li>激振器：</li>
+</ol>
+<pre><code class="language-text">X = 10 mm = 0.01 m
+f = 10 Hz
+ω = 2πf = 62.83 rad/s
+a_max = ω² X ≈ 39.5 m/s² ≈ 4.0 g
+</code></pre>
+<ol>
+<li>磁致伸缩棒：</li>
+</ol>
+<pre><code class="language-text">L = 100 mm
+ε = 1000 ppm = 0.001
+ΔL = ε L = 0.001 × 100 mm = 0.1 mm
+</code></pre>
+<h2 id="h3">H.3 综合题答案提示</h2>
+<ol>
+<li>轻薄复合材料板 0–5 kHz：若现场快速测试可用硬锤头；若需要高相干、高重复性，使用小型 Shaker 或压电片；若结构很轻，应注意激振器和传感器附加质量。</li>
+<li>20 kHz 超声焊接需要整体谐振设计、预紧、变幅杆和阻抗匹配；普通压电叠堆直接推工具头效率低、发热大，难以获得稳定高振幅。</li>
+<li>大型桥梁质量大、频率低、现场安装困难，实验室 Shaker 力和行程不足；可用环境激励、车辆激励、落锤、液压激振器或人群激励。</li>
+<li>主动隔振平台：压电适合高频小位移精密控制；电磁/音圈适合中低频较大位移；磁致伸缩适合中低频大力紧凑作动。</li>
+<li>磁致伸缩偏置实验：分别在无偏置和不同偏置下输入同幅正弦电流，测量位移频谱，比较基频与二倍频幅值变化。</li>
+</ol>
+<hr />
+<p><em>本扩展版为教材初稿第三版。后续可继续发展为正式教材章节：增加实物照片、矢量结构图、有限元仿真案例、完整课程 PPT、实验指导书和题库。</em></p></body></html>
